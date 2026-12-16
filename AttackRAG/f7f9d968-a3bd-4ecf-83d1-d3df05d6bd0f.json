@@ -1,0 +1,3159 @@
+{
+  "Event": {
+    "analysis": "1",
+    "date": "2026-02-11",
+    "extends_uuid": "",
+    "info": "[Threat Intel] Nation-State Actors Exploit Notepad++ Supply Chain",
+    "protected": false,
+    "publish_timestamp": "1780025074",
+    "published": true,
+    "threat_level_id": "2",
+    "timestamp": "1780025073",
+    "uuid": "f7f9d968-a3bd-4ecf-83d1-d3df05d6bd0f",
+    "Orgc": {
+      "name": "Rectifyq",
+      "uuid": "cd9bd516-61fa-476b-980f-2f8de03992d4"
+    },
+    "Tag": [
+      {
+        "colour": "#0afe32",
+        "local": false,
+        "name": "misp-galaxy:producer=\"Palo Alto\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#ffffff",
+        "local": false,
+        "name": "tlp:clear",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#004646",
+        "local": false,
+        "name": "type:OSINT",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#b94b1d",
+        "local": false,
+        "name": "rectifyq:mitre-att&ck=\"none-from-src\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#b94b1d",
+        "local": false,
+        "name": "rectifyq:mitre-att&ck=\"from-OTX\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#7da4ad",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Match Legitimate Resource Name or Location - T1036.005\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#256f6a",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"DLL - T1574.001\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#0088cc",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Indirect Command Execution - T1202\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#e8825f",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Supply Chain Compromise - T1195\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#4f539c",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Invalid Code Signature - T1036.001\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#b8ab01",
+        "local": false,
+        "name": "misp-galaxy:target-information=\"United States\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#49a260",
+        "local": false,
+        "name": "rectifyq:category=\"threat\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#130049",
+        "local": false,
+        "name": "rectifyq:sub-category=\"campaign-analysis\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#18005e",
+        "local": false,
+        "name": "rectifyq:topic=\"supply-chain\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#f1dfed",
+        "local": false,
+        "name": "rectifyq:TA-category=\"State-Sponsored\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#ffd12e",
+        "local": false,
+        "name": "rectifyq:target=\"broad-based\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#55acee",
+        "local": false,
+        "name": "rectifyq:MY-relevancy=\"potentially-relevant\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#0088cc",
+        "local": false,
+        "name": "misp-galaxy:threat-actor=\"LOTUS PANDA\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#0088cc",
+        "local": false,
+        "name": "misp-galaxy:malpedia=\"Cobalt Strike\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#230087",
+        "local": false,
+        "name": "rectifyq:samples-found-in=\"Tria.ge\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#3800d9",
+        "local": false,
+        "name": "rectifyq:action-taken=\"VT-comment\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#3d00e9",
+        "local": false,
+        "name": "rectifyq:action-taken=\"telegram\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#220082",
+        "local": false,
+        "name": "rectifyq:samples-found-in=\"MalwareBazaar\"",
+        "relationship_type": ""
+      }
+    ],
+    "Attribute": [
+      {
+        "category": "External analysis",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1770894015",
+        "to_ids": false,
+        "type": "link",
+        "uuid": "99b8a7f0-736a-43c8-8263-eb11e434c249",
+        "value": "https://unit42.paloaltonetworks.com/notepad-infrastructure-compromise/"
+      },
+      {
+        "category": "Other",
+        "comment": "Description",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1770894015",
+        "to_ids": false,
+        "type": "text",
+        "uuid": "8d7ddf3c-430a-47ff-a017-0d383406f515",
+        "value": "Between June and December 2025, state-sponsored threat group Lotus Blossom compromised the hosting infrastructure for Notepad++, allowing them to intercept and redirect update traffic. This enabled selective targeting of users primarily in Southeast Asian government, telecommunications and critical infrastructure sectors. Two infection chains were identified - one using Lua script injection to deliver Cobalt Strike and another using DLL side-loading for a Chrysalis backdoor. The campaign affected additional sectors across South America, US, Europe and Southeast Asia including cloud hosting, energy, financial, government, manufacturing and software development. The attack exploited insufficient verification in older versions of the Notepad++ updater to serve malicious installers to targeted victims."
+      },
+      {
+        "category": "Other",
+        "comment": "Summary",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1770894015",
+        "to_ids": false,
+        "type": "text",
+        "uuid": "b75b00c4-ec8e-434a-be0c-2f5f1ab66b7a",
+        "value": "Name: Nation-State Actors Exploit Notepad++ Supply Chain\nAuthor: AlienVault\nAdversary: Lotus Blossom\nTags: [\"cobalt strike\", \"chrysalis\", \"supply chain\", \"infrastructure hijacking\", \"notepad++\"]\nTgtd countries: [\"United States of America\"]\nMlwr families: [\"Cobalt Strike - S0154\", \"Chrysalis\"]\nAttack_ids: [\"T1036.005\", \"T1574.001\", \"T1202\", \"T1195\", \"T1036.001\"]\nIndustries: [\"Government\", \"Telecommunications\", \"Energy\", \"Finance\", \"Manufacturing\", \"Technology\"]"
+      },
+      {
+        "category": "Attribution",
+        "comment": "Adversary",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1770894015",
+        "to_ids": false,
+        "type": "threat-actor",
+        "uuid": "769c1365-fcca-4471-9ee0-fb0a06471555",
+        "value": "Lotus Blossom"
+      },
+      {
+        "category": "Payload delivery",
+        "comment": "No sample in VT\r\nLast check:13/02/2026",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1779536082",
+        "to_ids": true,
+        "type": "sha256",
+        "uuid": "f2509f50-617b-4f20-83b5-a803e0f9191e",
+        "value": "1f6d28370f4c2b13f3967b38f67f77eee7f5fba9e7743b6c66a8feb18ae8f33e",
+        "Tag": [
+          {
+            "colour": "#260091",
+            "local": false,
+            "name": "rectifyq:ioc=\"enriched\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#626567",
+            "local": false,
+            "name": "rectifyq:no-samples-in=\"VirusTotal\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#626567",
+            "local": false,
+            "name": "rectifyq:no-samples-in=\"Tria.ge\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#626567",
+            "local": false,
+            "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Payload delivery",
+        "comment": "No sample in VT\r\nLast check:13/02/2026",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1779536083",
+        "to_ids": true,
+        "type": "sha256",
+        "uuid": "c0b08235-9f06-429f-8017-788a9b6ddc7c",
+        "value": "a3cf1c86731703043b3614e085b9c8c224d4125370f420ad031ad63c14d6c3ec",
+        "Tag": [
+          {
+            "colour": "#260091",
+            "local": false,
+            "name": "rectifyq:ioc=\"enriched\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#626567",
+            "local": false,
+            "name": "rectifyq:no-samples-in=\"VirusTotal\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#626567",
+            "local": false,
+            "name": "rectifyq:no-samples-in=\"Tria.ge\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#626567",
+            "local": false,
+            "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1780025067",
+        "to_ids": true,
+        "type": "ip-dst",
+        "uuid": "45036d23-88b7-42ec-8e53-f6b0d169e381",
+        "value": "59.110.7.32",
+        "Tag": [
+          {
+            "colour": "#342294",
+            "local": false,
+            "name": "CommentAdded",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#0088cc",
+            "local": false,
+            "name": "misp-galaxy:country=\"china\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#5d39d0",
+            "local": false,
+            "name": "asn:asn=\"37963\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#76d941",
+            "local": false,
+            "name": "asn:as-owner=\"ALIBABA-CN-NET Hangzhou Alibaba Advertising Co.,Ltd.\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#9256df",
+            "local": false,
+            "name": "asn:as-country=\"CN\"",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1771016311",
+        "to_ids": true,
+        "type": "url",
+        "uuid": "d2fb2f9c-f94d-4ac8-a6f7-a424cc50adce",
+        "value": "http://45.32.144.255/update/update.exe",
+        "Tag": [
+          {
+            "colour": "#342294",
+            "local": false,
+            "name": "CommentAdded",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1771016334",
+        "to_ids": true,
+        "type": "url",
+        "uuid": "1cef7c65-1e44-42a6-a443-7a44f65eb1f1",
+        "value": "http://45.76.155.202/update/update.exe",
+        "Tag": [
+          {
+            "colour": "#342294",
+            "local": false,
+            "name": "CommentAdded",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1771016355",
+        "to_ids": true,
+        "type": "url",
+        "uuid": "b925a506-dc02-481b-94af-4cf8b4d8df6c",
+        "value": "http://95.179.213.0/update/AutoUpdater.exe",
+        "Tag": [
+          {
+            "colour": "#342294",
+            "local": false,
+            "name": "CommentAdded",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1771016376",
+        "to_ids": true,
+        "type": "url",
+        "uuid": "13fe481b-8683-4fd7-a9b2-f9439a25c924",
+        "value": "http://95.179.213.0/update/Upgrade.exe",
+        "Tag": [
+          {
+            "colour": "#342294",
+            "local": false,
+            "name": "CommentAdded",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1771016397",
+        "to_ids": true,
+        "type": "domain",
+        "uuid": "8b2c0e08-3435-45f3-adf0-7d83b1301403",
+        "value": "skycloudcenter.com",
+        "Tag": [
+          {
+            "colour": "#342294",
+            "local": false,
+            "name": "CommentAdded",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1771016419",
+        "to_ids": true,
+        "type": "hostname",
+        "uuid": "abe8345c-3547-45f9-a167-a67c761849cc",
+        "value": "self-dns.it.com",
+        "Tag": [
+          {
+            "colour": "#342294",
+            "local": false,
+            "name": "CommentAdded",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1771016440",
+        "to_ids": true,
+        "type": "hostname",
+        "uuid": "67138a61-47c8-44c5-ab76-f6f23e6f44a1",
+        "value": "safe-dns.it.com",
+        "Tag": [
+          {
+            "colour": "#342294",
+            "local": false,
+            "name": "CommentAdded",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1771016462",
+        "to_ids": true,
+        "type": "hostname",
+        "uuid": "f5abad70-07ab-443f-bfd7-b326c9c5f34d",
+        "value": "cdncheck.it.com",
+        "Tag": [
+          {
+            "colour": "#342294",
+            "local": false,
+            "name": "CommentAdded",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1780025069",
+        "to_ids": true,
+        "type": "ip-dst",
+        "uuid": "53be8ed6-d028-4004-abbd-0e5b1c0bff96",
+        "value": "95.179.213.0",
+        "Tag": [
+          {
+            "colour": "#342294",
+            "local": false,
+            "name": "CommentAdded",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#0088cc",
+            "local": false,
+            "name": "misp-galaxy:country=\"united states of america\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#133012",
+            "local": false,
+            "name": "asn:asn=\"20473\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#650025",
+            "local": false,
+            "name": "asn:as-owner=\"AS-VULTR\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#d16c37",
+            "local": false,
+            "name": "asn:as-country=\"US\"",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1780025070",
+        "to_ids": true,
+        "type": "ip-dst",
+        "uuid": "0abab942-9dc5-4270-89c4-8828e32859d1",
+        "value": "45.76.155.202",
+        "Tag": [
+          {
+            "colour": "#342294",
+            "local": false,
+            "name": "CommentAdded",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#0088cc",
+            "local": false,
+            "name": "misp-galaxy:country=\"united states of america\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#133012",
+            "local": false,
+            "name": "asn:asn=\"20473\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#650025",
+            "local": false,
+            "name": "asn:as-owner=\"AS-VULTR\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#d16c37",
+            "local": false,
+            "name": "asn:as-country=\"US\"",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1780025072",
+        "to_ids": true,
+        "type": "ip-dst",
+        "uuid": "8ed1c816-7a4a-4fe6-85f3-d15a0f8ba0fe",
+        "value": "45.77.31.210",
+        "Tag": [
+          {
+            "colour": "#342294",
+            "local": false,
+            "name": "CommentAdded",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#0088cc",
+            "local": false,
+            "name": "misp-galaxy:country=\"united states of america\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#133012",
+            "local": false,
+            "name": "asn:asn=\"20473\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#650025",
+            "local": false,
+            "name": "asn:as-owner=\"AS-VULTR\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#d16c37",
+            "local": false,
+            "name": "asn:as-country=\"US\"",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1780025073",
+        "to_ids": true,
+        "type": "ip-dst",
+        "uuid": "ab19afd3-0673-4412-a957-5b2296c8d636",
+        "value": "61.4.102.97",
+        "Tag": [
+          {
+            "colour": "#342294",
+            "local": false,
+            "name": "CommentAdded",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#0088cc",
+            "local": false,
+            "name": "misp-galaxy:country=\"malaysia\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#78321d",
+            "local": false,
+            "name": "asn:asn=\"55720\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#295f2f",
+            "local": false,
+            "name": "asn:as-owner=\"GIGABIT-MY Gigabit Hosting Sdn Bhd\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#12ee4d",
+            "local": false,
+            "name": "asn:as-country=\"MY\"",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1771016570",
+        "to_ids": true,
+        "type": "url",
+        "uuid": "c2e0d035-c3de-4538-b1b9-ce05d8e8e085",
+        "value": "95.179.213.0/update/AutoUpdater.exe",
+        "Tag": [
+          {
+            "colour": "#f08989",
+            "local": false,
+            "name": "NotFoundError",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1771016591",
+        "to_ids": true,
+        "type": "url",
+        "uuid": "e3007710-4a14-4035-a614-a22da6471766",
+        "value": "95.179.213.0/update/Upgrade.exe",
+        "Tag": [
+          {
+            "colour": "#f08989",
+            "local": false,
+            "name": "NotFoundError",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1771016613",
+        "to_ids": true,
+        "type": "url",
+        "uuid": "8a2e4238-f8c9-4e51-94e2-820828c250c3",
+        "value": "45.32.144.255/update/update.exe",
+        "Tag": [
+          {
+            "colour": "#f08989",
+            "local": false,
+            "name": "NotFoundError",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1771016634",
+        "to_ids": true,
+        "type": "url",
+        "uuid": "577ca6c4-f743-4d91-8fe6-a6a5ea786654",
+        "value": "45.76.155.202/update/update.exe",
+        "Tag": [
+          {
+            "colour": "#f08989",
+            "local": false,
+            "name": "NotFoundError",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1771016656",
+        "to_ids": true,
+        "type": "url",
+        "uuid": "8e2eb44c-18ca-44d3-9216-b87ce0bcfaf1",
+        "value": "59.110.7.32/dpixel",
+        "Tag": [
+          {
+            "colour": "#f08989",
+            "local": false,
+            "name": "NotFoundError",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1771016677",
+        "to_ids": true,
+        "type": "url",
+        "uuid": "294dcab1-c411-4be8-ba4c-2e5e4349aee8",
+        "value": "self-dns.it.com/help/Get-Start",
+        "Tag": [
+          {
+            "colour": "#f08989",
+            "local": false,
+            "name": "NotFoundError",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1771016698",
+        "to_ids": true,
+        "type": "url",
+        "uuid": "9dec49e8-2e5e-4035-ae88-68cd8b4d1b0a",
+        "value": "self-dns.it.com/resolve",
+        "Tag": [
+          {
+            "colour": "#f08989",
+            "local": false,
+            "name": "NotFoundError",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1771016719",
+        "to_ids": true,
+        "type": "url",
+        "uuid": "5fc04739-acc7-4e08-8d48-74a338154c74",
+        "value": "self-dns.it.com/dns-query",
+        "Tag": [
+          {
+            "colour": "#f08989",
+            "local": false,
+            "name": "NotFoundError",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1771016740",
+        "to_ids": true,
+        "type": "url",
+        "uuid": "59ea5a7d-24b8-4219-a9f1-c4549cf62f60",
+        "value": "safe-dns.it.com/help/Get-Start",
+        "Tag": [
+          {
+            "colour": "#f08989",
+            "local": false,
+            "name": "NotFoundError",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1771016761",
+        "to_ids": true,
+        "type": "url",
+        "uuid": "296d1bc4-0561-4684-b279-9923891cfa95",
+        "value": "safe-dns.it.com/resolve",
+        "Tag": [
+          {
+            "colour": "#f08989",
+            "local": false,
+            "name": "NotFoundError",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1771016782",
+        "to_ids": true,
+        "type": "url",
+        "uuid": "2355d140-ab88-467f-9d56-c3936a31dc93",
+        "value": "safe-dns.it.com/dns-query",
+        "Tag": [
+          {
+            "colour": "#f08989",
+            "local": false,
+            "name": "NotFoundError",
+            "relationship_type": ""
+          }
+        ]
+      }
+    ],
+    "Object": [
+      {
+        "comment": "",
+        "deleted": false,
+        "description": "File object describing a file with meta-information",
+        "meta-category": "file",
+        "name": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "template_version": "25",
+        "timestamp": "1779536054",
+        "uuid": "38e14367-d2e4-4eab-ba5a-5273a9798e41",
+        "Attribute": [
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "md5",
+            "timestamp": "1779536054",
+            "to_ids": true,
+            "type": "md5",
+            "uuid": "e73ec06d-d281-4ada-87f7-763a58c57228",
+            "value": "869b85d8004b64fbef4d4ae9d4b20f00",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#230087",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#342294",
+                "local": false,
+                "name": "CommentAdded",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220082",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "sha1",
+            "timestamp": "1779536054",
+            "to_ids": true,
+            "type": "sha1",
+            "uuid": "0ec86256-c848-4d99-8d12-ef1885c23ad9",
+            "value": "d7ffd7b588880cf61b603346a3557e7cce648c93",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#230087",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220082",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "sha256",
+            "timestamp": "1779536054",
+            "to_ids": true,
+            "type": "sha256",
+            "uuid": "66be58b6-ffa8-41fa-819d-093d1d75b673",
+            "value": "a511be5164dc1122fb5a7daa3eef9467e43d8458425b15a640235796006590c9",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#230087",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220082",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "ssdeep",
+            "timestamp": "1770979565",
+            "to_ids": true,
+            "type": "ssdeep",
+            "uuid": "5504969b-14c9-4176-b9ec-2bc5f588bc89",
+            "value": "12288:TTAe5oCEIBor8PrGzs1Rd/eD27KTHaTjSFuUKRD5Rvdpb08bWisBP9xuNDZKn00g:TTAeuNRrMWsTxq278HaTWMx3RvdJ08yc"
+          },
+          {
+            "category": "Other",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "size-in-bytes",
+            "timestamp": "1770979565",
+            "to_ids": false,
+            "type": "size-in-bytes",
+            "uuid": "fa57c8a5-0811-453b-b567-657bcf713ce0",
+            "value": "697145"
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "vhash",
+            "timestamp": "1770979565",
+            "to_ids": true,
+            "type": "vhash",
+            "uuid": "5839baa0-ca7d-4abe-9a0d-a0f4d29d5b1a",
+            "value": "065056655d1c0550c043z800417z57z52z4gz"
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "filename",
+            "timestamp": "1770979565",
+            "to_ids": true,
+            "type": "filename",
+            "uuid": "4867d56c-3ef3-4123-ad9e-ae4d1e16cf11",
+            "value": "a511be5164dc1122fb5a7daa3eef9467e43d8458425b15a640235796006590c9.exe"
+          },
+          {
+            "category": "Other",
+            "comment": "Checked: 13/02/2026\nLast-scan\t:  13/02/2026",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "text",
+            "timestamp": "1770979565",
+            "to_ids": false,
+            "type": "text",
+            "uuid": "8942404f-d798-479b-9d0f-ac43fe03369f",
+            "value": "Type Description: Win32 EXE\nMicrosoft: Trojan:Win32/Vigorf.A\nVT Total Detection:53/72\nFirst Submission:2025-10-22T21:49:28.000000+00:00\nLast Submission:2026-02-04T13:31:23.000000+00:00"
+          }
+        ]
+      },
+      {
+        "comment": "",
+        "deleted": false,
+        "description": "File object describing a file with meta-information",
+        "meta-category": "file",
+        "name": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "template_version": "25",
+        "timestamp": "1779536057",
+        "uuid": "f9391725-d023-4337-881d-92350dc30691",
+        "Attribute": [
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "md5",
+            "timestamp": "1779536056",
+            "to_ids": true,
+            "type": "md5",
+            "uuid": "4f89c54d-6527-4224-85ce-a22f12a2d7f0",
+            "value": "2080584340e914d6466917c0c1b97e19",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#270095",
+                "local": false,
+                "name": "rectifyq:ioc=\"low-detection-by-any-vendor\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#230087",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#342294",
+                "local": false,
+                "name": "CommentAdded",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "sha1",
+            "timestamp": "1779536057",
+            "to_ids": true,
+            "type": "sha1",
+            "uuid": "164750ff-f71e-405c-bf84-694283767510",
+            "value": "d2a6f306a9c4de523bf223466e860f7a8063677f",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#270095",
+                "local": false,
+                "name": "rectifyq:ioc=\"low-detection-by-any-vendor\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#230087",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "sha256",
+            "timestamp": "1779536057",
+            "to_ids": true,
+            "type": "sha256",
+            "uuid": "2318f280-f838-48e1-97ca-d665667249c1",
+            "value": "2dd5473736ef51e4340cae005e3fc8cdf0e42ec649bc6ed186484a79be409928",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#270095",
+                "local": false,
+                "name": "rectifyq:ioc=\"low-detection-by-any-vendor\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#230087",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "ssdeep",
+            "timestamp": "1770979587",
+            "to_ids": true,
+            "type": "ssdeep",
+            "uuid": "a3ad4bb0-0528-40ce-85d4-564c72f2a006",
+            "value": "196608:GQrxntGH+5+8JNPG3HN7kLscfgeiFL6DqR8K0Phru/GMB2:GQZcE+8JNPG9kQ91OQ2Z3MB"
+          },
+          {
+            "category": "Other",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "size-in-bytes",
+            "timestamp": "1770979587",
+            "to_ids": false,
+            "type": "size-in-bytes",
+            "uuid": "ffa67efa-1469-49f0-b1ef-3b18f20c04f8",
+            "value": "6866536"
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "vhash",
+            "timestamp": "1770979587",
+            "to_ids": true,
+            "type": "vhash",
+            "uuid": "2e52c149-a3d7-4f0a-b52e-b2d77ebc537b",
+            "value": "066056655d1c0550c043z800417z57z52z4gz"
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "filename",
+            "timestamp": "1770979587",
+            "to_ids": true,
+            "type": "filename",
+            "uuid": "64fd98e4-8c2a-44db-a3dc-d4fe05e36ca7",
+            "value": "npp.8.8.9.Installer.x64.exe"
+          },
+          {
+            "category": "Other",
+            "comment": "Checked: 13/02/2026\nLast-scan\t:  13/02/2026",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "text",
+            "timestamp": "1770979587",
+            "to_ids": false,
+            "type": "text",
+            "uuid": "199a2899-85b4-496d-b193-1284ab7fe506",
+            "value": "Type Description: Win32 EXE\nMicrosoft: None\nVT Total Detection:1/72\nFirst Submission:2025-12-09T19:16:04.000000+00:00\nLast Submission:2026-02-13T09:20:10.000000+00:00"
+          }
+        ]
+      },
+      {
+        "comment": "",
+        "deleted": false,
+        "description": "File object describing a file with meta-information",
+        "meta-category": "file",
+        "name": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "template_version": "25",
+        "timestamp": "1779536059",
+        "uuid": "d921272f-eeea-4b99-8d29-703cf5b663f2",
+        "Attribute": [
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "md5",
+            "timestamp": "1779536059",
+            "to_ids": true,
+            "type": "md5",
+            "uuid": "ce84534c-5994-4f46-ab2e-86127f73709b",
+            "value": "23e52d35b0a744b06b8f27e5350a96cb",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#260093",
+                "local": false,
+                "name": "rectifyq:ioc=\"no-detection-by-any-vendor\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#342294",
+                "local": false,
+                "name": "CommentAdded",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "sha1",
+            "timestamp": "1779536059",
+            "to_ids": true,
+            "type": "sha1",
+            "uuid": "6a2d234c-47b5-4719-b6da-b7f01be4f7c5",
+            "value": "242eebb5cb52a4f8c32f6295a687889445cc9da7",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#260093",
+                "local": false,
+                "name": "rectifyq:ioc=\"no-detection-by-any-vendor\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "sha256",
+            "timestamp": "1779536059",
+            "to_ids": true,
+            "type": "sha256",
+            "uuid": "2c8fa363-c18a-4992-b3ff-6eb72b3809aa",
+            "value": "e1df78704001bba1a3d343f62a1242a4484ff6ad269170714263c03b802eb0b1",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#260093",
+                "local": false,
+                "name": "rectifyq:ioc=\"no-detection-by-any-vendor\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "ssdeep",
+            "timestamp": "1770979609",
+            "to_ids": true,
+            "type": "ssdeep",
+            "uuid": "72332ea7-0b60-4850-a937-1c7f03a279e8",
+            "value": "196608:d9KLw0RkXHxP6pyjVhUZ6tBMakWpkepyqd4E/nb:d9iJkXh6pyjVGonPbpkepLX/b"
+          },
+          {
+            "category": "Other",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "size-in-bytes",
+            "timestamp": "1770979609",
+            "to_ids": false,
+            "type": "size-in-bytes",
+            "uuid": "70d715e8-eb2f-4f3d-91c6-1e98d5121a64",
+            "value": "6681528"
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "vhash",
+            "timestamp": "1770979609",
+            "to_ids": true,
+            "type": "vhash",
+            "uuid": "854a425b-4b33-4754-89e9-0733d3da36d6",
+            "value": "066056655d1c0550c043z800417z57z52z4gz"
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "filename",
+            "timestamp": "1770979609",
+            "to_ids": true,
+            "type": "filename",
+            "uuid": "1c2ee67e-8cd0-4e53-9d67-b1590c060148",
+            "value": "npp.8.8.3.Installer.exe"
+          },
+          {
+            "category": "Other",
+            "comment": "Checked: 13/02/2026\nLast-scan\t:  06/02/2026",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "text",
+            "timestamp": "1770979609",
+            "to_ids": false,
+            "type": "text",
+            "uuid": "b9948dd3-1853-4ba8-be6d-23ce664137cb",
+            "value": "Type Description: Win32 EXE\nMicrosoft: None\nVT Total Detection:0/72\nFirst Submission:2025-07-09T08:11:07.000000+00:00\nLast Submission:2026-02-13T05:03:57.000000+00:00"
+          }
+        ]
+      },
+      {
+        "comment": "",
+        "deleted": false,
+        "description": "File object describing a file with meta-information",
+        "meta-category": "file",
+        "name": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "template_version": "25",
+        "timestamp": "1779536062",
+        "uuid": "484c962b-cfaf-45dc-a2df-4d7f968719c8",
+        "Attribute": [
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "md5",
+            "timestamp": "1779536061",
+            "to_ids": true,
+            "type": "md5",
+            "uuid": "ad619b9c-c52c-4ec0-94a0-78d58945b910",
+            "value": "363dad6a0cbf5784837ea99b6a9004c6",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#260093",
+                "local": false,
+                "name": "rectifyq:ioc=\"no-detection-by-any-vendor\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#342294",
+                "local": false,
+                "name": "CommentAdded",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "sha1",
+            "timestamp": "1779536062",
+            "to_ids": true,
+            "type": "sha1",
+            "uuid": "48cc972e-fcb6-46e3-b997-fb2ee914723a",
+            "value": "458b7557f3f10fcbec46558d306f4e95ede8531a",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#260093",
+                "local": false,
+                "name": "rectifyq:ioc=\"no-detection-by-any-vendor\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "sha256",
+            "timestamp": "1779536062",
+            "to_ids": true,
+            "type": "sha256",
+            "uuid": "63d21fd0-5ce1-4cb0-ab4c-2faf7323d9cc",
+            "value": "a19aa1cd7ecb9ca3f1fd0e118fffd0d673fba404ced8c39c2e210a63b70f9c15",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#260093",
+                "local": false,
+                "name": "rectifyq:ioc=\"no-detection-by-any-vendor\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "ssdeep",
+            "timestamp": "1770979631",
+            "to_ids": true,
+            "type": "ssdeep",
+            "uuid": "acea393a-afa3-4265-a444-9efcb27b3978",
+            "value": "196608:pQL4MtxTM7hAFS1k2hCPvNnrAlw1HgPg04mjZo3NhHt:pQEMshUS/CAwmPwmNo3NZ"
+          },
+          {
+            "category": "Other",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "size-in-bytes",
+            "timestamp": "1770979631",
+            "to_ids": false,
+            "type": "size-in-bytes",
+            "uuid": "8b9d9049-8ca6-4446-9942-85eec3684295",
+            "value": "6782736"
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "vhash",
+            "timestamp": "1770979631",
+            "to_ids": true,
+            "type": "vhash",
+            "uuid": "27ed9c9e-f816-4ae1-835d-097a69b40983",
+            "value": "066056655d1c0550c043z800417z57z52z4gz"
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "filename",
+            "timestamp": "1770979631",
+            "to_ids": true,
+            "type": "filename",
+            "uuid": "9ef711cd-5463-4302-b552-a10f1bd01047",
+            "value": "npp.8.8.8.Installer.exe"
+          },
+          {
+            "category": "Other",
+            "comment": "Checked: 13/02/2026\nLast-scan\t:  08/02/2026",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "text",
+            "timestamp": "1770979631",
+            "to_ids": false,
+            "type": "text",
+            "uuid": "c20edf8c-97ee-4887-a3ed-3003d07d43ff",
+            "value": "Type Description: Win32 EXE\nMicrosoft: None\nVT Total Detection:0/72\nFirst Submission:2025-11-18T17:31:30.000000+00:00\nLast Submission:2026-02-13T09:19:47.000000+00:00"
+          }
+        ]
+      },
+      {
+        "comment": "",
+        "deleted": false,
+        "description": "File object describing a file with meta-information",
+        "meta-category": "file",
+        "name": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "template_version": "25",
+        "timestamp": "1779536065",
+        "uuid": "0f819164-1a09-4ee8-9a60-aecbc75119a6",
+        "Attribute": [
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "md5",
+            "timestamp": "1779536064",
+            "to_ids": true,
+            "type": "md5",
+            "uuid": "36625e20-2922-4f19-934c-ab8cb2c22bce",
+            "value": "391286de28124839623d788eef201ac9",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#260093",
+                "local": false,
+                "name": "rectifyq:ioc=\"no-detection-by-any-vendor\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#230087",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#342294",
+                "local": false,
+                "name": "CommentAdded",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "sha1",
+            "timestamp": "1779536064",
+            "to_ids": true,
+            "type": "sha1",
+            "uuid": "83a3f847-e88e-4af3-a6f9-fe1b1b27b10c",
+            "value": "2c587cf2f79d12d40bdd5d910b7e5f4d7fbb690a",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#260093",
+                "local": false,
+                "name": "rectifyq:ioc=\"no-detection-by-any-vendor\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#230087",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "sha256",
+            "timestamp": "1779536065",
+            "to_ids": true,
+            "type": "sha256",
+            "uuid": "591eb67a-c897-4ef6-b41f-82a707923727",
+            "value": "61c3077b989e272117167c90fc35e7f06bea4f992f3395b40ccee083d7258082",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#260093",
+                "local": false,
+                "name": "rectifyq:ioc=\"no-detection-by-any-vendor\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#230087",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "ssdeep",
+            "timestamp": "1770979654",
+            "to_ids": true,
+            "type": "ssdeep",
+            "uuid": "7a1d4104-e1d7-4636-9f7f-6ab86df6789f",
+            "value": "98304:/QvrSAbhoigx2P2M2KzM+aGYZftZavWOSaZb3X/wE/ta/OF9KjBwoytOMsUX/D:/QTSAbh4YHLCfivUaB/wma2G9sZse"
+          },
+          {
+            "category": "Other",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "size-in-bytes",
+            "timestamp": "1770979654",
+            "to_ids": false,
+            "type": "size-in-bytes",
+            "uuid": "b4b51c5b-ef38-4c44-807a-60afaa110b2d",
+            "value": "6766120"
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "vhash",
+            "timestamp": "1770979654",
+            "to_ids": true,
+            "type": "vhash",
+            "uuid": "7b22abc9-0e4d-4761-9979-ef5149bca88e",
+            "value": "066056655d1c0550c043z800417z57z52z4gz"
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "filename",
+            "timestamp": "1770979654",
+            "to_ids": true,
+            "type": "filename",
+            "uuid": "16e23182-8173-43cf-8dcb-b6f33e2d388e",
+            "value": "npp.8.8.7.Installer.exe"
+          },
+          {
+            "category": "Other",
+            "comment": "Checked: 13/02/2026\nLast-scan\t:  13/02/2026",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "text",
+            "timestamp": "1770979654",
+            "to_ids": false,
+            "type": "text",
+            "uuid": "1d357993-5ff2-4862-81a0-5cb8f677a4f6",
+            "value": "Type Description: Win32 EXE\nMicrosoft: None\nVT Total Detection:0/72\nFirst Submission:2025-10-20T15:38:45.000000+00:00\nLast Submission:2026-02-13T09:19:13.000000+00:00"
+          }
+        ]
+      },
+      {
+        "comment": "",
+        "deleted": false,
+        "description": "File object describing a file with meta-information",
+        "meta-category": "file",
+        "name": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "template_version": "25",
+        "timestamp": "1779536067",
+        "uuid": "6fbd2cc0-7bf5-4674-bd4a-8ae003524a4e",
+        "Attribute": [
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "md5",
+            "timestamp": "1779536066",
+            "to_ids": true,
+            "type": "md5",
+            "uuid": "78a1c4f7-3a87-4111-9c3a-d69878cff3fc",
+            "value": "92580701bb44921383f1b7973824fab9",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#260093",
+                "local": false,
+                "name": "rectifyq:ioc=\"no-detection-by-any-vendor\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#230087",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#342294",
+                "local": false,
+                "name": "CommentAdded",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "sha1",
+            "timestamp": "1779536067",
+            "to_ids": true,
+            "type": "sha1",
+            "uuid": "da765cc0-99b0-4c00-bfdf-4087b4280d46",
+            "value": "1f178a63a87dcb339174e2cd22cf559ddbe72c24",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#260093",
+                "local": false,
+                "name": "rectifyq:ioc=\"no-detection-by-any-vendor\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#230087",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "sha256",
+            "timestamp": "1779536067",
+            "to_ids": true,
+            "type": "sha256",
+            "uuid": "0abeb081-238b-4ab2-85f9-80f3fd7e4cbb",
+            "value": "49d2531893b09cb6a8e3429ca0a734e871a2d96fa2575c0eec3229d383fa233a",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#260093",
+                "local": false,
+                "name": "rectifyq:ioc=\"no-detection-by-any-vendor\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#230087",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "ssdeep",
+            "timestamp": "1770979676",
+            "to_ids": true,
+            "type": "ssdeep",
+            "uuid": "20facedd-354e-4735-a9f3-d9448aaa4d54",
+            "value": "98304:5QvCP1wFn06dn9fssoN2lCIdEmJl3QJjmqAEMz4K8m5bQBEdTFr4q1H2rzTPwGg7:5Qnn0UKsu2lCIdEuCjHKiBMl4oI70"
+          },
+          {
+            "category": "Other",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "size-in-bytes",
+            "timestamp": "1770979676",
+            "to_ids": false,
+            "type": "size-in-bytes",
+            "uuid": "e4d07fcc-b9ad-44a0-be82-1b87a68ab966",
+            "value": "6923064"
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "vhash",
+            "timestamp": "1770979676",
+            "to_ids": true,
+            "type": "vhash",
+            "uuid": "3dec0467-8d6e-489b-8e85-a5be10e066b6",
+            "value": "066056655d1c0550c043z800417z57z52z4gz"
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "filename",
+            "timestamp": "1770979676",
+            "to_ids": true,
+            "type": "filename",
+            "uuid": "eff68072-cb4d-4030-96d3-19edc63596dd",
+            "value": "npp.8.8.7.Installer.x64.exe"
+          },
+          {
+            "category": "Other",
+            "comment": "Checked: 13/02/2026\nLast-scan\t:  13/02/2026",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "text",
+            "timestamp": "1770979676",
+            "to_ids": false,
+            "type": "text",
+            "uuid": "58547d11-5023-47f2-8f6e-d74bab1c1a44",
+            "value": "Type Description: Win32 EXE\nMicrosoft: None\nVT Total Detection:0/72\nFirst Submission:2025-10-20T15:37:21.000000+00:00\nLast Submission:2026-02-13T09:13:58.000000+00:00"
+          }
+        ]
+      },
+      {
+        "comment": "",
+        "deleted": false,
+        "description": "File object describing a file with meta-information",
+        "meta-category": "file",
+        "name": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "template_version": "25",
+        "timestamp": "1779536070",
+        "uuid": "8f341fdf-595f-4b42-b0fb-c80aa21bd052",
+        "Attribute": [
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "md5",
+            "timestamp": "1779536069",
+            "to_ids": true,
+            "type": "md5",
+            "uuid": "5a3c4010-a091-413f-a83f-2e6b88bbc3ea",
+            "value": "aa36d1c28e143f963b8f7ed98582ee4f",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#260093",
+                "local": false,
+                "name": "rectifyq:ioc=\"no-detection-by-any-vendor\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#230087",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#342294",
+                "local": false,
+                "name": "CommentAdded",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "sha1",
+            "timestamp": "1779536069",
+            "to_ids": true,
+            "type": "sha1",
+            "uuid": "08a0d603-1008-4f6b-a8f2-094321df448d",
+            "value": "eaf46c1cff17458b28bfd2fef41045de0bdbf4c3",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#260093",
+                "local": false,
+                "name": "rectifyq:ioc=\"no-detection-by-any-vendor\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#230087",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "sha256",
+            "timestamp": "1779536070",
+            "to_ids": true,
+            "type": "sha256",
+            "uuid": "577d31bc-0003-4bee-905f-eb61b7a220ba",
+            "value": "05abc57952974d08feafa399d6fdb37945a3fd0a10f37833dd837a5788e421d5",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#260093",
+                "local": false,
+                "name": "rectifyq:ioc=\"no-detection-by-any-vendor\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#230087",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "ssdeep",
+            "timestamp": "1770979699",
+            "to_ids": true,
+            "type": "ssdeep",
+            "uuid": "8c4d1b6e-4243-4ef2-aeee-409e6d6a080b",
+            "value": "98304:/QvkGSw7OU+4OKkQ6V3mbcl7K1OoDpui7701Ld2z82wvSoAVNMPQXOrJ7VtvF4M4:/QcGSJJ43Ze4D/01Lde0Sxk4M7Vtypw"
+          },
+          {
+            "category": "Other",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "size-in-bytes",
+            "timestamp": "1770979699",
+            "to_ids": false,
+            "type": "size-in-bytes",
+            "uuid": "771d44c5-7336-44d6-b0d5-96b7a27e8bfc",
+            "value": "6722640"
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "vhash",
+            "timestamp": "1770979699",
+            "to_ids": true,
+            "type": "vhash",
+            "uuid": "2f89b83e-ab44-4caa-ae5c-a4deaff3013d",
+            "value": "066056655d1c0550c043z800417z57z52z4gz"
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "filename",
+            "timestamp": "1770979699",
+            "to_ids": true,
+            "type": "filename",
+            "uuid": "d3bffbb2-4fef-4aad-9499-aa75ad8cf88e",
+            "value": "npp.8.8.5.Installer.exe"
+          },
+          {
+            "category": "Other",
+            "comment": "Checked: 13/02/2026\nLast-scan\t:  09/02/2026",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "text",
+            "timestamp": "1770979699",
+            "to_ids": false,
+            "type": "text",
+            "uuid": "6076163c-41e0-4603-85f1-6b4fc4bfc2ee",
+            "value": "Type Description: Win32 EXE\nMicrosoft: None\nVT Total Detection:0/72\nFirst Submission:2025-08-13T23:53:04.000000+00:00\nLast Submission:2026-02-11T02:28:07.000000+00:00"
+          }
+        ]
+      },
+      {
+        "comment": "",
+        "deleted": false,
+        "description": "File object describing a file with meta-information",
+        "meta-category": "file",
+        "name": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "template_version": "25",
+        "timestamp": "1779536072",
+        "uuid": "917e3b6f-735c-4239-a396-a36949aade0a",
+        "Attribute": [
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "md5",
+            "timestamp": "1779536071",
+            "to_ids": true,
+            "type": "md5",
+            "uuid": "bb0628d4-481b-47c4-84b4-2ae78e0dcb6d",
+            "value": "ae6fbf9566dc352644613f17043cd9e9",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#260093",
+                "local": false,
+                "name": "rectifyq:ioc=\"no-detection-by-any-vendor\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#230087",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#342294",
+                "local": false,
+                "name": "CommentAdded",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "sha1",
+            "timestamp": "1779536072",
+            "to_ids": true,
+            "type": "sha1",
+            "uuid": "08e4812f-ed61-4084-9094-4ea54dc328df",
+            "value": "e7e72971c5de989dcbd7246fc98b3b3a43983a5e",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#260093",
+                "local": false,
+                "name": "rectifyq:ioc=\"no-detection-by-any-vendor\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#230087",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "sha256",
+            "timestamp": "1779536072",
+            "to_ids": true,
+            "type": "sha256",
+            "uuid": "ea730592-ab2e-45c9-a182-d4d3254ec142",
+            "value": "8117c82a3821965d92ee3f9f3ae10efcd602bd4b6e52a2fe957d70aafe479744",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#260093",
+                "local": false,
+                "name": "rectifyq:ioc=\"no-detection-by-any-vendor\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#230087",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "ssdeep",
+            "timestamp": "1770979721",
+            "to_ids": true,
+            "type": "ssdeep",
+            "uuid": "03de4c0c-b3fc-43cb-a856-be4f7fbdc7bf",
+            "value": "196608:vQCEpjkvfc3jw2/Mz2+iYV3xsnJ9kz3OG3k+1qL:vQAc3jwqho4JGzOG3kKm"
+          },
+          {
+            "category": "Other",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "size-in-bytes",
+            "timestamp": "1770979721",
+            "to_ids": false,
+            "type": "size-in-bytes",
+            "uuid": "c839ca61-e3b7-4889-8232-28562d29d173",
+            "value": "6907448"
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "vhash",
+            "timestamp": "1770979721",
+            "to_ids": true,
+            "type": "vhash",
+            "uuid": "a8307a11-5e99-4870-9194-640953aaff64",
+            "value": "066056655d1c0550c043z800417z57z52z4gz"
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "filename",
+            "timestamp": "1770979721",
+            "to_ids": true,
+            "type": "filename",
+            "uuid": "7cd95a67-d89d-4255-83b1-7b20e57efcae",
+            "value": "npp.8.8.6.Installer.x64.exe"
+          },
+          {
+            "category": "Other",
+            "comment": "Checked: 13/02/2026\nLast-scan\t:  09/02/2026",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "text",
+            "timestamp": "1770979721",
+            "to_ids": false,
+            "type": "text",
+            "uuid": "30e8f0bf-ec5f-414e-bcbd-365fd92062ad",
+            "value": "Type Description: Win32 EXE\nMicrosoft: None\nVT Total Detection:0/72\nFirst Submission:2025-10-07T12:22:12.000000+00:00\nLast Submission:2026-02-12T16:30:31.000000+00:00"
+          }
+        ]
+      },
+      {
+        "comment": "",
+        "deleted": false,
+        "description": "File object describing a file with meta-information",
+        "meta-category": "file",
+        "name": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "template_version": "25",
+        "timestamp": "1779536075",
+        "uuid": "653b34c3-d9a7-4450-b5e4-611c5bbad708",
+        "Attribute": [
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "md5",
+            "timestamp": "1779536074",
+            "to_ids": true,
+            "type": "md5",
+            "uuid": "cb6dcb5f-cfad-4bdd-8444-a534e67f5b51",
+            "value": "b8f9aa523ab6d92ff4fa785d649234bf",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#260093",
+                "local": false,
+                "name": "rectifyq:ioc=\"no-detection-by-any-vendor\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#230087",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#342294",
+                "local": false,
+                "name": "CommentAdded",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "sha1",
+            "timestamp": "1779536074",
+            "to_ids": true,
+            "type": "sha1",
+            "uuid": "6ed6a75a-798e-451d-b237-6dd57d4a574e",
+            "value": "daa56d1ae132105732db51a692927bb8ebee7495",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#260093",
+                "local": false,
+                "name": "rectifyq:ioc=\"no-detection-by-any-vendor\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#230087",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "sha256",
+            "timestamp": "1779536075",
+            "to_ids": true,
+            "type": "sha256",
+            "uuid": "ae5b7ae1-222c-49aa-b8b3-ad59fb4d4948",
+            "value": "71431fa7b66f8132453e18e3a5f8ef0af3ca079a7793f828df06fdb5d7bd915d",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#260093",
+                "local": false,
+                "name": "rectifyq:ioc=\"no-detection-by-any-vendor\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#230087",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "ssdeep",
+            "timestamp": "1770979744",
+            "to_ids": true,
+            "type": "ssdeep",
+            "uuid": "02716b2e-4de1-46ed-a4fc-34c43b4527d9",
+            "value": "196608:SQv58mNNplTps5JbsKffyTTACgh8+Rs6Njp3:SQv+mNRT2DRmTACX+++p3"
+          },
+          {
+            "category": "Other",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "size-in-bytes",
+            "timestamp": "1770979744",
+            "to_ids": false,
+            "type": "size-in-bytes",
+            "uuid": "74332d3d-cee2-4bc9-b8b1-b4740ba035c7",
+            "value": "6740952"
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "vhash",
+            "timestamp": "1770979744",
+            "to_ids": true,
+            "type": "vhash",
+            "uuid": "108d4985-6abd-4e52-874d-8cb429c19c2d",
+            "value": "066056655d1c0550c043z800417z57z52z4gz"
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "filename",
+            "timestamp": "1770979744",
+            "to_ids": true,
+            "type": "filename",
+            "uuid": "db826cce-3574-4c54-8aff-7bed564c3f0a",
+            "value": "npp.8.8.9.Installer.exe"
+          },
+          {
+            "category": "Other",
+            "comment": "Checked: 13/02/2026\nLast-scan\t:  06/02/2026",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "text",
+            "timestamp": "1770979744",
+            "to_ids": false,
+            "type": "text",
+            "uuid": "76e0469c-c5eb-4841-beb1-ba94263a55ab",
+            "value": "Type Description: Win32 EXE\nMicrosoft: None\nVT Total Detection:0/72\nFirst Submission:2025-12-09T19:12:56.000000+00:00\nLast Submission:2026-02-13T09:20:28.000000+00:00"
+          }
+        ]
+      },
+      {
+        "comment": "",
+        "deleted": false,
+        "description": "File object describing a file with meta-information",
+        "meta-category": "file",
+        "name": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "template_version": "25",
+        "timestamp": "1779536077",
+        "uuid": "4a2ad876-8ecb-4ead-bf1c-4707931f79ba",
+        "Attribute": [
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "md5",
+            "timestamp": "1779536076",
+            "to_ids": true,
+            "type": "md5",
+            "uuid": "f9bc29cc-7d48-4176-a803-7f4367d0c71e",
+            "value": "e70adea04a3d0792aeca14426e3fa663",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#260093",
+                "local": false,
+                "name": "rectifyq:ioc=\"no-detection-by-any-vendor\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#230087",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#342294",
+                "local": false,
+                "name": "CommentAdded",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "sha1",
+            "timestamp": "1779536077",
+            "to_ids": true,
+            "type": "sha1",
+            "uuid": "f607b792-aa91-4ea9-a9a5-cfaa4d290c9f",
+            "value": "e7b577a487ccf2ca1e7697a08a525e7197a7e238",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#260093",
+                "local": false,
+                "name": "rectifyq:ioc=\"no-detection-by-any-vendor\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#230087",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "sha256",
+            "timestamp": "1779536077",
+            "to_ids": true,
+            "type": "sha256",
+            "uuid": "8f9badbd-862f-4dca-83a7-a5b5593013ab",
+            "value": "7094a07167648628e47249a16d9d6db922e5aa1255ac4322a2e4900d233372dd",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#260093",
+                "local": false,
+                "name": "rectifyq:ioc=\"no-detection-by-any-vendor\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#230087",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "ssdeep",
+            "timestamp": "1770979766",
+            "to_ids": true,
+            "type": "ssdeep",
+            "uuid": "d83840ad-e918-4127-9936-b414d984262c",
+            "value": "196608:T9aubSMvvXkdshVucBDWeLWiH/s2jWNnIZv53:T9rbSY0dshoGiJiEq/Z"
+          },
+          {
+            "category": "Other",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "size-in-bytes",
+            "timestamp": "1770979766",
+            "to_ids": false,
+            "type": "size-in-bytes",
+            "uuid": "b2333f3d-201e-4de7-bb75-4913a121a28e",
+            "value": "6843088"
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "vhash",
+            "timestamp": "1770979766",
+            "to_ids": true,
+            "type": "vhash",
+            "uuid": "05daedd0-92a6-46a4-9060-a2c98018b972",
+            "value": "066056655d1c0550c043z800417z57z52z4gz"
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "filename",
+            "timestamp": "1770979766",
+            "to_ids": true,
+            "type": "filename",
+            "uuid": "57bbbb20-573b-435e-9198-c3586261beba",
+            "value": "npp.8.8.3.Installer.x64.exe"
+          },
+          {
+            "category": "Other",
+            "comment": "Checked: 13/02/2026\nLast-scan\t:  11/02/2026",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "text",
+            "timestamp": "1770979766",
+            "to_ids": false,
+            "type": "text",
+            "uuid": "2f0e0e74-1855-40f7-bae1-2389e3dfef38",
+            "value": "Type Description: Win32 EXE\nMicrosoft: None\nVT Total Detection:0/72\nFirst Submission:2025-07-09T06:52:16.000000+00:00\nLast Submission:2026-02-12T20:02:41.000000+00:00"
+          }
+        ]
+      },
+      {
+        "comment": "",
+        "deleted": false,
+        "description": "File object describing a file with meta-information",
+        "meta-category": "file",
+        "name": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "template_version": "25",
+        "timestamp": "1779536080",
+        "uuid": "a466ea4a-1c30-485a-be8b-676adc525f4e",
+        "Attribute": [
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "md5",
+            "timestamp": "1779536079",
+            "to_ids": true,
+            "type": "md5",
+            "uuid": "37979dca-21e9-4f07-9c0d-8ce7614c85c3",
+            "value": "ebfb90b0f9404b7c92bb968341c9a8cb",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#260093",
+                "local": false,
+                "name": "rectifyq:ioc=\"no-detection-by-any-vendor\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#342294",
+                "local": false,
+                "name": "CommentAdded",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "sha1",
+            "timestamp": "1779536079",
+            "to_ids": true,
+            "type": "sha1",
+            "uuid": "5e10c00c-9c92-4033-858f-ec1af60ebc5b",
+            "value": "1c83ace9b078597beba0369ef2801503c36fd37c",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#260093",
+                "local": false,
+                "name": "rectifyq:ioc=\"no-detection-by-any-vendor\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "sha256",
+            "timestamp": "1779536080",
+            "to_ids": true,
+            "type": "sha256",
+            "uuid": "fb898937-a4f0-474b-ad84-b65a85c2f7db",
+            "value": "32aa12d3c9521477a5a1e086e400ec0f77f8a97a8190806a0f1953688b883cfb",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#260093",
+                "local": false,
+                "name": "rectifyq:ioc=\"no-detection-by-any-vendor\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "ssdeep",
+            "timestamp": "1770979788",
+            "to_ids": true,
+            "type": "ssdeep",
+            "uuid": "ffa7a3e4-c7a7-4b18-96db-4fb89c29556e",
+            "value": "196608:fQZ2jAOzfRrtJszZKoXXbxwLuTkpVQmtW2Da:fQIrRcH9yuTkpVQmtW2Da"
+          },
+          {
+            "category": "Other",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "size-in-bytes",
+            "timestamp": "1770979788",
+            "to_ids": false,
+            "type": "size-in-bytes",
+            "uuid": "ef05da0c-41ba-4a94-9082-7a55cbe8ff1d",
+            "value": "6746808"
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "vhash",
+            "timestamp": "1770979788",
+            "to_ids": true,
+            "type": "vhash",
+            "uuid": "6c9ed5de-dc4f-4ee2-91be-f47c747380b0",
+            "value": "066056655d1c0550c043z800417z57z52z4gz"
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "filename",
+            "timestamp": "1770979788",
+            "to_ids": true,
+            "type": "filename",
+            "uuid": "d87a6f92-9d27-425b-9fe5-aea790d0ad84",
+            "value": "NotePP_Installer.8.8.6.exe"
+          },
+          {
+            "category": "Other",
+            "comment": "Checked: 13/02/2026\nLast-scan\t:  06/02/2026",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "text",
+            "timestamp": "1770979788",
+            "to_ids": false,
+            "type": "text",
+            "uuid": "63999dbb-907f-42ba-8ea1-2ffb2478add7",
+            "value": "Type Description: Win32 EXE\nMicrosoft: None\nVT Total Detection:0/72\nFirst Submission:2025-10-07T12:51:43.000000+00:00\nLast Submission:2026-02-06T10:38:34.000000+00:00"
+          }
+        ]
+      }
+    ]
+  }
+}

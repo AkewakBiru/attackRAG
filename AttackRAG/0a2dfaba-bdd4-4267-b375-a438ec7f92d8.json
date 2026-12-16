@@ -1,0 +1,238 @@
+{
+  "Event": {
+    "analysis": "1",
+    "date": "2026-07-16",
+    "extends_uuid": "",
+    "info": "[Threat Intel] Operation Fake KickOff: Attackers Abuse Recruiters and SaaS to Harvest Work Credentials",
+    "protected": false,
+    "publish_timestamp": "1784553519",
+    "published": true,
+    "threat_level_id": "3",
+    "timestamp": "1784553519",
+    "uuid": "0a2dfaba-bdd4-4267-b375-a438ec7f92d8",
+    "Orgc": {
+      "name": "Rectifyq",
+      "uuid": "cd9bd516-61fa-476b-980f-2f8de03992d4"
+    },
+    "Tag": [
+      {
+        "colour": "#ffffff",
+        "local": false,
+        "name": "tlp:clear",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#004646",
+        "local": false,
+        "name": "type:OSINT",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#b94b1d",
+        "local": false,
+        "name": "rectifyq:mitre-att&ck=\"from-original-src\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#0088cc",
+        "local": false,
+        "name": "misp-galaxy:producer=\"Intel471\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#49a260",
+        "local": false,
+        "name": "rectifyq:category=\"threat\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#120046",
+        "local": false,
+        "name": "rectifyq:sub-category=\"infra-profile\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#1b0068",
+        "local": false,
+        "name": "rectifyq:topic=\"cloud\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#ffd12e",
+        "local": false,
+        "name": "rectifyq:target=\"broad-based\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#55acee",
+        "local": false,
+        "name": "rectifyq:MY-relevancy=\"potentially-relevant\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#e96364",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Adversary-in-the-Middle - T1557\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#3909cc",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Automated Collection - T1119\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#82eae0",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Domains - T1583.001\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#bce57a",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Exfiltration Over Web Service - T1567\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#0088cc",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Multi-Factor Authentication Request Generation - T1621\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#c202a1",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Spearphishing Link - T1566.002\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#9e0269",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Web Service - T1102\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#4a5d84",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Web Services - T1583.006\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#626567",
+        "local": false,
+        "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#626567",
+        "local": false,
+        "name": "rectifyq:no-samples-in=\"Tria.ge\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#3800d9",
+        "local": false,
+        "name": "rectifyq:action-taken=\"VT-comment\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#3d00e9",
+        "local": false,
+        "name": "rectifyq:action-taken=\"telegram\"",
+        "relationship_type": ""
+      }
+    ],
+    "Attribute": [
+      {
+        "category": "External analysis",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1784170842",
+        "to_ids": false,
+        "type": "link",
+        "uuid": "deae35e1-f4a8-480c-a820-d82020fd178c",
+        "value": "https://www.intel471.com/blog/operation-fake-kickoff-attackers-abuse-recruiters-and-saas-to-harvest-work-credentials",
+        "Tag": [
+          {
+            "colour": "#af005e",
+            "local": true,
+            "name": "workflow:todo=\"additional-task\"",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Other",
+        "comment": "Description",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1784170842",
+        "to_ids": false,
+        "type": "text",
+        "uuid": "b7240837-b116-4c74-9936-0687d5eafd5e",
+        "value": "A sophisticated multi-stage phishing operation has been active since April 2025, systematically exploiting legitimate SaaS platforms and cloud services to steal corporate credentials. The campaign utilizes 232 phishing domains and 80 command-and-control servers, primarily impersonating human resources consulting firms, with Robert Half Inc. and Aquent LLC representing 50% of targeted brands. Attackers leverage legitimate platforms like Salesforce, SendGrid, and Zoho for email delivery, directing victims to fake Calendly interview pages that mimic real recruiter identities. The operation deploys an adversary-in-the-middle toolkit using browser-in-the-box techniques to create replica Google sign-in pages, capable of harvesting credentials and bypassing MFA through email, SMS, Google Authenticator, and prompt notifications. The campaign specifically targets corporate email accounts, filtering out personal providers, with stolen data exfiltrated to Render-hosted servers and Telegram bots."
+      },
+      {
+        "category": "Other",
+        "comment": "Summary",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1784170842",
+        "to_ids": false,
+        "type": "text",
+        "uuid": "0a5e5424-fa5b-4676-ae6a-98b4bc0eed65",
+        "value": "Name: Operation Fake KickOff: Attackers Abuse Recruiters and SaaS to Harvest Work Credentials\nAuthor: AlienVault\nAdversary: O-UNC-038\nTags: [\"credential theft\", \"saas abuse\", \"browser-in-the-box\", \"aitm\", \"mfa bypass\", \"phishing\", \"google workspace\", \"recruitment impersonation\"]\nTgtd countries: []\nMlwr families: []\nAttack_ids: []\nIndustries: [\"Human Resources\", \"Aerospace\", \"Technology\", \"Finance\", \"Retail\", \"Media\", \"Energy\", \"Telecommunications\", \"Manufacturing\", \"Healthcare\", \"Hospitality\", \"Transportation\", \"Construction\", \"Education\", \"Defense\"]"
+      },
+      {
+        "category": "Attribution",
+        "comment": "Adversary",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1784170842",
+        "to_ids": false,
+        "type": "threat-actor",
+        "uuid": "b82de482-4176-48cb-b0bc-6e0b58f8ed79",
+        "value": "O-UNC-038"
+      },
+      {
+        "category": "Network activity",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1784465028",
+        "to_ids": true,
+        "type": "domain",
+        "uuid": "ea3bc3c1-7bfa-46f9-a6df-85e0eadc5402",
+        "value": "fifahr-careers.com",
+        "Tag": [
+          {
+            "colour": "#342294",
+            "local": false,
+            "name": "CommentAdded",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1784465049",
+        "to_ids": true,
+        "type": "domain",
+        "uuid": "9127e37f-360c-4c2c-951e-7a5db7dd201c",
+        "value": "adidas-hiring.com",
+        "Tag": [
+          {
+            "colour": "#342294",
+            "local": false,
+            "name": "CommentAdded",
+            "relationship_type": ""
+          }
+        ]
+      }
+    ]
+  }
+}
