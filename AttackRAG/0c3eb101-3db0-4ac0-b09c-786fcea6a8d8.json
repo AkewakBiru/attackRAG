@@ -1,0 +1,859 @@
+{
+  "Event": {
+    "analysis": "1",
+    "date": "2026-06-24",
+    "extends_uuid": "",
+    "info": "[Threat Intel] Ukraine's UAV Supply Chain Targeted With Besomar-Themed Malware Chain",
+    "protected": false,
+    "publish_timestamp": "1782459192",
+    "published": true,
+    "threat_level_id": "2",
+    "timestamp": "1782459192",
+    "uuid": "0c3eb101-3db0-4ac0-b09c-786fcea6a8d8",
+    "Orgc": {
+      "name": "Rectifyq",
+      "uuid": "cd9bd516-61fa-476b-980f-2f8de03992d4"
+    },
+    "Tag": [
+      {
+        "colour": "#ffffff",
+        "local": false,
+        "name": "tlp:clear",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#004646",
+        "local": false,
+        "name": "type:OSINT",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#b94b1d",
+        "local": false,
+        "name": "rectifyq:mitre-att&ck=\"none-from-src\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#b94b1d",
+        "local": false,
+        "name": "rectifyq:mitre-att&ck=\"from-OTX\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#8ee8d8",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Screen Capture - T1113\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#e7d48a",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"System Owner/User Discovery - T1033\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#47d9d3",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Malicious File - T1204.002\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#56c932",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Symmetric Cryptography - T1573.001\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#5539fe",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Spearphishing Attachment - T1566.001\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#7d7034",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"System Information Discovery - T1082\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#68f2ff",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Data from Local System - T1005\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#a92e1c",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Deobfuscate/Decode Files or Information - T1140\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#43c8db",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Process Injection - T1055\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#bf01b7",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Modify Registry - T1112\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#adf1b0",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Proxy - T1090\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#0c0051",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"File and Directory Discovery - T1083\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#1b0fe1",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Masquerade Task or Service - T1036.004\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#62f4c1",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Process Discovery - T1057\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#a9f8b1",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Exfiltration Over C2 Channel - T1041\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#b76d96",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Registry Run Keys / Startup Folder - T1547.001\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#e08bb2",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Obfuscated Files or Information - T1027\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#92e858",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Web Protocols - T1071.001\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#4c0fbb",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Ingress Tool Transfer - T1105\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#44b2c2",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Hidden Files and Directories - T1564.001\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#e4d611",
+        "local": false,
+        "name": "misp-galaxy:target-information=\"Ukraine\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#49a260",
+        "local": false,
+        "name": "rectifyq:category=\"threat\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#130049",
+        "local": false,
+        "name": "rectifyq:sub-category=\"campaign-analysis\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#18005e",
+        "local": false,
+        "name": "rectifyq:topic=\"supply-chain\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#d92121",
+        "local": false,
+        "name": "rectifyq:target=\"targeted\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#31373d",
+        "local": false,
+        "name": "rectifyq:MY-relevancy=\"not-relevant\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#220082",
+        "local": false,
+        "name": "rectifyq:samples-found-in=\"MalwareBazaar\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#230087",
+        "local": false,
+        "name": "rectifyq:samples-found-in=\"Tria.ge\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#3800d9",
+        "local": false,
+        "name": "rectifyq:action-taken=\"VT-comment\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#3d00e9",
+        "local": false,
+        "name": "rectifyq:action-taken=\"telegram\"",
+        "relationship_type": ""
+      }
+    ],
+    "Attribute": [
+      {
+        "category": "External analysis",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1782356421",
+        "to_ids": false,
+        "type": "link",
+        "uuid": "5e793e60-21bf-43b9-86b3-37ebcfb90250",
+        "value": "https://cyberpress.org/ghostshell-targets-uav-supply/",
+        "Tag": [
+          {
+            "colour": "#6b003a",
+            "local": true,
+            "name": "workflow:todo=\"create-missing-misp-galaxy-cluster\"",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Other",
+        "comment": "Description",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1782356421",
+        "to_ids": false,
+        "type": "text",
+        "uuid": "77955c66-a6a4-4ca2-a2cf-25c989ac2389",
+        "value": "A newly identified threat group, designated as GhostShell, has been conducting cyber operations against Ukraine's unmanned aerial vehicle supply chain since February 2026. The attackers employ malicious archives containing decoy documents that impersonate Besomar, a Ukrainian manufacturer of high-precision interceptor drones, to compromise defense and procurement networks. The attack chain deploys three distinct payloads: a custom backdoor (122.exe) utilizing mTLS client certificates for screen capture and command execution, an in-memory stager (update.exe) disguised as a Windows Health Service that fetches next-stage payloads via Telegram, and a proxy launcher (22.exe) that tunnels traffic through Xray Core to deploy the Vidar v2 information stealer. The targeting strongly suggests a Russian cyber operation, though analysts employ the SOLBIT framework to avoid attribution based on easily forgeable indicators."
+      },
+      {
+        "category": "Other",
+        "comment": "Summary",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1782356421",
+        "to_ids": false,
+        "type": "text",
+        "uuid": "54dc7f2a-eabe-4eb4-888b-8ffc2efd6970",
+        "value": "Name: Ukraine's UAV Supply Chain Targeted With Besomar-Themed Malware Chain\nAuthor: AlienVault\nAdversary: GhostShell\nTags: [\"ghostshell\", \"uav\", \"ukraine\", \"drones\", \"defense\", \"supply chain\", \"vidar\", \"besomar\"]\nTgtd countries: [\"Ukraine\"]\nMlwr families: [\"Vidar\"]\nAttack_ids: [\"T1113\", \"T1033\", \"T1204.002\", \"T1573.001\", \"T1566.001\", \"T1082\", \"T1005\", \"T1140\", \"T1055\", \"T1112\", \"T1090\", \"T1083\", \"T1036.004\", \"T1057\", \"T1041\", \"T1547.001\", \"T1027\", \"T1071.001\", \"T1105\", \"T1564.001\"]\nIndustries: [\"Defense\"]"
+      },
+      {
+        "category": "Attribution",
+        "comment": "Adversary",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1782356421",
+        "to_ids": false,
+        "type": "threat-actor",
+        "uuid": "17a1b572-8f3b-4920-9b7e-e235c0a6af84",
+        "value": "GhostShell"
+      }
+    ],
+    "Object": [
+      {
+        "comment": "",
+        "deleted": false,
+        "description": "File object describing a file with meta-information",
+        "meta-category": "file",
+        "name": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "template_version": "25",
+        "timestamp": "1782457939",
+        "uuid": "87a0a41a-eb18-4f25-b9be-62029e32450d",
+        "Attribute": [
+          {
+            "category": "Payload delivery",
+            "comment": "122.exe (Custom Backdoor)",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "md5",
+            "timestamp": "1782457939",
+            "to_ids": true,
+            "type": "md5",
+            "uuid": "5bdfeb17-af9d-4265-9874-628c9406f919",
+            "value": "6da30ad8677b058fad4d3d3031a428ec",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220082",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#230087",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#342294",
+                "local": false,
+                "name": "CommentAdded",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "122.exe (Custom Backdoor)",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "sha1",
+            "timestamp": "1782456080",
+            "to_ids": true,
+            "type": "sha1",
+            "uuid": "dfe5a653-16b7-4410-be72-0a003988a0fe",
+            "value": "52a1b02e4fe0998069c777bec37eb394781e8fda",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220082",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#230087",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"Tria.ge\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "122.exe (Custom Backdoor)",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "sha256",
+            "timestamp": "1782456080",
+            "to_ids": true,
+            "type": "sha256",
+            "uuid": "6e5a3002-5b92-4cf5-b81c-bbf73f1448cb",
+            "value": "ab5681266f70af7df24383f15de876e411fc18e35cb6f24603b12f580b05ccb3",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220082",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#230087",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"Tria.ge\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "ssdeep",
+            "timestamp": "1782455438",
+            "to_ids": true,
+            "type": "ssdeep",
+            "uuid": "20cc688c-c2e4-4ac4-8f81-6f47e7aac8b6",
+            "value": "6144:mYeLGXzmQdUQv3++++IiMHpJDTQ0X6nIngvn5kma4j5A6j5NCLtqboZW:peqzBZvQJDcvSt4jm6jotxZW"
+          },
+          {
+            "category": "Other",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "size-in-bytes",
+            "timestamp": "1782455438",
+            "to_ids": false,
+            "type": "size-in-bytes",
+            "uuid": "089999e2-97e1-4fed-8702-8a4f19f960b5",
+            "value": "301068"
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "vhash",
+            "timestamp": "1782455438",
+            "to_ids": true,
+            "type": "vhash",
+            "uuid": "361ee6d6-25d6-4b59-9b64-78fae6ad8092",
+            "value": "035066655d155d055az54hz13z3fz"
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "filename",
+            "timestamp": "1782455438",
+            "to_ids": true,
+            "type": "filename",
+            "uuid": "7f624699-acc2-4cd2-b00c-413a1baf0248",
+            "value": "ab5681266f70af7df24383f15de876e411fc18e35cb6f24603b12f580b05ccb3.exe"
+          },
+          {
+            "category": "Other",
+            "comment": "Checked: 26/06/2026\nLast-scan\t:  26/06/2026",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "text",
+            "timestamp": "1782455438",
+            "to_ids": false,
+            "type": "text",
+            "uuid": "33e41492-59f5-4cce-acec-46d9c8b1c730",
+            "value": "122.exe (Custom Backdoor)\r\nType Description: Win32 EXE\nMicrosoft: Trojan:Win32/Casdet!rfn\nVT Total Detection:47/71\nFirst Submission:2026-06-22T07:02:18.000000+00:00\nLast Submission:2026-06-23T00:27:56.000000+00:00"
+          }
+        ]
+      },
+      {
+        "comment": "",
+        "deleted": false,
+        "description": "File object describing a file with meta-information",
+        "meta-category": "file",
+        "name": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "template_version": "25",
+        "timestamp": "1782457960",
+        "uuid": "85a7513f-8b81-426b-887f-b17bb1ba7750",
+        "Attribute": [
+          {
+            "category": "Payload delivery",
+            "comment": "22.exe (Proxy Launcher)",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "md5",
+            "timestamp": "1782457960",
+            "to_ids": true,
+            "type": "md5",
+            "uuid": "5f7f48ee-c4d3-45d0-9a74-57549d5e6567",
+            "value": "d0a66dd44ee64b76de79cddab13d2745",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220082",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#230087",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#342294",
+                "local": false,
+                "name": "CommentAdded",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "22.exe (Proxy Launcher)",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "sha1",
+            "timestamp": "1782456081",
+            "to_ids": true,
+            "type": "sha1",
+            "uuid": "2c80c8d6-5855-49da-a4dd-23ccc6cc0fb6",
+            "value": "c4834de90f419c5517f3a1c13d219d71fc85e742",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220082",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#230087",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"Tria.ge\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "22.exe (Proxy Launcher)",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "sha256",
+            "timestamp": "1782456081",
+            "to_ids": true,
+            "type": "sha256",
+            "uuid": "d44fe61d-7764-4b66-9330-32824160083d",
+            "value": "8de34006dafd990853a45cbe9aaab4ee18c8cd4c1ad0a98fe71f8d63cd60db25",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220082",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#230087",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"Tria.ge\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "ssdeep",
+            "timestamp": "1782455460",
+            "to_ids": true,
+            "type": "ssdeep",
+            "uuid": "036d2190-17d3-4fbe-a9d7-1c2a64b5e39c",
+            "value": "393216:dg20O1AknheBkQxFCWXVD8qC9/fa/wWSo0zqC5h:dsONnhM6AVDBwWazqI"
+          },
+          {
+            "category": "Other",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "size-in-bytes",
+            "timestamp": "1782455460",
+            "to_ids": false,
+            "type": "size-in-bytes",
+            "uuid": "ef3e8024-c5a9-4339-b015-e0c5989a2c41",
+            "value": "16241152"
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "vhash",
+            "timestamp": "1782455460",
+            "to_ids": true,
+            "type": "vhash",
+            "uuid": "6bf00d58-2694-4002-a6da-4ab0c71d3a36",
+            "value": "017086655d75551d15541az2e!z"
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "filename",
+            "timestamp": "1782455460",
+            "to_ids": true,
+            "type": "filename",
+            "uuid": "4473e81b-7b5d-4e4f-a0be-0f5f7a795543",
+            "value": "8de34006dafd990853a45cbe9aaab4ee18c8cd4c1ad0a98fe71f8d63cd60db25.exe"
+          },
+          {
+            "category": "Other",
+            "comment": "Checked: 26/06/2026\nLast-scan\t:  26/06/2026",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "text",
+            "timestamp": "1782455460",
+            "to_ids": false,
+            "type": "text",
+            "uuid": "cbb06de9-858c-40f0-993f-48b7cec217cc",
+            "value": "22.exe (Proxy Launcher)\r\nType Description: Win32 EXE\nMicrosoft: Trojan:Win32/Casdet!rfn\nVT Total Detection:43/71\nFirst Submission:2026-06-22T07:03:14.000000+00:00\nLast Submission:2026-06-22T22:54:56.000000+00:00"
+          }
+        ]
+      },
+      {
+        "comment": "",
+        "deleted": false,
+        "description": "File object describing a file with meta-information",
+        "meta-category": "file",
+        "name": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "template_version": "25",
+        "timestamp": "1782457981",
+        "uuid": "33c7b68a-626a-4e1e-9788-d59706435d15",
+        "Attribute": [
+          {
+            "category": "Payload delivery",
+            "comment": "update.exe (In-Memory Stager)",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "md5",
+            "timestamp": "1782457981",
+            "to_ids": true,
+            "type": "md5",
+            "uuid": "032e4898-6b74-4304-b117-95270bf7259a",
+            "value": "16a59e1fece21ca5394a8ec9ea596fec",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220082",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#230087",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#342294",
+                "local": false,
+                "name": "CommentAdded",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "update.exe (In-Memory Stager)",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "sha1",
+            "timestamp": "1782456082",
+            "to_ids": true,
+            "type": "sha1",
+            "uuid": "51e1bfe2-31d5-4f37-9e46-7622e0eed308",
+            "value": "4b5f407f5966f49f8c1005a94a822c83b20fa325",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220082",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#230087",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"Tria.ge\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "update.exe (In-Memory Stager)",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "sha256",
+            "timestamp": "1782456082",
+            "to_ids": true,
+            "type": "sha256",
+            "uuid": "de7e4b7f-619a-4a57-90a3-576c3e7bb534",
+            "value": "b1834634820ae696f0514ca2b6723061f115857232306e573f4d115bc6ead012",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220082",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#230087",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"Tria.ge\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "ssdeep",
+            "timestamp": "1782455482",
+            "to_ids": true,
+            "type": "ssdeep",
+            "uuid": "8ae4021f-e204-4fdd-b45c-8dc4295d99f1",
+            "value": "384:8eypKGePfzRqirEG2RrVVlRW1kaqZ044m18kDvFFrWMaW:7yaEirEG2UkaI51nDvFh"
+          },
+          {
+            "category": "Other",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "size-in-bytes",
+            "timestamp": "1782455482",
+            "to_ids": false,
+            "type": "size-in-bytes",
+            "uuid": "e1bef0c3-da68-4c1f-9d4c-a77417330230",
+            "value": "23552"
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "vhash",
+            "timestamp": "1782455482",
+            "to_ids": true,
+            "type": "vhash",
+            "uuid": "373d55ab-2f86-4bba-a944-c03741eb90cd",
+            "value": "0240a66d6515151c051dbz1a1alz2fz"
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "filename",
+            "timestamp": "1782455482",
+            "to_ids": true,
+            "type": "filename",
+            "uuid": "2db555bc-8e5c-4760-bf48-0dda369886be",
+            "value": "SecurityHealthService.exe"
+          },
+          {
+            "category": "Other",
+            "comment": "Checked: 26/06/2026\nLast-scan\t:  26/06/2026",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "text",
+            "timestamp": "1782455482",
+            "to_ids": false,
+            "type": "text",
+            "uuid": "2d8ed9de-0fad-4187-a48d-ef6a417ee0dd",
+            "value": "update.exe (In-Memory Stager)\r\nType Description: Win32 EXE\nMicrosoft: Trojan:Win64/Meterpreter.SPR!MTB\nVT Total Detection:34/71\nFirst Submission:2026-06-22T22:25:03.000000+00:00\nLast Submission:2026-06-22T23:26:58.000000+00:00"
+          }
+        ]
+      }
+    ]
+  }
+}

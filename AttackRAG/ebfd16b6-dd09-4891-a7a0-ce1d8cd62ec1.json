@@ -1,0 +1,1493 @@
+{
+  "Event": {
+    "analysis": "1",
+    "date": "2026-02-10",
+    "extends_uuid": "",
+    "info": "[Threat Intel] Cryptocurrency Sector Targeted with New Tooling and AI-Enabled Social Engineering",
+    "protected": false,
+    "publish_timestamp": "1780025022",
+    "published": true,
+    "threat_level_id": "2",
+    "timestamp": "1779535989",
+    "uuid": "ebfd16b6-dd09-4891-a7a0-ce1d8cd62ec1",
+    "Orgc": {
+      "name": "Rectifyq",
+      "uuid": "cd9bd516-61fa-476b-980f-2f8de03992d4"
+    },
+    "Tag": [
+      {
+        "colour": "#6e57da",
+        "local": false,
+        "name": "misp-galaxy:producer=\"Mandiant\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#ffffff",
+        "local": false,
+        "name": "tlp:clear",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#004646",
+        "local": false,
+        "name": "type:OSINT",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#b94b1d",
+        "local": false,
+        "name": "rectifyq:mitre-att&ck=\"none-from-src\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#b94b1d",
+        "local": false,
+        "name": "rectifyq:mitre-att&ck=\"from-OTX\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#e08bb2",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Obfuscated Files or Information - T1027\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#3b33aa",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Subvert Trust Controls - T1553\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#20f80d",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Command and Scripting Interpreter - T1059\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#fdd85e",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Access Token Manipulation - T1134\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#bb2745",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Standard Encoding - T1132.001\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#3909cc",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Automated Collection - T1119\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#cb2c9b",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Dynamic-link Library Injection - T1055.001\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#a92e1c",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Deobfuscate/Decode Files or Information - T1140\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#68f2ff",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Data from Local System - T1005\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#a9bb6d",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Credentials from Password Stores - T1555\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#72ee33",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Keylogging - T1056.001\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#3780c6",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"User Execution - T1204\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#49a260",
+        "local": false,
+        "name": "rectifyq:category=\"threat\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#130049",
+        "local": false,
+        "name": "rectifyq:sub-category=\"campaign-analysis\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#18005c",
+        "local": false,
+        "name": "rectifyq:topic=\"ai\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#1a0063",
+        "local": false,
+        "name": "rectifyq:topic=\"web3\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#1a0065",
+        "local": false,
+        "name": "rectifyq:topic=\"crypto-related\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#ffd12e",
+        "local": false,
+        "name": "rectifyq:target=\"broad-based\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#55acee",
+        "local": false,
+        "name": "rectifyq:MY-relevancy=\"potentially-relevant\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#0088cc",
+        "local": false,
+        "name": "misp-galaxy:country=\"north korea\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#3500ca",
+        "local": false,
+        "name": "rectifyq:detection-rules=\"yara-from-src\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#0088cc",
+        "local": false,
+        "name": "misp-galaxy:malpedia=\"SUGARLOADER\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#0088cc",
+        "local": false,
+        "name": "misp-galaxy:sector=\"Finance\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#0088cc",
+        "local": false,
+        "name": "misp-galaxy:sector=\"Manufacturing\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#0088cc",
+        "local": false,
+        "name": "misp-galaxy:sector=\"Transport\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#626567",
+        "local": false,
+        "name": "rectifyq:no-samples-in=\"Tria.ge\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#3800d9",
+        "local": false,
+        "name": "rectifyq:action-taken=\"VT-comment\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#3d00e9",
+        "local": false,
+        "name": "rectifyq:action-taken=\"telegram\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#220082",
+        "local": false,
+        "name": "rectifyq:samples-found-in=\"MalwareBazaar\"",
+        "relationship_type": ""
+      }
+    ],
+    "Attribute": [
+      {
+        "category": "External analysis",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1770692413",
+        "to_ids": false,
+        "type": "link",
+        "uuid": "b95c1a42-c528-4ed5-b300-a2b0b42b2184",
+        "value": "https://cloud.google.com/blog/topics/threat-intelligence/unc1069-targets-cryptocurrency-ai-social-engineering"
+      },
+      {
+        "category": "Other",
+        "comment": "Description",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1770692413",
+        "to_ids": false,
+        "type": "text",
+        "uuid": "39ab3e3e-d45b-4719-9b7e-981673a7d762",
+        "value": "North Korean threat actor UNC1069 has evolved its tactics to target the cryptocurrency and decentralized finance sectors. In a recent intrusion, they deployed seven unique malware families, including new tools SILENCELIFT, DEEPBREATH, and CHROMEPUSH, designed to capture host and victim data. The attack utilized social engineering involving a compromised Telegram account, fake Zoom meeting, and reported AI-generated video. UNC1069 has shifted from spear-phishing to targeting Web3 industry entities like centralized exchanges, software developers, and venture capital firms. The intrusion demonstrated sophisticated techniques to bypass macOS security features and harvest credentials, browser data, and cryptocurrency information. This marks a significant expansion in UNC1069's capabilities and highlights their focus on financial theft and fueling future social engineering campaigns."
+      },
+      {
+        "category": "Other",
+        "comment": "Summary",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1770692413",
+        "to_ids": false,
+        "type": "text",
+        "uuid": "c8458997-19f7-4437-87b1-f90bb5cc8602",
+        "value": "Name: Cryptocurrency Sector Targeted with New Tooling and AI-Enabled Social Engineering\nAuthor: AlienVault\nAdversary: UNC1069\nTags: [\"macos\", \"deepbreath\", \"chromepush\", \"hypercall\", \"silencelift\", \"waveshaper\", \"north korea\", \"sugarloader\", \"hiddencall\", \"social engineering\", \"cryptocurrency\", \"malware\", \"ai\", \"web3\"]\nTgtd countries: []\nMlwr families: []\nAttack_ids: [\"T1027\", \"T1553\", \"T1059\", \"T1134\", \"T1132.001\", \"T1119\", \"T1055.001\", \"T1140\", \"T1005\", \"T1555\", \"T1056.001\", \"T1204\"]\nIndustries: [\"Finance\", \"Technology\"]"
+      },
+      {
+        "category": "Attribution",
+        "comment": "Adversary",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1770692413",
+        "to_ids": false,
+        "type": "threat-actor",
+        "uuid": "5ee36c18-0429-4c2a-966a-f928961f0618",
+        "value": "UNC1069"
+      },
+      {
+        "category": "Payload delivery",
+        "comment": "HYPERCALL configuration (executes itself with sudo) No sample in VT\r\nLast check:10/02/2026",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1779535982",
+        "to_ids": true,
+        "type": "sha256",
+        "uuid": "47f2be82-134b-46a8-91db-75a3d5e4409b",
+        "value": "03f00a143b8929585c122d490b6a3895d639c17d92c2223917e3a9ca1b8d30f9",
+        "Tag": [
+          {
+            "colour": "#260091",
+            "local": false,
+            "name": "rectifyq:ioc=\"enriched\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#626567",
+            "local": false,
+            "name": "rectifyq:no-samples-in=\"VirusTotal\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#626567",
+            "local": false,
+            "name": "rectifyq:no-samples-in=\"Tria.ge\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#626567",
+            "local": false,
+            "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Payload delivery",
+        "comment": "CHROMEPUSH No sample in VT\r\nLast check:10/02/2026",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1779535984",
+        "to_ids": true,
+        "type": "sha256",
+        "uuid": "88141622-9074-4a02-ba96-66ed06eb9f9d",
+        "value": "603848f37ab932dccef98ee27e3c5af9221d3b6ccfe457ccf93cb572495ac325",
+        "Tag": [
+          {
+            "colour": "#260091",
+            "local": false,
+            "name": "rectifyq:ioc=\"enriched\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#626567",
+            "local": false,
+            "name": "rectifyq:no-samples-in=\"VirusTotal\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#626567",
+            "local": false,
+            "name": "rectifyq:no-samples-in=\"Tria.ge\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#626567",
+            "local": false,
+            "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Payload delivery",
+        "comment": "DEEPBREATH No sample in VT\r\nLast check:10/02/2026",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1779535986",
+        "to_ids": true,
+        "type": "sha256",
+        "uuid": "c845183c-2e2d-4cee-8273-a53cf7fee004",
+        "value": "b452c2da7c012eda25a1403b3313444b5eb7c2c3e25eee489f1bd256f8434735",
+        "Tag": [
+          {
+            "colour": "#260091",
+            "local": false,
+            "name": "rectifyq:ioc=\"enriched\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#626567",
+            "local": false,
+            "name": "rectifyq:no-samples-in=\"VirusTotal\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#626567",
+            "local": false,
+            "name": "rectifyq:no-samples-in=\"Tria.ge\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#626567",
+            "local": false,
+            "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Payload delivery",
+        "comment": "SILENCELIFT No sample in VT\r\nLast check:10/02/2026",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1779535987",
+        "to_ids": true,
+        "type": "sha256",
+        "uuid": "854c7aa6-6d95-4ec4-9310-db5535a38b20",
+        "value": "c3e5d878a30a6c46e22d1dd2089b32086c91f13f8b9c413aa84e1dbaa03b9375",
+        "Tag": [
+          {
+            "colour": "#260091",
+            "local": false,
+            "name": "rectifyq:ioc=\"enriched\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#626567",
+            "local": false,
+            "name": "rectifyq:no-samples-in=\"VirusTotal\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#626567",
+            "local": false,
+            "name": "rectifyq:no-samples-in=\"Tria.ge\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#626567",
+            "local": false,
+            "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Payload delivery",
+        "comment": "HYPERCALL No sample in VT\r\nLast check:10/02/2026",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1779535989",
+        "to_ids": true,
+        "type": "sha256",
+        "uuid": "b849d596-cc04-4d24-8ee5-094ea4f6fcee",
+        "value": "c8f7608d4e19f6cb03680941bbd09fe969668bcb09c7ca985048a22e014dffcd",
+        "Tag": [
+          {
+            "colour": "#260091",
+            "local": false,
+            "name": "rectifyq:ioc=\"enriched\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#626567",
+            "local": false,
+            "name": "rectifyq:no-samples-in=\"VirusTotal\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#626567",
+            "local": false,
+            "name": "rectifyq:no-samples-in=\"Tria.ge\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#626567",
+            "local": false,
+            "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "SUGARLOADER C&C",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1770710881",
+        "to_ids": true,
+        "type": "domain",
+        "uuid": "8971b9fc-43f4-4dcd-ba5d-1b5cdac47895",
+        "value": "breakdream.com",
+        "Tag": [
+          {
+            "colour": "#342294",
+            "local": false,
+            "name": "CommentAdded",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "CHROMEPUSH upload server",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1770710903",
+        "to_ids": true,
+        "type": "domain",
+        "uuid": "262e3d1a-8e06-4ce0-8228-f80cfa14a559",
+        "value": "cmailer.pro",
+        "Tag": [
+          {
+            "colour": "#342294",
+            "local": false,
+            "name": "CommentAdded",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "SUGARLOADER C&C",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1770710924",
+        "to_ids": true,
+        "type": "domain",
+        "uuid": "1cee5be6-9fb9-407f-be9c-3a66818ad0ae",
+        "value": "dreamdie.com",
+        "Tag": [
+          {
+            "colour": "#342294",
+            "local": false,
+            "name": "CommentAdded",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "Hosted the payload that was retrieved and executed to commence the initial infection",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1770710945",
+        "to_ids": true,
+        "type": "domain",
+        "uuid": "7cd78f62-2787-4c2f-afb1-b5fd1055f221",
+        "value": "mylingocoin.com",
+        "Tag": [
+          {
+            "colour": "#342294",
+            "local": false,
+            "name": "CommentAdded",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "SILENCELIFT C&C",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1770710967",
+        "to_ids": true,
+        "type": "domain",
+        "uuid": "330c7da5-6979-4224-94b5-a56184284148",
+        "value": "support-zoom.us",
+        "Tag": [
+          {
+            "colour": "#342294",
+            "local": false,
+            "name": "CommentAdded",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "HYPERCALL C&C",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1770710988",
+        "to_ids": true,
+        "type": "domain",
+        "uuid": "77b9789d-2977-48d5-9450-0565730dff3b",
+        "value": "supportzm.com",
+        "Tag": [
+          {
+            "colour": "#342294",
+            "local": false,
+            "name": "CommentAdded",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "HYPERCALL C&C",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1770711010",
+        "to_ids": true,
+        "type": "domain",
+        "uuid": "d70603c4-989e-4d11-940b-f53f0059651d",
+        "value": "zmsupport.com",
+        "Tag": [
+          {
+            "colour": "#342294",
+            "local": false,
+            "name": "CommentAdded",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "Hosted the fake Zoom meeting",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1770711031",
+        "to_ids": true,
+        "type": "hostname",
+        "uuid": "d63c3bd7-054b-4e55-8830-098ae09c50c4",
+        "value": "zoom.uswe05.us",
+        "Tag": [
+          {
+            "colour": "#342294",
+            "local": false,
+            "name": "CommentAdded",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Artifacts dropped",
+        "comment": "IOC-content:rule G_Downloader_HYPERCALL_1 {   \n   \tmeta:   \n   \t\tauthor = \"Google Threat Intelligence Group (GTIG)\"   \n   \t\tdate_created = \"2025-10-24\"   \n   \t\tdate_modified = \"2025-10-24\"   \n   \t\trev = 1   \n   \tstrings:   \n   \t\t$go_build = \"Go build ID:\"   \n   \t\t$go_inf = \"Go buildinf:\"   \n   \t\t$lib1 = \"/inject_mac/inject.go\"   \n   \t\t$lib2 = \"github.com/gorilla/websocket\"   \n   \t\t$func1 = \"t_loader/inject_mac.Inject\"   \n   \t\t$func2 = \"t_loader/common.rc4_decode\"   \n   \t\t$c1 = { 48 BF 00 AC 23 FC 06 00 00 00 0F 1F 00 E8 ?? ?? ?? ?? 48 8B 94 24 ?? ?? ?? ?? 48 8B 32 48 8B 52 ?? 48 8B 76 ?? 48 89 CF 48 89 D9 48 89 C3 48 89 D0 FF D6 }   \n   \t\t$c2 = { 48 89 D6 48 F7 EA 48 01 DA 48 01 CA 48 C1 FA 1A 48 C1 FE 3F 48 29 F2 48 69 D2 00 E1 F5 05 48 29 D3 48 8D 04 19 }   \n   \tcondition:   \n   \t\t(uint32(0) == 0xfeedface or uint32(0) == 0xcafebabe or uint32(0) == 0xbebafeca or uint32(0) == 0xcefaedfe or uint32(0) == 0xfeedfacf or uint32(0) == 0xcffaedfe) and all of ($go*) and any of ($lib*) and any of ($func*) and all of ($c*)   \n   }",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1770692413",
+        "to_ids": true,
+        "type": "yara",
+        "uuid": "cf7b22bf-4a59-41ab-ad00-0e6fc686e019",
+        "value": "0cb0c982cbd55207c4f4d95c193c382502f98bed"
+      },
+      {
+        "category": "Artifacts dropped",
+        "comment": "IOC-content:rule G_APTFIN_Downloader_SUGARLOADER_1 {   \n   \tmeta:   \n   \t\tauthor = \"Google Threat Intelligence Group (GTIG)\"   \n   \t\tmd5 = \"3712793d3847dd0962361aa528fa124c\"   \n   \t\tdate_created = \"2025/10/15\"   \n   \t\tdate_modified = \"2025/10/15\"   \n   \t\trev = 1   \n   \tstrings:   \n   \t\t$ss1 = \"/Library/OSRecovery/com.apple.os.config\"   \n   \t\t$ss2 = \"/Library/Group Containers/OSRecovery\"   \n   \t\t$ss4 = \"_wolfssl_make_rng\"   \n   \tcondition:   \n   \t\tall of them   \n   }",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1770692413",
+        "to_ids": true,
+        "type": "yara",
+        "uuid": "58c4d6a0-3add-4cd8-a97e-ec37929659dc",
+        "value": "4ab192b8b8298bbc157fa7d20e922bf00db7df58"
+      },
+      {
+        "category": "Artifacts dropped",
+        "comment": "IOC-content:rule G_Backdoor_WAVESHAPER_1 {   \n   \tmeta:   \n   \t\tauthor = \"Google Threat Intelligence Group (GTIG)\"   \n   \t\tdate_created = \"2025-11-03\"   \n   \t\tdate_modified = \"2025-11-03\"   \n   \t\tmd5 = \"c91725905b273e81e9cc6983a11c8d60\"   \n   \t\trev = 1   \n   \tstrings:   \n   \t\t$str1 = \"mozilla/4.0 (compatible; msie 8.0; windows nt 5.1; trident/4.0)\"   \n   \t\t$str2 = \"/tmp/.%s\"   \n   \t\t$str3 = \"grep \\\"Install Succeeded\\\" /var/log/install.log | awk '{print $1, $2}'\"   \n   \t\t$str4 = \"sysctl -n hw.model\"   \n   \t\t$str5 = \"sysctl -n machdep.cpu.brand_string\"   \n   \t\t$str6 = \"sw_vers --ProductVersion\"   \n   \tcondition:   \n   \t\tall of them   \n   }",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1770692413",
+        "to_ids": true,
+        "type": "yara",
+        "uuid": "bc326ccd-b6f2-4d8e-9bc3-82866a212e65",
+        "value": "6b372fe49880513178857a66da43b6b760b2eac5"
+      },
+      {
+        "category": "Artifacts dropped",
+        "comment": "IOC-content:rule G_Datamine_CHROMEPUSH_1 {   \n   \tmeta:   \n   \t\tauthor = \"Google Threat Intelligence Group (GTIG)\"   \n   \t\tdate_created = \"2025-11-06\"   \n   \t\tdate_modified = \"2025-11-06\"   \n   \t\trev = 1   \n   \tstrings:   \n   \t\t$s1 = \"%s/CA%02d%02d%02d%02d%02d%02d.dat\"   \n   \t\t$s2 = \"%s/tmpCA.dat\"   \n   \t\t$s3 = \"mouseStates\"   \n   \t\t$s4 = \"touch /Library/Caches/.evt_\"   \n   \t\t$s5 = \"cp -f\"   \n   \t\t$s6 = \"rm -rf\"   \n   \t\t$s7 = \"keylogs\"   \n   \t\t$s8 = \"%s/KL%02d%02d%02d%02d%02d%02d.dat\"   \n   \t\t$s9 = \"%s/tmpKL.dat\"   \n   \t\t$s10 = \"OK: Create data.js success\"   \n   \tcondition:   \n   \t\t(uint32(0) == 0xfeedface or uint32(0) == 0xcefaedfe or uint32(0) == 0xfeedfacf or uint32(0) == 0xcffaedfe or uint32(0) == 0xcafebabe or uint32(0) == 0xbebafeca or uint32(0) == 0xcafebabf or uint32(0) == 0xbfbafeca) and 8 of them   \n   }",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1770692413",
+        "to_ids": true,
+        "type": "yara",
+        "uuid": "615bd0e5-774a-4417-88f7-8a1e0498b8cb",
+        "value": "710bfacd6d55a8794ce11b5143a85f9ca1854433"
+      },
+      {
+        "category": "Artifacts dropped",
+        "comment": "IOC-content:rule G_APTFIN_Downloader_SUGARLOADER_2 {   \n   \tmeta:   \n   \t\tauthor = \"Google Threat Intelligence Group (GTIG)\"   \n   \tstrings:   \n   \t\t$m1 = \"__mod_init_func\\x00lko2\\x00\"   \n   \t\t$m2 = \"__mod_term_func\\x00lko2\\x00\"   \n   \t\t$m3 = \"/usr/lib/libcurl.4.dylib\"   \n   \tcondition:   \n   \t\t(uint32(0) == 0xfeedface or uint32(0) == 0xfeedfacf or uint32(0) == 0xcefaedfe or uint32(0) == 0xcffaedfe or uint32(0) == 0xcafebabe) and (all of ($m1, $m2, $m3))   \n   }",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1770692413",
+        "to_ids": true,
+        "type": "yara",
+        "uuid": "3c415ab1-f8a7-4b38-a65c-3558809c1884",
+        "value": "75e0ecb0228e9d4575614c97710f9f42f48f3736"
+      },
+      {
+        "category": "Artifacts dropped",
+        "comment": "IOC-content:rule G_Datamine_DEEPBREATH_1 {   \n   \tmeta:   \n   \t\tauthor = \"Google Threat Intelligence Group (GTIG)\"   \n   \tstrings:   \n   \t\t$sa1 = \"-fakedel\"   \n   \t\t$sa2 = \"-autodat\"   \n   \t\t$sa3 = \"-datadel\"   \n   \t\t$sa4 = \"-extdata\"   \n   \t\t$sa5 = \"TccClickJack\"   \n   \t\t$sb1 = \"com.apple.TCC\\\" as alias\"   \n   \t\t$sb2 = \"/TCC.db\\\" as alias\"   \n   \t\t$sc1 = \"/group.com.apple.notes\\\") as alias\"   \n   \t\t$sc2 = \".keepcoder.Telegram\\\")\"   \n   \t\t$sc3 = \"Support/Google/Chrome/\\\")\"   \n   \t\t$sc4 = \"Support/BraveSoftware/Brave-Browser/\\\")\"   \n   \t\t$sc5 = \"Support/Microsoft Edge/\\\")\"   \n   \t\t$sc6 = \"& \\\"/Local Extension Settings\\\"\"   \n   \t\t$sc7 = \"& \\\"/Cookies\\\"\"   \n   \t\t$sc8 = \"& \\\"/Login Data\\\"\"   \n   \t\t$sd1 = \"\\\"cp -rf \\\" & quoted form of \"   \n   \tcondition:   \n   \t\t(uint32(0) == 0xfeedfacf) and 2 of ($sa*) and 2 of ($sb*) and 3 of ($sc*) and 1 of ($sd*)   \n   }",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1770692413",
+        "to_ids": true,
+        "type": "yara",
+        "uuid": "69ddb76c-88c7-48bc-ae82-78acfc495912",
+        "value": "8846fe4767326d60fe5d6f215bb5c7d308b0995c"
+      },
+      {
+        "category": "Artifacts dropped",
+        "comment": "IOC-content:rule G_Backdoor_WAVESHAPER_2 {   \n   \tmeta:   \n   \t\tauthor = \"Google Threat Intelligence Group (GTIG)\"   \n   \t\tdate_created = \"2025-11-03\"   \n   \t\tdate_modified = \"2025-11-03\"   \n   \t\tmd5 = \"eb7635f4836c9e0aa4c315b18b051cb5\"   \n   \t\trev = 1   \n   \tstrings:   \n   \t\t$str1 = \"__Z10RunCommand\"   \n   \t\t$str2 = \"__Z11GenerateUID\"   \n   \t\t$str3 = \"__Z11GetResponse\"   \n   \t\t$str4 = \"__Z13WriteCallback\"   \n   \t\t$str5 = \"__Z14ProcessRequest\"   \n   \t\t$str6 = \"__Z14SaveAndExecute\"   \n   \t\t$str7 = \"__Z16MakeStatusString\"   \n   \t\t$str8 = \"__Z24GetCurrentExecutablePath\"   \n   \t\t$str9 = \"__Z7Execute\"   \n   \tcondition:   \n   \t\tall of them   \n   }",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1770692413",
+        "to_ids": true,
+        "type": "yara",
+        "uuid": "face8774-a4ce-490e-bfca-08b711218282",
+        "value": "ad20ee8be71f187596a450a4d9ab03dfca15567f"
+      },
+      {
+        "category": "Artifacts dropped",
+        "comment": "IOC-content:rule G_Backdoor_SILENCELIFT_1 {   \n   \tmeta:   \n   \t\tauthor = \"Google Threat Intelligence Group (GTIG)\"   \n   \t\tmd5 = \"4e4f2dfe143ba261fd8a18d1c4b58f2e\"   \n   \t\tdate_created = \"2025/10/23\"   \n   \t\tdate_modified = \"2025/10/28\"   \n   \t\trev = 2   \n   \tstrings:   \n   \t\t$ss1 = \"/usr/libexec/PlistBuddy -c \\\"print :IOConsoleUsers:0:CGSSessionScreenIsLocked\\\" /dev/stdin 2>/dev/null <<< \\\"$(ioreg -n Root -d1 -a)\\\"\" ascii fullword   \n   \t\t$ss2 = \"pkill -CONT -f\" ascii fullword   \n   \t\t$ss3 = \"pkill -STOP -f\" ascii fullword   \n   \t\t$ss4 = \"/Library/Caches/.Logs.db\" ascii fullword   \n   \t\t$ss5 = \"/Library/Caches/.evt_\"   \n   \t\t$ss6 = \"{\\\"bot_id\\\":\\\"\"   \n   \t\t$ss7 = \"\\\", \\\"status\\\":\"   \n   \t\t$ss8 = \"/Library/Fonts/.analyzed\" ascii fullword   \n   \tcondition:   \n   \t\tall of them   \n   }",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1770692413",
+        "to_ids": true,
+        "type": "yara",
+        "uuid": "a17b2e85-5fb1-4169-9a16-e4e07f6bf0ce",
+        "value": "cd9cf6ec80415dca7ad4c6c976cf8f9df64f4428"
+      }
+    ],
+    "Object": [
+      {
+        "comment": "",
+        "deleted": false,
+        "description": "An object describing a YARA rule (or a YARA rule name) along with its version.",
+        "meta-category": "misc",
+        "name": "yara",
+        "template_uuid": "b5acf82e-ecca-4868-82fe-9dbdf4d808c3",
+        "template_version": "7",
+        "timestamp": "1770709796",
+        "uuid": "73801d00-8949-47b5-a66d-d4b38bed1ef3",
+        "Attribute": [
+          {
+            "category": "Other",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "yara-rule-name",
+            "timestamp": "1770709796",
+            "to_ids": false,
+            "type": "text",
+            "uuid": "ef0a71df-171a-4966-9bdf-292c32ff3dee",
+            "value": "G_Backdoor_WAVESHAPER_1"
+          },
+          {
+            "category": "Other",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "comment",
+            "timestamp": "1770709796",
+            "to_ids": false,
+            "type": "comment",
+            "uuid": "56f24ebb-72f3-4295-851a-e3184cfab619",
+            "value": "G_Backdoor_WAVESHAPER_1"
+          },
+          {
+            "category": "Payload installation",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "yara",
+            "timestamp": "1770709796",
+            "to_ids": true,
+            "type": "yara",
+            "uuid": "03ccd796-76b4-48b7-8426-57c4dda19f04",
+            "value": "rule G_Backdoor_WAVESHAPER_1 {\r\n\tmeta:\r\n\t\tauthor = \"Google Threat Intelligence Group (GTIG)\"\r\n\t\tdate_created = \"2025-11-03\"\r\n\t\tdate_modified = \"2025-11-03\"\r\n\t\tmd5 = \"c91725905b273e81e9cc6983a11c8d60\"\r\n\t\trev = 1\r\n\tstrings:\r\n\t\t$str1 = \"mozilla/4.0 (compatible; msie 8.0; windows nt 5.1; trident/4.0)\"\r\n\t\t$str2 = \"/tmp/.%s\"\r\n\t\t$str3 = \"grep \\\"Install Succeeded\\\" /var/log/install.log | awk '{print $1, $2}'\"\r\n\t\t$str4 = \"sysctl -n hw.model\"\r\n\t\t$str5 = \"sysctl -n machdep.cpu.brand_string\"\r\n\t\t$str6 = \"sw_vers --ProductVersion\"\r\n\tcondition:\r\n\t\tall of them\r\n}"
+          }
+        ]
+      },
+      {
+        "comment": "",
+        "deleted": false,
+        "description": "An object describing a YARA rule (or a YARA rule name) along with its version.",
+        "meta-category": "misc",
+        "name": "yara",
+        "template_uuid": "b5acf82e-ecca-4868-82fe-9dbdf4d808c3",
+        "template_version": "7",
+        "timestamp": "1770709812",
+        "uuid": "f3700f5d-53d5-4560-bc27-3a2fcfabdab9",
+        "Attribute": [
+          {
+            "category": "Other",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "yara-rule-name",
+            "timestamp": "1770709812",
+            "to_ids": false,
+            "type": "text",
+            "uuid": "3d79a9cf-03d1-44b0-a42a-8ad5fa2be672",
+            "value": "G_Backdoor_WAVESHAPER_2"
+          },
+          {
+            "category": "Other",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "comment",
+            "timestamp": "1770709812",
+            "to_ids": false,
+            "type": "comment",
+            "uuid": "c6f47f0c-410c-4349-b659-8772ced2ed3d",
+            "value": "G_Backdoor_WAVESHAPER_2"
+          },
+          {
+            "category": "Payload installation",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "yara",
+            "timestamp": "1770709812",
+            "to_ids": true,
+            "type": "yara",
+            "uuid": "e5501c2b-c207-47e2-a77c-d9511dacabfc",
+            "value": "rule G_Backdoor_WAVESHAPER_2 {\r\n\tmeta:\r\n\t\tauthor = \"Google Threat Intelligence Group (GTIG)\"\r\n\t\tdate_created = \"2025-11-03\"\r\n\t\tdate_modified = \"2025-11-03\"\r\n\t\tmd5 = \"eb7635f4836c9e0aa4c315b18b051cb5\"\r\n\t\trev = 1\r\n\tstrings:\r\n\t\t$str1 = \"__Z10RunCommand\"\r\n\t\t$str2 = \"__Z11GenerateUID\"\r\n\t\t$str3 = \"__Z11GetResponse\"\r\n\t\t$str4 = \"__Z13WriteCallback\"\r\n\t\t$str5 = \"__Z14ProcessRequest\"\r\n\t\t$str6 = \"__Z14SaveAndExecute\"\r\n\t\t$str7 = \"__Z16MakeStatusString\"\r\n\t\t$str8 = \"__Z24GetCurrentExecutablePath\"\r\n\t\t$str9 = \"__Z7Execute\"\r\n\tcondition:\r\n\t\tall of them\r\n}"
+          }
+        ]
+      },
+      {
+        "comment": "",
+        "deleted": false,
+        "description": "An object describing a YARA rule (or a YARA rule name) along with its version.",
+        "meta-category": "misc",
+        "name": "yara",
+        "template_uuid": "b5acf82e-ecca-4868-82fe-9dbdf4d808c3",
+        "template_version": "7",
+        "timestamp": "1770709826",
+        "uuid": "18746c62-cc5f-4ae1-a3b0-b19cd08d89d2",
+        "Attribute": [
+          {
+            "category": "Other",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "yara-rule-name",
+            "timestamp": "1770709826",
+            "to_ids": false,
+            "type": "text",
+            "uuid": "d65020b8-0912-426a-8dbe-a79c3eec3367",
+            "value": "G_Downloader_HYPERCALL_1"
+          },
+          {
+            "category": "Other",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "comment",
+            "timestamp": "1770709826",
+            "to_ids": false,
+            "type": "comment",
+            "uuid": "4b028c7c-1266-491d-a712-79e98885cfd9",
+            "value": "G_Downloader_HYPERCALL_1"
+          },
+          {
+            "category": "Payload installation",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "yara",
+            "timestamp": "1770709826",
+            "to_ids": true,
+            "type": "yara",
+            "uuid": "17789e93-e6b6-4ac3-9a06-65487a459614",
+            "value": "rule G_Downloader_HYPERCALL_1 {\r\n\tmeta:\r\n\t\tauthor = \"Google Threat Intelligence Group (GTIG)\"\r\n\t\tdate_created = \"2025-10-24\"\r\n\t\tdate_modified = \"2025-10-24\"\r\n\t\trev = 1\r\n\tstrings:\r\n\t\t$go_build = \"Go build ID:\"\r\n\t\t$go_inf = \"Go buildinf:\"\r\n\t\t$lib1 = \"/inject_mac/inject.go\"\r\n\t\t$lib2 = \"github.com/gorilla/websocket\"\r\n\t\t$func1 = \"t_loader/inject_mac.Inject\"\r\n\t\t$func2 = \"t_loader/common.rc4_decode\"\r\n\t\t$c1 = { 48 BF 00 AC 23 FC 06 00 00 00 0F 1F 00 E8 ?? ?? ?? ?? 48 8B 94 24 ?? ?? ?? ?? 48 8B 32 48 8B 52 ?? 48 8B 76 ?? 48 89 CF 48 89 D9 48 89 C3 48 89 D0 FF D6 }\r\n\t\t$c2 = { 48 89 D6 48 F7 EA 48 01 DA 48 01 CA 48 C1 FA 1A 48 C1 FE 3F 48 29 F2 48 69 D2 00 E1 F5 05 48 29 D3 48 8D 04 19 }\r\n\tcondition:\r\n\t\t(uint32(0) == 0xfeedface or uint32(0) == 0xcafebabe or uint32(0) == 0xbebafeca or uint32(0) == 0xcefaedfe or uint32(0) == 0xfeedfacf or uint32(0) == 0xcffaedfe) and all of ($go*) and any of ($lib*) and any of ($func*) and all of ($c*)\r\n}"
+          }
+        ]
+      },
+      {
+        "comment": "",
+        "deleted": false,
+        "description": "An object describing a YARA rule (or a YARA rule name) along with its version.",
+        "meta-category": "misc",
+        "name": "yara",
+        "template_uuid": "b5acf82e-ecca-4868-82fe-9dbdf4d808c3",
+        "template_version": "7",
+        "timestamp": "1770709838",
+        "uuid": "c63e4c1c-55a4-4708-a981-41b7c3580f08",
+        "Attribute": [
+          {
+            "category": "Other",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "yara-rule-name",
+            "timestamp": "1770709838",
+            "to_ids": false,
+            "type": "text",
+            "uuid": "5585eb00-317e-4b9f-baf1-c927e301288b",
+            "value": "G_Backdoor_SILENCELIFT_1"
+          },
+          {
+            "category": "Other",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "comment",
+            "timestamp": "1770709838",
+            "to_ids": false,
+            "type": "comment",
+            "uuid": "928e2396-a8a6-4839-9465-0f636a7d9c8c",
+            "value": "G_Backdoor_SILENCELIFT_1"
+          },
+          {
+            "category": "Payload installation",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "yara",
+            "timestamp": "1770709838",
+            "to_ids": true,
+            "type": "yara",
+            "uuid": "c04db175-73a9-42bf-9ea5-7f525d4ba231",
+            "value": "rule G_Backdoor_SILENCELIFT_1 {\r\n\tmeta:\r\n\t\tauthor = \"Google Threat Intelligence Group (GTIG)\"\r\n\t\tmd5 = \"4e4f2dfe143ba261fd8a18d1c4b58f2e\"\r\n\t\tdate_created = \"2025/10/23\"\r\n\t\tdate_modified = \"2025/10/28\"\r\n\t\trev = 2\r\n\tstrings:\r\n\t\t$ss1 = \"/usr/libexec/PlistBuddy -c \\\"print :IOConsoleUsers:0:CGSSessionScreenIsLocked\\\" /dev/stdin 2>/dev/null <<< \\\"$(ioreg -n Root -d1 -a)\\\"\" ascii fullword\r\n\t\t$ss2 = \"pkill -CONT -f\" ascii fullword\r\n\t\t$ss3 = \"pkill -STOP -f\" ascii fullword\r\n\t\t$ss4 = \"/Library/Caches/.Logs.db\" ascii fullword\r\n\t\t$ss5 = \"/Library/Caches/.evt_\"\r\n\t\t$ss6 = \"{\\\"bot_id\\\":\\\"\"\r\n\t\t$ss7 = \"\\\", \\\"status\\\":\"\r\n\t\t$ss8 = \"/Library/Fonts/.analyzed\" ascii fullword\r\n\tcondition:\r\n\t\tall of them\r\n}"
+          }
+        ]
+      },
+      {
+        "comment": "",
+        "deleted": false,
+        "description": "An object describing a YARA rule (or a YARA rule name) along with its version.",
+        "meta-category": "misc",
+        "name": "yara",
+        "template_uuid": "b5acf82e-ecca-4868-82fe-9dbdf4d808c3",
+        "template_version": "7",
+        "timestamp": "1770709852",
+        "uuid": "854eb9f8-4d75-439a-adf7-e8c94eba51d2",
+        "Attribute": [
+          {
+            "category": "Other",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "yara-rule-name",
+            "timestamp": "1770709852",
+            "to_ids": false,
+            "type": "text",
+            "uuid": "a2e5d85c-4995-407d-9c98-9e2bbb3bccdd",
+            "value": "G_APTFIN_Downloader_SUGARLOADER_1"
+          },
+          {
+            "category": "Other",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "comment",
+            "timestamp": "1770709852",
+            "to_ids": false,
+            "type": "comment",
+            "uuid": "ab47a9a0-4ef8-4ba1-8df0-fb34458c55f5",
+            "value": "G_APTFIN_Downloader_SUGARLOADER_1"
+          },
+          {
+            "category": "Payload installation",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "yara",
+            "timestamp": "1770709852",
+            "to_ids": true,
+            "type": "yara",
+            "uuid": "72778fd7-64ed-4484-8ec1-e5f3fb0f24c6",
+            "value": "rule G_APTFIN_Downloader_SUGARLOADER_1 {\r\n\tmeta:\r\n\t\tauthor = \"Google Threat Intelligence Group (GTIG)\"\r\n\t\tmd5 = \"3712793d3847dd0962361aa528fa124c\"\r\n\t\tdate_created = \"2025/10/15\"\r\n\t\tdate_modified = \"2025/10/15\"\r\n\t\trev = 1\r\n\tstrings:\r\n\t\t$ss1 = \"/Library/OSRecovery/com.apple.os.config\"\r\n\t\t$ss2 = \"/Library/Group Containers/OSRecovery\"\r\n\t\t$ss4 = \"_wolfssl_make_rng\"\r\n\tcondition:\r\n\t\tall of them\r\n}"
+          }
+        ]
+      },
+      {
+        "comment": "",
+        "deleted": false,
+        "description": "An object describing a YARA rule (or a YARA rule name) along with its version.",
+        "meta-category": "misc",
+        "name": "yara",
+        "template_uuid": "b5acf82e-ecca-4868-82fe-9dbdf4d808c3",
+        "template_version": "7",
+        "timestamp": "1770709869",
+        "uuid": "084459a7-b120-4b97-9129-32b321c53b08",
+        "Attribute": [
+          {
+            "category": "Other",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "yara-rule-name",
+            "timestamp": "1770709869",
+            "to_ids": false,
+            "type": "text",
+            "uuid": "783f32e5-3a40-49b0-b421-634942161e2a",
+            "value": "G_APTFIN_Downloader_SUGARLOADER_2"
+          },
+          {
+            "category": "Other",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "comment",
+            "timestamp": "1770709869",
+            "to_ids": false,
+            "type": "comment",
+            "uuid": "d6aa7420-734b-4d4a-93b4-95084eccedc5",
+            "value": "G_APTFIN_Downloader_SUGARLOADER_2"
+          },
+          {
+            "category": "Payload installation",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "yara",
+            "timestamp": "1770709869",
+            "to_ids": true,
+            "type": "yara",
+            "uuid": "3778d087-cd38-45a8-a079-abcd2c8eb9b4",
+            "value": "rule G_APTFIN_Downloader_SUGARLOADER_2 {\r\n\tmeta:\r\n\t\tauthor = \"Google Threat Intelligence Group (GTIG)\"\r\n\tstrings:\r\n\t\t$m1 = \"__mod_init_func\\x00lko2\\x00\"\r\n\t\t$m2 = \"__mod_term_func\\x00lko2\\x00\"\r\n\t\t$m3 = \"/usr/lib/libcurl.4.dylib\"\r\n\tcondition:\r\n\t\t(uint32(0) == 0xfeedface or uint32(0) == 0xfeedfacf or uint32(0) == 0xcefaedfe or uint32(0) == 0xcffaedfe or uint32(0) == 0xcafebabe) and (all of ($m1, $m2, $m3))\r\n}"
+          }
+        ]
+      },
+      {
+        "comment": "",
+        "deleted": false,
+        "description": "An object describing a YARA rule (or a YARA rule name) along with its version.",
+        "meta-category": "misc",
+        "name": "yara",
+        "template_uuid": "b5acf82e-ecca-4868-82fe-9dbdf4d808c3",
+        "template_version": "7",
+        "timestamp": "1770709883",
+        "uuid": "162de5ff-6f19-4429-81bc-854cbd440936",
+        "Attribute": [
+          {
+            "category": "Other",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "yara-rule-name",
+            "timestamp": "1770709883",
+            "to_ids": false,
+            "type": "text",
+            "uuid": "18d04af7-c97d-4e86-a884-341a2911bb58",
+            "value": "G_Datamine_DEEPBREATH_1"
+          },
+          {
+            "category": "Other",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "comment",
+            "timestamp": "1770709883",
+            "to_ids": false,
+            "type": "comment",
+            "uuid": "7f281676-0ff6-4ba5-a639-06cc51a6d103",
+            "value": "G_Datamine_DEEPBREATH_1"
+          },
+          {
+            "category": "Payload installation",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "yara",
+            "timestamp": "1770709883",
+            "to_ids": true,
+            "type": "yara",
+            "uuid": "89940289-ad3e-4a39-b1f5-d2e78d0a1b1f",
+            "value": "rule G_Datamine_DEEPBREATH_1 {\r\n\tmeta:\r\n\t\tauthor = \"Google Threat Intelligence Group (GTIG)\"\r\n\tstrings:\r\n\t\t$sa1 = \"-fakedel\"\r\n\t\t$sa2 = \"-autodat\"\r\n\t\t$sa3 = \"-datadel\"\r\n\t\t$sa4 = \"-extdata\"\r\n\t\t$sa5 = \"TccClickJack\"\r\n\t\t$sb1 = \"com.apple.TCC\\\" as alias\"\r\n\t\t$sb2 = \"/TCC.db\\\" as alias\"\r\n\t\t$sc1 = \"/group.com.apple.notes\\\") as alias\"\r\n\t\t$sc2 = \".keepcoder.Telegram\\\")\"\r\n\t\t$sc3 = \"Support/Google/Chrome/\\\")\"\r\n\t\t$sc4 = \"Support/BraveSoftware/Brave-Browser/\\\")\"\r\n\t\t$sc5 = \"Support/Microsoft Edge/\\\")\"\r\n\t\t$sc6 = \"& \\\"/Local Extension Settings\\\"\"\r\n\t\t$sc7 = \"& \\\"/Cookies\\\"\"\r\n\t\t$sc8 = \"& \\\"/Login Data\\\"\"\r\n\t\t$sd1 = \"\\\"cp -rf \\\" & quoted form of \"\r\n\tcondition:\r\n\t\t(uint32(0) == 0xfeedfacf) and 2 of ($sa*) and 2 of ($sb*) and 3 of ($sc*) and 1 of ($sd*)\r\n}"
+          }
+        ]
+      },
+      {
+        "comment": "",
+        "deleted": false,
+        "description": "An object describing a YARA rule (or a YARA rule name) along with its version.",
+        "meta-category": "misc",
+        "name": "yara",
+        "template_uuid": "b5acf82e-ecca-4868-82fe-9dbdf4d808c3",
+        "template_version": "7",
+        "timestamp": "1770709899",
+        "uuid": "8aeb45e3-9e00-4963-b37c-03b00ef452e8",
+        "Attribute": [
+          {
+            "category": "Other",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "yara-rule-name",
+            "timestamp": "1770709899",
+            "to_ids": false,
+            "type": "text",
+            "uuid": "79ebc555-5e66-48e7-ac08-bae8718427b8",
+            "value": "G_Datamine_CHROMEPUSH_1"
+          },
+          {
+            "category": "Other",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "comment",
+            "timestamp": "1770709899",
+            "to_ids": false,
+            "type": "comment",
+            "uuid": "2eee3c03-d602-4619-b2f3-960a69ce95fd",
+            "value": "G_Datamine_CHROMEPUSH_1"
+          },
+          {
+            "category": "Payload installation",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "yara",
+            "timestamp": "1770709899",
+            "to_ids": true,
+            "type": "yara",
+            "uuid": "2b7461c7-040c-4fa0-9fd7-2aeccb4e8c5a",
+            "value": "rule G_Datamine_CHROMEPUSH_1 {\r\n\tmeta:\r\n\t\tauthor = \"Google Threat Intelligence Group (GTIG)\"\r\n\t\tdate_created = \"2025-11-06\"\r\n\t\tdate_modified = \"2025-11-06\"\r\n\t\trev = 1\r\n\tstrings:\r\n\t\t$s1 = \"%s/CA%02d%02d%02d%02d%02d%02d.dat\"\r\n\t\t$s2 = \"%s/tmpCA.dat\"\r\n\t\t$s3 = \"mouseStates\"\r\n\t\t$s4 = \"touch /Library/Caches/.evt_\"\r\n\t\t$s5 = \"cp -f\"\r\n\t\t$s6 = \"rm -rf\"\r\n\t\t$s7 = \"keylogs\"\r\n\t\t$s8 = \"%s/KL%02d%02d%02d%02d%02d%02d.dat\"\r\n\t\t$s9 = \"%s/tmpKL.dat\"\r\n\t\t$s10 = \"OK: Create data.js success\"\r\n\tcondition:\r\n\t\t(uint32(0) == 0xfeedface or uint32(0) == 0xcefaedfe or uint32(0) == 0xfeedfacf or uint32(0) == 0xcffaedfe or uint32(0) == 0xcafebabe or uint32(0) == 0xbebafeca or uint32(0) == 0xcafebabf or uint32(0) == 0xbfbafeca) and 8 of them\r\n}"
+          }
+        ]
+      },
+      {
+        "comment": "",
+        "deleted": false,
+        "description": "File object describing a file with meta-information",
+        "meta-category": "file",
+        "name": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "template_version": "25",
+        "timestamp": "1779535977",
+        "uuid": "1178cad4-227f-4e77-a7e2-b09bb3f748c1",
+        "Attribute": [
+          {
+            "category": "Payload delivery",
+            "comment": "SUGARLOADER",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "md5",
+            "timestamp": "1779535977",
+            "to_ids": true,
+            "type": "md5",
+            "uuid": "dff8b1fc-c81e-4196-bc6f-fd19b79c197d",
+            "value": "ce3aee9c447cecc2907af53a3ab01757",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#342294",
+                "local": false,
+                "name": "CommentAdded",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220082",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "SUGARLOADER",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "sha1",
+            "timestamp": "1779535977",
+            "to_ids": true,
+            "type": "sha1",
+            "uuid": "0ce0c490-ee59-4ab0-a85b-b427f5bee7da",
+            "value": "c37d4e571b13367224c8cc7234fc093920c84a9d",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220082",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "SUGARLOADER",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "sha256",
+            "timestamp": "1779535977",
+            "to_ids": true,
+            "type": "sha256",
+            "uuid": "ff3a7446-8ab6-46bc-b65f-a86f1c9b174a",
+            "value": "1a30d6cdb0b98feed62563be8050db55ae0156ed437701d36a7b46aabf086ede",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220082",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "ssdeep",
+            "timestamp": "1770710730",
+            "to_ids": true,
+            "type": "ssdeep",
+            "uuid": "7cdf5f1c-6a44-437d-8c1b-d2fd862571a3",
+            "value": "98304:jURCagGy4Y9HlRlxOH7ZhWIOUbzshvDPQ0vGcgCinSf:m44Y9FRlq7Z8giE0vGcgCin"
+          },
+          {
+            "category": "Other",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "size-in-bytes",
+            "timestamp": "1770710730",
+            "to_ids": false,
+            "type": "size-in-bytes",
+            "uuid": "0b0e9a12-2d9b-4391-b767-37ddada6c1ad",
+            "value": "5693232"
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "vhash",
+            "timestamp": "1770710730",
+            "to_ids": true,
+            "type": "vhash",
+            "uuid": "770de343-e983-424d-81c9-4773d86e5c0f",
+            "value": "0df41449889edb7f6ca6bc1113d3f033"
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "filename",
+            "timestamp": "1770710730",
+            "to_ids": true,
+            "type": "filename",
+            "uuid": "c7795794-d277-47b1-9c88-f6a7dfbc20a0",
+            "value": "1a30d6cdb0b98feed62563be8050db55ae0156ed437701d36a7b46aabf086ede.bin"
+          },
+          {
+            "category": "Other",
+            "comment": "Checked: 10/02/2026\nLast-scan\t:  10/02/2026",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "text",
+            "timestamp": "1770710730",
+            "to_ids": false,
+            "type": "text",
+            "uuid": "1cff6488-1c03-4ed5-82d3-aa9c5754c52a",
+            "value": "SUGARLOADER\r\nType Description: Mach-O\nMicrosoft: Trojan:MacOS/Multiverze!rfn\nVT Total Detection:28/64\nFirst Submission:2025-10-26T15:30:39.000000+00:00\nLast Submission:2025-10-26T15:30:39.000000+00:00"
+          }
+        ]
+      },
+      {
+        "comment": "",
+        "deleted": false,
+        "description": "File object describing a file with meta-information",
+        "meta-category": "file",
+        "name": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "template_version": "25",
+        "timestamp": "1779535980",
+        "uuid": "35f333b6-b07f-46a3-8d1f-59ccb62c124b",
+        "Attribute": [
+          {
+            "category": "Payload delivery",
+            "comment": "WAVESHAPER",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "md5",
+            "timestamp": "1779535979",
+            "to_ids": true,
+            "type": "md5",
+            "uuid": "237a2bf5-c5d1-4602-aef7-a35b239f9e7c",
+            "value": "eb7635f4836c9e0aa4c315b18b051cb5",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#270095",
+                "local": false,
+                "name": "rectifyq:ioc=\"low-detection-by-any-vendor\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#342294",
+                "local": false,
+                "name": "CommentAdded",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220082",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "WAVESHAPER",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "sha1",
+            "timestamp": "1779535980",
+            "to_ids": true,
+            "type": "sha1",
+            "uuid": "e863050f-f4b4-47e6-a18e-b53018b316b1",
+            "value": "b185d3822ed9c4f1ede49ae4ddf5b22bd911b1e6",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#270095",
+                "local": false,
+                "name": "rectifyq:ioc=\"low-detection-by-any-vendor\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220082",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "WAVESHAPER",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "sha256",
+            "timestamp": "1779535980",
+            "to_ids": true,
+            "type": "sha256",
+            "uuid": "07e8dd31-60cb-4618-8acc-5029d2838593",
+            "value": "b525837273dde06b86b5f93f9aec2c29665324105b0b66f6df81884754f8080d",
+            "Tag": [
+              {
+                "colour": "#260091",
+                "local": false,
+                "name": "rectifyq:ioc=\"enriched\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220085",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"VirusTotal\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#270095",
+                "local": false,
+                "name": "rectifyq:ioc=\"low-detection-by-any-vendor\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#626567",
+                "local": false,
+                "name": "rectifyq:no-samples-in=\"Tria.ge\"",
+                "relationship_type": ""
+              },
+              {
+                "colour": "#220082",
+                "local": false,
+                "name": "rectifyq:samples-found-in=\"MalwareBazaar\"",
+                "relationship_type": ""
+              }
+            ]
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "ssdeep",
+            "timestamp": "1770710794",
+            "to_ids": true,
+            "type": "ssdeep",
+            "uuid": "2ca54268-efce-4173-8a89-95dc0b52267c",
+            "value": "98304:QSHP9xWC/CbcbDMzUkTwmJu5Va4a7xdpj2n8+0hg0:tFLC4PMIkTWg4abd28h"
+          },
+          {
+            "category": "Other",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "size-in-bytes",
+            "timestamp": "1770710794",
+            "to_ids": false,
+            "type": "size-in-bytes",
+            "uuid": "2c4e4feb-8b2d-479b-93c3-2222d1ab3352",
+            "value": "4527752"
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": false,
+            "object_relation": "vhash",
+            "timestamp": "1770710794",
+            "to_ids": true,
+            "type": "vhash",
+            "uuid": "73134255-b07d-4f38-a050-0358c1643e96",
+            "value": "6641f603d8210be4c3602084232f7aaf"
+          },
+          {
+            "category": "Payload delivery",
+            "comment": "",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "filename",
+            "timestamp": "1770710794",
+            "to_ids": true,
+            "type": "filename",
+            "uuid": "773d14b9-17da-4e85-a4b0-3eeb96364b15",
+            "value": "com.apple.mond"
+          },
+          {
+            "category": "Other",
+            "comment": "Checked: 10/02/2026\nLast-scan\t:  10/02/2026",
+            "deleted": false,
+            "disable_correlation": true,
+            "object_relation": "text",
+            "timestamp": "1770710794",
+            "to_ids": false,
+            "type": "text",
+            "uuid": "d93b4577-cd33-4e8c-ba3e-020412826771",
+            "value": "WAVESHAPER\r\nType Description: Mach-O\nMicrosoft: None\nVT Total Detection:1/64\nFirst Submission:2025-10-22T12:14:48.000000+00:00\nLast Submission:2025-10-22T12:14:48.000000+00:00"
+          }
+        ]
+      }
+    ]
+  }
+}

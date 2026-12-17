@@ -1,0 +1,201 @@
+{
+  "Event": {
+    "analysis": "1",
+    "date": "2026-05-04",
+    "extends_uuid": "",
+    "info": "[Threat Intel] Fake PAIP Berhad Site Stealing Pahang Customers' Data and Water Bill Payments",
+    "protected": false,
+    "publish_timestamp": "1781219591",
+    "published": true,
+    "threat_level_id": "3",
+    "timestamp": "1781219591",
+    "uuid": "0a0479bf-0a6f-4a68-a7c4-4f464b202596",
+    "Orgc": {
+      "name": "Rectifyq",
+      "uuid": "cd9bd516-61fa-476b-980f-2f8de03992d4"
+    },
+    "Tag": [
+      {
+        "colour": "#ffffff",
+        "local": false,
+        "name": "tlp:clear",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#004646",
+        "local": false,
+        "name": "type:OSINT",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#0088cc",
+        "local": false,
+        "name": "misp-galaxy:mitre-attack-pattern=\"Phishing - T1660\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#0088cc",
+        "local": false,
+        "name": "misp-galaxy:financial-fraud=\"Fake Website\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#0088cc",
+        "local": false,
+        "name": "misp-galaxy:financial-fraud=\"Fund Transfer\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#49a260",
+        "local": false,
+        "name": "rectifyq:category=\"threat\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#130049",
+        "local": false,
+        "name": "rectifyq:sub-category=\"campaign-analysis\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#ffd12e",
+        "local": false,
+        "name": "rectifyq:target=\"broad-based\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#dd2e44",
+        "local": false,
+        "name": "rectifyq:MY-relevancy=\"relevant\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#0088cc",
+        "local": false,
+        "name": "misp-galaxy:target-information=\"Malaysia\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#3800d9",
+        "local": false,
+        "name": "rectifyq:action-taken=\"VT-comment\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#626567",
+        "local": false,
+        "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#626567",
+        "local": false,
+        "name": "rectifyq:no-samples-in=\"Tria.ge\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#3d00e9",
+        "local": false,
+        "name": "rectifyq:action-taken=\"telegram\"",
+        "relationship_type": ""
+      }
+    ],
+    "Attribute": [
+      {
+        "category": "External analysis",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1780645622",
+        "to_ids": false,
+        "type": "link",
+        "uuid": "d72abd50-69c8-4e8b-8399-cf3629fbc87d",
+        "value": "https://penipu.my/blog/fake-paip-berhad-site-stealing-pahang-customers-data-and-water-bill-payments"
+      },
+      {
+        "category": "Network activity",
+        "comment": "Impersontate PAIP, when customer paying bills, the acc details is personal acc.",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1780651476",
+        "to_ids": true,
+        "type": "domain",
+        "uuid": "8906741d-cc39-458f-a3a6-0c329febca21",
+        "value": "onlinepaip.com",
+        "Tag": [
+          {
+            "colour": "#342294",
+            "local": false,
+            "name": "CommentAdded",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1780651497",
+        "to_ids": true,
+        "type": "ip-dst",
+        "uuid": "819a8ea1-3f09-48a3-bd8d-36d324fc0589",
+        "value": "162.0.239.2",
+        "Tag": [
+          {
+            "colour": "#17fb50",
+            "local": false,
+            "name": "asn:asn=\"22612\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#e80394",
+            "local": false,
+            "name": "asn:as-owner=\"NAMECHEAP-NET\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#d16c37",
+            "local": false,
+            "name": "asn:as-country=\"US\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#0088cc",
+            "local": false,
+            "name": "misp-galaxy:country=\"united states of america\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#342294",
+            "local": false,
+            "name": "CommentAdded",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "External analysis",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1780645754",
+        "to_ids": false,
+        "type": "link",
+        "uuid": "ae72bf86-6812-4981-86ae-50a6b1913de0",
+        "value": "https://www.facebook.com/PAIPBerhad/posts/awas-portal-bayaran-palsupaip-mengambil-maklum-berkenaan-kewujudan-portal-bayara/1497313678848328/"
+      },
+      {
+        "category": "External analysis",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1780645766",
+        "to_ids": false,
+        "type": "link",
+        "uuid": "434d7bbb-b23a-4b0f-93d2-0ef7ebf8c18f",
+        "value": "https://urlscan.io/result/019e8bdc-6540-70aa-9cd9-1a43b7c7af7d/"
+      }
+    ]
+  }
+}

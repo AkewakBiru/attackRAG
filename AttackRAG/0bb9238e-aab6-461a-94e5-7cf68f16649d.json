@@ -1,0 +1,193 @@
+{
+  "Event": {
+    "analysis": "1",
+    "date": "2026-03-14",
+    "extends_uuid": "",
+    "info": "[Threat Intel][PhishHuntMY] Full analysis - BANTUAN TUNAI 2025",
+    "protected": false,
+    "publish_timestamp": "1780025830",
+    "published": true,
+    "threat_level_id": "3",
+    "timestamp": "1774048956",
+    "uuid": "0bb9238e-aab6-461a-94e5-7cf68f16649d",
+    "Orgc": {
+      "name": "Rectifyq",
+      "uuid": "cd9bd516-61fa-476b-980f-2f8de03992d4"
+    },
+    "Tag": [
+      {
+        "colour": "#ffffff",
+        "local": false,
+        "name": "tlp:clear",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#004646",
+        "local": false,
+        "name": "type:OSINT",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#0088cc",
+        "local": false,
+        "name": "misp-galaxy:target-information=\"Malaysia\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#49a260",
+        "local": false,
+        "name": "rectifyq:category=\"threat\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#130049",
+        "local": false,
+        "name": "rectifyq:sub-category=\"campaign-analysis\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#ffd12e",
+        "local": false,
+        "name": "rectifyq:target=\"broad-based\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#dd2e44",
+        "local": false,
+        "name": "rectifyq:MY-relevancy=\"relevant\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#b94b1d",
+        "local": false,
+        "name": "rectifyq:mitre-att&ck=\"none-from-src\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#626567",
+        "local": false,
+        "name": "rectifyq:no-samples-in=\"MalwareBazaar\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#626567",
+        "local": false,
+        "name": "rectifyq:no-samples-in=\"Tria.ge\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#3800d9",
+        "local": false,
+        "name": "rectifyq:action-taken=\"VT-comment\"",
+        "relationship_type": ""
+      },
+      {
+        "colour": "#3d00e9",
+        "local": false,
+        "name": "rectifyq:action-taken=\"telegram\"",
+        "relationship_type": ""
+      }
+    ],
+    "Attribute": [
+      {
+        "category": "External analysis",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1773687534",
+        "to_ids": false,
+        "type": "link",
+        "uuid": "b1ba9bb7-ff97-4fca-aa77-109d747831e4",
+        "value": "https://www.linkedin.com/posts/khairul-zuhaili-4abb2435a_initial-discovery-a-suspicious-activity-7438077834687881216-5pHw"
+      },
+      {
+        "category": "Network activity",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1773752550",
+        "to_ids": true,
+        "type": "url",
+        "uuid": "c9352823-c1ba-4026-8afa-7a8b86d50819",
+        "value": "https://t.me/bantuantngggg/2",
+        "Tag": [
+          {
+            "colour": "#2c2142",
+            "local": false,
+            "name": "false-positive:risk=\"high\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#f08989",
+            "local": false,
+            "name": "NotFoundError",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1773752572",
+        "to_ids": true,
+        "type": "url",
+        "uuid": "7c2446b3-06bd-47cc-be85-bdfdca473cca",
+        "value": "https://bit.ly/4u17ViW",
+        "Tag": [
+          {
+            "colour": "#2c2142",
+            "local": false,
+            "name": "false-positive:risk=\"high\"",
+            "relationship_type": ""
+          },
+          {
+            "colour": "#342294",
+            "local": false,
+            "name": "CommentAdded",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1773752593",
+        "to_ids": true,
+        "type": "url",
+        "uuid": "8df7fef5-3241-4f75-9d4e-1aef2d73de6e",
+        "value": "https://bantuantngonline.blogspot.com/?m=1",
+        "Tag": [
+          {
+            "colour": "#342294",
+            "local": false,
+            "name": "CommentAdded",
+            "relationship_type": ""
+          }
+        ]
+      },
+      {
+        "category": "Network activity",
+        "comment": "",
+        "deleted": false,
+        "disable_correlation": false,
+        "timestamp": "1773752615",
+        "to_ids": true,
+        "type": "hostname",
+        "uuid": "3ef09bdf-e491-427f-99da-b74d1d89b7c6",
+        "value": "bantuantngonline.blogspot.com",
+        "Tag": [
+          {
+            "colour": "#342294",
+            "local": false,
+            "name": "CommentAdded",
+            "relationship_type": ""
+          }
+        ]
+      }
+    ]
+  }
+}
