@@ -1,0 +1,103 @@
+project: "AttackRAG - DSE501 Fall 2026"
+version: "1.0"
+description: >
+  Directory legend mapping the 10 core cyber attack vector folders to their
+  threat scope and the multi-format ingestion techniques used in src/ingest.py.
+output_file: "data/processed_chunks.json"
+
+attack_categories:
+  - id: 1
+    dir: "data/01_edge_zeroday"
+    name: "Edge-Device & Zero-Day Exploitation"
+    represents: "VPN/firewall vulnerabilities, CISA KEV catalog exploits, and edge-device zero-days."
+
+  - id: 2
+    dir: "data/02_ransomware"
+    name: "Ransomware & Double/Triple Extortion"
+    represents: "RaaS operations, data exfiltration combined with encryption, and ransom extortion tactics."
+
+  - id: 3
+    dir: "data/03_phishing_bec"
+    name: "Phishing, BEC & Mobile Social Engineering"
+    represents: "Smishing, vishing, Business Email Compromise (BEC), and AI-crafted pretexting."
+
+  - id: 4
+    dir: "data/04_supply_chain"
+    name: "Third-Party & Software Supply Chain Compromise"
+    represents: "Malicious dependencies, compromised packages, build pipeline attacks, and OAuth token theft."
+
+  - id: 5
+    dir: "data/05_credential_theft"
+    name: "Credential Theft & Infostealer Malware"
+    represents: "Session hijacking, credential stuffing, infostealer logs/TTPs, and MFA bypass techniques."
+
+  - id: 6
+    dir: "data/06_ddos_botnets"
+    name: "Distributed Denial of Service (DDoS) & Botnets"
+    represents: "Volumetric and application-layer extortion attacks, botnet C2 architectures, and amplification."
+
+  - id: 7
+    dir: "data/07_cloud_identity"
+    name: "Cloud Misconfiguration & Identity Abuse"
+    represents: "IAM privilege escalation, exposed cloud storage buckets, leaked API keys, and tenant abuse."
+
+  - id: 8
+    dir: "data/08_web_api"
+    name: "Web Application & API Attacks"
+    represents: "SQL injection (SQLi), Server-Side Request Forgery (SSRF), and Broken Object-Level Authorization (BOLA)."
+
+  - id: 9
+    dir: "data/09_insider_fraud"
+    name: "Malicious Insider & Remote-Worker Fraud"
+    represents: "Internal privilege abuse, intellectual property theft, and fraudulent IT worker infiltration."
+
+  - id: 10
+    dir: "data/10_ai_llm_attacks"
+    name: "AI-Accelerated & Adversarial LLM Attacks"
+    represents: "Prompt injection, model poisoning, RAG manipulation, and AI-assisted malware development."
+
+ingestion_techniques:
+  pdf:
+    parser: "parse_pdf (PyMuPDF / fitz)"
+    sources: "ENISA Threat Landscape, Verizon DBIR, CISA Advisories"
+    strategy: "Extracts text with sort=True to preserve multi-column layouts and converts tables to Markdown rows via find_tables()."
+    chunk_size_chars: 1000
+    overlap_chars: 200
+    metadata_extracted: ["source_file", "format", "page", "attack_category"]
+
+  json_stix:
+    parser: "parse_json_stix (Python json)"
+    sources: "MITRE ATT&CK STIX 2.1 bundles, NVD CVE 2.0 JSON feeds"
+    strategy: "Extracts structured threat objects (attack-pattern, malware, intrusion-set) or CVE records intact to keep IDs linked to descriptions."
+    chunk_size_chars: 1200
+    overlap_chars: 150
+    metadata_extracted: ["source_file", "format", "attack_category", "mitre_id", "tactic", "cve_id", "cvss"]
+
+  yaml:
+    parser: "parse_yaml_rule (PyYAML safe_load_all)"
+    sources: "Sigma detection rules (.yml / .yaml)"
+    strategy: "Preserves complete YAML rule documents and syntax boundaries in fenced code blocks without mid-rule splitting."
+    chunk_size_chars: "intact_per_rule"
+    overlap_chars: 0
+    metadata_extracted: ["source_file", "format", "title", "severity", "tags", "attack_category"]
+
+  markdown_html:
+    parser: "parse_markdown_or_html (BeautifulSoup4 + regex)"
+    sources: "Security blogs, DFIR write-ups, PoC READMEs (.md / .html)"
+    strategy: "Strips web clutter (script, style, nav, footer), converts HTML headings to Markdown markers, splits by header hierarchy, and prepends the section header to every sub-chunk."
+    chunk_size_chars: 900
+    overlap_chars: 150
+    metadata_extracted: ["source_file", "format", "section_header", "attack_category"]
+
+  code_poc:
+    parser: "parse_code_poc (optional extension)"
+    sources: "Proof-of-Concept scripts (.py, .c, .cpp, .sh, .go, .js)"
+    strategy: "Treats source files as untrusted text wrapped in language-tagged Markdown code blocks with whitespace-aware overlap."
+    chunk_size_chars: 1200
+    overlap_chars: 150
+    metadata_extracted: ["source_file", "format", "language", "attack_category"]
+
+chunk_id_policy:
+  method: "deterministic_md5"
+  format: "<file_stem>_<chunk_index>_<md5_8hex>"
+  purpose: "Ensures reproducible retrieved_chunk_ids across benchmark_results.csv and live instructor spot-checks."
