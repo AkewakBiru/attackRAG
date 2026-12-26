@@ -328,26 +328,39 @@ def build_corpus_chunks(
         overlap_tokens=overlap_tokens,
     )
     all_chunks: list[Chunk] = []
-    for path in sorted(data_dir.iterdir()):
-        if not path.is_file() or path.name in _SKIP_FILES:
+    for path in sorted(data_dir.rglob("*")):
+        if not path.is_file() or path.name in _SKIP_FILES or path.name.startswith("."):
             continue
         suffix = path.suffix.lower()
+        if suffix not in (".json", ".yaml", ".yml", ".html", ".htm", ".pdf"):
+            continue
+        # Skip generated benchmark JSON files inside data/.
+        if path.name.startswith("benchmark_"):
+            continue
+
+        attack_category = path.parent.name if path.parent != data_dir else "general"
+        parsed: list[Chunk] = []
         if suffix == ".json":
-            all_chunks.extend(parse_json_file(path, chunker))
+            parsed = parse_json_file(path, chunker)
         elif suffix in (".yaml", ".yml"):
-            all_chunks.extend(parse_yaml_file(path, chunker))
+            parsed = parse_yaml_file(path, chunker)
         elif suffix in (".html", ".htm"):
-            all_chunks.extend(parse_html_file(path, chunker))
+            parsed = parse_html_file(path, chunker)
         elif suffix == ".pdf" and include_pdfs:
-            all_chunks.extend(parse_pdf_file(path, chunker))
+            parsed = parse_pdf_file(path, chunker)
+
+        for chunk in parsed:
+            chunk.metadata["attack_category"] = attack_category
+            chunk.metadata.setdefault("format", chunk.metadata.get("source_format", suffix.lstrip(".")))
+        all_chunks.extend(parsed)
     return all_chunks
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Build dev chunks from AttackRAG/ bounded to BGE's 512-token limit."
+        description="Build dev chunks from data/ bounded to BGE's 512-token limit."
     )
-    parser.add_argument("--data-dir", type=Path, default=Path("AttackRAG"))
+    parser.add_argument("--data-dir", type=Path, default=Path("data"))
     parser.add_argument("--output", type=Path, default=Path("data/dev_chunks.jsonl"))
     parser.add_argument("--model", type=str, default="BAAI/bge-base-en-v1.5")
     parser.add_argument("--max-tokens", type=int, default=400)
