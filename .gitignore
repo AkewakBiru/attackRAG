@@ -223,3 +223,14 @@ __marimo__/
 .streamlit/secrets.toml
 
 .dist
+
+# macOS
+.DS_Store
+
+# AttackRAG generated indexes and local dev benchmarks (keep data/ tracked)
+indexes/
+data/dev_chunks.jsonl
+data/benchmark_*.json
+*.faiss
+*.npy
+*.pkl

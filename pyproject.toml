@@ -1,0 +1,24 @@
+[project]
+name = "attackrag"
+version = "0.1.0"
+description = "AttackRAG: Cyber Threat Intelligence Retrieval-Augmented Generation System"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "beautifulsoup4>=4.12.3",
+    "faiss-cpu>=1.9.0",
+    "numpy>=1.26.4",
+    "pymupdf>=1.25.0",
+    "pyyaml>=6.0.2",
+    "rank-bm25>=0.2.2",
+    "rich>=13.9.4",
+    "sentence-transformers>=3.3.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.4",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
