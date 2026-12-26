@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -23,14 +24,15 @@ class _FakeEmbedder:
     backend: str = "ollama"
     model_name: str = "nomic-embed-text"
 
-    def __init__(self, dim: int = 32) -> None:
+    def __init__(self, dim: int = 64) -> None:
         self.dim = dim
 
     def _encode(self, texts: list[str]) -> np.ndarray:
         vecs = np.zeros((len(texts), self.dim), dtype=np.float32)
         for row, text in enumerate(texts):
             for tok in tokenize_cti(text):
-                bucket = hash(tok) % self.dim
+                digest = hashlib.md5(tok.encode("utf-8")).digest()
+                bucket = int.from_bytes(digest[:4], "little") % self.dim
                 vecs[row, bucket] += 1.0
         norms = np.linalg.norm(vecs, axis=1, keepdims=True)
         return np.ascontiguousarray(vecs / np.maximum(norms, 1e-12), dtype=np.float32)
@@ -193,7 +195,7 @@ def test_rrf_fusion_boosts_consensus_docs() -> None:
 @pytest.mark.parametrize("index_type", ["flat", "hnsw", "ivf", "ivfpq"])
 def test_all_faiss_index_types_build_and_search(tmp_path: Path, index_type: str) -> None:
     chunks = _sample_chunks(80)
-    embedder = _FakeEmbedder(dim=32)
+    embedder = _FakeEmbedder(dim=64)
     embeddings = embedder.embed_passages([c.text for c in chunks], show_progress=False)
 
     cfg = IndexConfig(
