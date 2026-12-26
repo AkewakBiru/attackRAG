@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>#StopRansomware: Ghost (Cring) Ransomware | CISA</title>
+</head>
+<body>
+<main>
+
+<div>
+<a href="#main">Skip to main content</a>
+</div>
+
+<div>
+<div>
+
+<div></div>
+
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div><a href="/"><img/><img/></a></div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div><a href="/"><img/></a></div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<p>Search</p>
+</div>
+<div>
+
+<div> </div>
+</div>
+</div>
+<button>Menu</button>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div><p><center><img/></center></p></div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div>
+<div>
+<div>
+
+<div>
+<div>
+<div>
+<span>Share:</span>
+<div><link/></div>
+<div>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-050a&amp;title=%23StopRansomware%3A%20Ghost%20%28Cring%29%20Ransomware">
+
+<span>
+    Opens in a new window
+  </span>
+</a>
+<a href="https://twitter.com/intent/tweet?text=%23StopRansomware%3A%20Ghost%20%28Cring%29%20Ransomware+https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-050a">
+
+<span>
+    Opens in a new window
+  </span>
+</a>
+<a href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-050a">
+
+<span>
+    Opens in a new window
+  </span>
+</a>
+<a href="mailto:?subject=%23StopRansomware%3A%20Ghost%20%28Cring%29%20Ransomware&amp;body=https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-050a">
+
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<main>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>Cybersecurity Advisory</div>
+<h1>
+<span>#StopRansomware: Ghost (Cring) Ransomware</span>
+</h1>
+<div>
+<div>
+<div>Release Date</div><div><time>February 19, 2025</time></div></div>
+<div>
+<div>Alert Code</div><div>AA25-050A</div></div>
+</div>
+<div>
+<div>
+								Related topics:
+							</div>
+<div>
+<a href="/topics/cyber-threats-and-response">Cyber Threats and Response</a>
+										,
+																																																							<a href="/topics/cyber-threats-and-response/incident-response">Incident Response</a>
+										,
+																																																							<a href="/topics/cyber-threats-and-response/malware-phishing-and-ransomware">Malware, Phishing, and Ransomware</a>
+</div>
+</div>
+</div>
+<div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div>
+<div>
+</div>
+<div>
+<h4>Actions for Organizations to Take Today to Mitigate Cyber Threats Related to Ghost (Cring) Ransomware Activity</h4>
+</div>
+</div>
+<div>
+<ol>
+<li><p>Maintain regular system backups stored separately from the source systems which cannot be altered or encrypted by potentially compromised network devices [CPG 2.R].</p></li>
+<li><p>Patch known vulnerabilities by applying timely security updates to operating systems, software, and firmware within a risk-informed timeframe [CPG 2.F].</p></li>
+<li><p>Common Vulnerabilities and Exposures (CVE): CVE-2018-13379, CVE-2010-2861, CVE-2009-3960, CVE-2021-34473, CVE-2021-34523, CVE-2021-31207.</p></li>
+<li><p>Segment networks to restrict lateral movement from initial infected devices and other devices in the same organization [CPG 2.F].</p></li>
+<li><p>Require Phishing-Resistant MFA for access to all privileged accounts and email services accounts.</p></li>
+</ol>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<h2><strong>Summary</strong></h2>
+<p><em><strong>Note:</strong> This joint Cybersecurity Advisory is part of an ongoing #StopRansomware effort to publish advisories for network defenders that detail various ransomware variants and ransomware threat actors. These #StopRansomware advisories include recently and historically observed tactics, techniques, and procedures (TTPs) and indicators of compromise (IOCs) to help organizations protect against ransomware. Visit </em><a href="https://www.cisa.gov/stopransomware"><em>stopransomware.gov</em></a><em> to see all #StopRansomware advisories and to learn more about other ransomware threats and no-cost resources.</em></p>
+<p>The Federal Bureau of Investigation (FBI), Cybersecurity and Infrastructure Security Agency (CISA), and the Multi-State Information Sharing and Analysis Center (MS-ISAC) are releasing this joint advisory to disseminate known Ghost (Cring)—(“Ghost”)—ransomware IOCs and TTPs identified through FBI investigation as recently as January 2025.</p>
+<p>Beginning early 2021, Ghost actors began attacking victims whose internet facing services ran outdated versions of software and firmware. This indiscriminate targeting of networks containing vulnerabilities has led to the compromise of organizations across more than 70 countries, including organizations in China. Ghost actors, located in China, conduct these widespread attacks for financial gain. Affected victims include critical infrastructure, schools and universities, healthcare, government networks, religious institutions, technology and manufacturing companies, and numerous small- and medium-sized businesses.</p>
+<p>Ghost actors rotate their ransomware executable payloads, switch file extensions for encrypted files, modify ransom note text, and use numerous ransom email addresses, which has led to variable attribution of this group over time. Names associated with this group include Ghost, Cring, Crypt3r, Phantom, Strike, Hello, Wickrme, HsHarada, and Rapture. Samples of ransomware files Ghost used during attacks are: Cring.exe, Ghost.exe, ElysiumO.exe, and Locker.exe.</p>
+<p>Ghost actors use publicly available code to exploit Common Vulnerabilities and Exposures (CVEs) and gain access to internet facing servers. Ghost actors exploit well known vulnerabilities and target networks where available patches have not been applied.</p>
+<p>The FBI, CISA, and MS-ISAC encourage organizations to implement the recommendations in the <strong>Mitigations</strong> section of this advisory to reduce the likelihood and impact of Ghost ransomware incidents.</p>
+<p>Download the PDF version of this report:</p>
+<div>
+<div>
+<a href="/sites/default/files/2026-08/aa25-050a-stopransomware-ghost-cring-ransomware.pdf">AA25-050A #StopRansomware: Ghost (Cring) Ransomware</a>
+<span>(PDF,       1.26 MB
+  )</span>
+</div>
+</div>
+<p>For a downloadable copy of IOCs, see:</p>
+<div>
+<div>
+<a href="/sites/default/files/2025-02/AA25-050A.stix_.xml">AA25-050A STIX XML</a>
+<span>(XML,       78.67 KB
+  )</span>
+</div>
+</div>
+<div>
+<div>
+<a href="/sites/default/files/2025-02/AA25-050A-%23StopRansomware-Ghost-%28Cring%29-Ransomware.stix_.xml">AA25-050A STIX XML (Additional IOCs)</a>
+<span>(XML,       74.01 KB
+  )</span>
+</div>
+</div>
+<div>
+<div>
+<a href="/sites/default/files/2025-02/AA25-050A-%23StopRansomware-Ghost-%28Cring%29-Ransomware.stix_.json">AA25-050A STIX JSON</a>
+<span>(JSON,       68.47 KB
+  )</span>
+</div>
+</div>
+<h2><strong>Technical Details</strong></h2>
+<p><strong>Note:</strong> This advisory uses the <a href="https://attack.mitre.org/versions/v16/">MITRE ATT&amp;CK<sup>®</sup> Matrix for Enterprise</a> framework, version 16.1. See the <strong>MITRE ATT&amp;CK Tactics and Techniques</strong> section of this advisory for a table of the threat actors’ activity mapped to MITRE ATT&amp;CK tactics and techniques.</p>
+<h3>Initial Access</h3>
+<p>The FBI has observed Ghost actors obtaining initial access to networks by exploiting public facing applications that are associated with multiple CVEs [<a href="https://attack.mitre.org/versions/v16/techniques/T1190/">T1190</a>]. Their methodology includes leveraging vulnerabilities in Fortinet FortiOS appliances (<a href="https://nvd.nist.gov/vuln/detail/CVE-2018-13379">CVE-2018-13379</a>), servers running Adobe ColdFusion (<a href="https://nvd.nist.gov/vuln/detail/CVE-2010-2861">CVE-2010-2861</a> and <a href="https://nvd.nist.gov/vuln/detail/CVE-2009-3960">CVE-2009-3960</a>), Microsoft SharePoint (<a href="https://nvd.nist.gov/vuln/detail/CVE-2019-0604">CVE-2019-0604</a>), and Microsoft Exchange (<a href="https://nvd.nist.gov/vuln/detail/CVE-2021-34473">CVE-2021-34473</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2021-34523">CVE-2021-34523</a>, and <a href="https://nvd.nist.gov/vuln/detail/CVE-2021-31207">CVE-2021-31207</a>— commonly referred to as the ProxyShell attack chain).</p>
+<h3>Execution</h3>
+<p>Ghost actors have been observed uploading a web shell [<a href="https://attack.mitre.org/versions/v16/techniques/T1505/003/">T1505.003</a>] to a compromised server and leveraging Windows Command Prompt [<a href="https://attack.mitre.org/versions/v16/techniques/T1059/003/">T1059.003</a>] and/or PowerShell [<a href="https://attack.mitre.org/versions/v16/techniques/T1059/001/">T1059.001</a>] to download and execute <a href="https://attack.mitre.org/software/S0154/">Cobalt Strike</a> Beacon malware [<a href="https://attack.mitre.org/versions/v16/techniques/T1105/">T1105</a>] that is then implanted on victim systems. Despite Ghost actors’ malicious implementation, Cobalt Strike is a commercially available adversary simulation tool often used for the purposes of testing an organization’s security controls.</p>
+<h3>Persistence</h3>
+<p>Persistence is not a major focus for Ghost actors, as they typically only spend a few days on victim networks. In multiple instances, they have been observed proceeding from initial compromise to the deployment of ransomware within the same day. However, Ghost actors sporadically create new local [<a href="https://attack.mitre.org/versions/v16/techniques/T1136/001/">T1136.001</a>] and domain accounts [<a href="https://attack.mitre.org/versions/v16/techniques/T1136/002/">T1136.002</a>] and change passwords for existing accounts [<a href="https://attack.mitre.org/versions/v16/techniques/T1098/">T1098</a>]. In 2024, Ghost actors were observed deploying web shells [<a href="https://attack.mitre.org/versions/v16/techniques/T1505/003/">T1505.003</a>] on victim web servers.</p>
+<h3>Privilege Escalation</h3>
+<p>Ghost actors often rely on built in Cobalt Strike functions to steal process tokens running under the SYSTEM user context to impersonate the SYSTEM user, often for the purpose of running Beacon a second time with elevated privileges [<a href="https://attack.mitre.org/versions/v16/techniques/T1134/001/">T1134.001</a>].</p>
+<p>Ghost actors have been observed using multiple open-source tools in an attempt at privilege escalation through exploitation [<a href="https://attack.mitre.org/versions/v16/techniques/T1068/">T1068</a>] such as “<a href="https://github.com/leitosama/SharpZeroLogon">SharpZeroLogon</a>,” “SharpGPPPass,” “<a href="https://github.com/BeichenDream/BadPotato">BadPotato</a>,” and “<a href="https://github.com/BeichenDream/GodPotato">GodPotato</a>.” These privilege escalation tools would not generally be used by individuals with legitimate access and credentials. </p>
+<p>See <strong>Table 1</strong> for a descriptive listing of tools.</p>
+<h3>Credential Access</h3>
+<p>Ghost actors use the built in Cobalt Strike function “hashdump” or <a href="https://attack.mitre.org/versions/v16/software/S0002/">Mimikatz</a> [<a href="https://attack.mitre.org/versions/v16/techniques/T1003/">T1003</a>] to collect passwords and/or password hashes to aid them with unauthorized logins and privilege escalation or to pivot to other victim devices.</p>
+<h3>Defense Evasion</h3>
+<p>Ghost actors used their access through Cobalt Strike to display a list of running processes [<a href="https://attack.mitre.org/versions/v16/techniques/T1057/">T1057</a>] to determine which antivirus software [<a href="https://attack.mitre.org/versions/v16/techniques/T1518/001/">T1518.001</a>] is running so that it can be disabled [<a href="https://attack.mitre.org/versions/v16/techniques/T1562/001/">T1562.001</a>]. Ghost frequently runs a command to disable Windows Defender on network connected devices. Options used in this command are: Set-MpPreference -DisableRealtimeMonitoring 1 -DisableIntrusionPreventionSystem 1 -DisableBehaviorMonitoring 1 -DisableScriptScanning 1 -DisableIOAVProtection 1 -EnableControlledFolderAccess Disabled -MAPSReporting Disabled -SubmitSamplesConsent NeverSend.</p>
+<h3>Discovery</h3>
+<p>Ghost actors have been observed using other built-in Cobalt Strike commands for domain account discovery [<a href="https://attack.mitre.org/versions/v16/techniques/T1087/002/">T1087.002</a>], open-source tools such as “<a href="https://github.com/mitchmoser/SharpShares">SharpShares</a>” for network share discovery [<a href="https://attack.mitre.org/versions/v16/techniques/T1135/">T1135</a>], and “<a href="https://github.com/k8gege/Ladon">Ladon 911</a>” and “<a href="https://github.com/BronzeTicket/SharpNBTScan">SharpNBTScan</a>” for remote systems discovery [<a href="https://attack.mitre.org/versions/v16/techniques/T1018/">T1018</a>]. Network administrators would be unlikely to use these tools for network share or remote systems discovery.</p>
+<h3>Lateral Movement</h3>
+<p>Ghost actors used elevated access and Windows Management Instrumentation Command-Line (WMIC) [<a href="https://attack.mitre.org/versions/v16/techniques/T1047/">T1047</a>] to run PowerShell commands on additional systems on the victim network— often for the purpose of initiating additional Cobalt Strike Beacon infections. The associated encoded string is a base 64 PowerShell command that always begins with: powershell -nop -w hidden -encodedcommand JABzAD0ATgBlAHcALQBPAGIAagBlAGMAdAAgAEkATwAuAE0AZQBtAG8AcgB5AFMAdAByAGUAYQBtACgALABbAEMAbwBuAHYAZQByAHQAXQA6ADoARgByAG8AbQBCAGEAcwBlADYANABTAHQAcgBpAG4AZwAoACIA… [<a href="https://attack.mitre.org/versions/v16/techniques/T1132/001/">T1132.001</a>][<a href="https://attack.mitre.org/versions/v16/techniques/T1564/003/">T1564.003</a>].</p>
+<p>This string decodes to “$s=New-Object IO.MemoryStream(,[Convert]::FromBase64String(“” and is involved with the execution of Cobalt Strike in memory on the target machine.</p>
+<p><strong>In cases where lateral movement attempts are unsuccessful, Ghost actors have been observed abandoning an attack on a victim.</strong></p>
+<h3>Exfiltration</h3>
+<p>Ghost ransom notes often claim exfiltrated data will be sold if a ransom is not paid. However, Ghost actors do not frequently exfiltrate a significant amount of information or files, such as intellectual property or personally identifiable information (PII), that would cause significant harm to victims if leaked. The FBI has observed limited downloading of data to Cobalt Strike Team Servers [<a href="https://attack.mitre.org/versions/v16/techniques/T1041/">T1041</a>]. Victims and other trusted third parties have reported limited uses of Mega.nz [<a href="https://attack.mitre.org/versions/v16/techniques/T1567/002/">T1567.002</a>] and installed web shells for similar limited data exfiltration. <strong>Note:</strong> The typical data exfiltration is less than hundreds of gigabytes of data.</p>
+<h3>Command and Control</h3>
+<p>Ghost actors rely heavily on Cobalt Strike Beacon malware and Cobalt Strike Team Servers for command and control (C2) operations, which function using hypertext transfer protocol (HTTP) and hypertext transfer protocol secure (HTTPS) [<a href="https://attack.mitre.org/versions/v16/techniques/T1071/001/">T1071.001</a>]. Ghost rarely registers domains associated with their C2 servers. Instead, connections made to a uniform resource identifier (URI) of a C2 server, for the purpose of downloading and executing Beacon malware, directly reference the C2 server’s IP address. For example, http://xxx.xxx.xxx.xxx:80/Google.com where xxx.xxx.xxx.xxx<em> </em>represents the C2 server’s IP address.</p>
+<p>For email communication with victims, Ghost actors use legitimate email services that include traffic encryption features. [<a href="https://attack.mitre.org/versions/v16/techniques/T1573/">T1573</a>] Some examples of emails services that Ghost actors have been observed using are Tutanota, Skiff, ProtonMail, Onionmail, and Mailfence.</p>
+<p><strong>Note:</strong> <strong>Table 2</strong> contains a list of Ghost ransom email addresses.</p>
+<h3>Impact and Encryption</h3>
+<p>Ghost actors use Cring.exe, Ghost.exe, ElysiumO.exe, and Locker.exe, which are all ransomware executables that share similar functionality. Ghost variants can be used to encrypt specific directories or the entire system’s storage [<a href="https://attack.mitre.org/versions/v16/techniques/T1486/">T1486</a>]. The nature of executables’ operability is based on command line arguments used when executing the ransomware file. Various file extensions and system folders are excluded during the encryption process to avoid encrypting files that would render targeted devices inoperable.</p>
+<p>These ransomware payloads clear Windows Event Logs [<a href="https://attack.mitre.org/versions/v16/techniques/T1070/001/">T1070.001</a>], disable the Volume Shadow Copy Service, and delete shadow copies to inhibit system recovery attempts [<a href="https://attack.mitre.org/versions/v16/techniques/T1490/">T1490</a>]. Data encrypted with Ghost ransomware variants cannot be recovered without the decryption key. Ghost actors hold the encrypted data for ransom and typically demand anywhere from tens to hundreds of thousands of dollars in cryptocurrency in exchange for decryption software [<a href="https://attack.mitre.org/versions/v16/techniques/T1486/">T1486</a>].</p>
+<p>The impact of Ghost ransomware activity varies widely on a victim-to-victim basis. Ghost actors tend to move to other targets when confronted with hardened systems, such as those where proper network segmentation prevents lateral moment to other devices.</p>
+<h2><strong>Indicators of Compromise (IOC)</strong></h2>
+<p><strong>Table 1</strong> lists several tools and applications Ghost actors have used for their operations. The use of these tools and applications on a network should be investigated further.</p>
+<p><strong>Note:</strong> Authors of these tools generally state that they should not be used in illegal activity.</p>
+<div>
+<table>
+<caption><em>Table 1: Tools Leveraged by Ghost Actors</em></caption>
+<thead>
+<tr>
+<th>Name</th>
+<th>Description</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cobalt Strike</td>
+<td>Cobalt Strike is penetration testing software. Ghost actors  use an unauthorized version of Cobalt Strike.</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>IOX</td>
+<td>Open-source proxy, used to establish a reverse proxy to a Ghost C2 server from an internal victim device.</td>
+<td>github[.]com/EddieIvan01/iox</td>
+</tr>
+<tr>
+<td>SharpShares.exe</td>
+<td>SharpShares.exe is used to enumerate accessible network shares in a domain. Ghost actors use this primarily for host discovery.</td>
+<td>github[.]com/mitchmoser/SharpShares</td>
+</tr>
+<tr>
+<td>SharpZeroLogon.exe</td>
+<td>SharpZeroLogon.exe attempts to exploit <a href="https://nvd.nist.gov/vuln/detail/CVE-2020-1472">CVE-2020-1472</a> and is run against a target Domain Controller.</td>
+<td>github[.]com/leitosama/SharpZeroLogon</td>
+</tr>
+<tr>
+<td>SharpGPPPass.exe</td>
+<td>SharpGPPPass.exe attempts to exploit <a href="https://nvd.nist.gov/vuln/detail/CVE-2014-1812">CVE-2014-1812</a> and targets XML files created through Group Policy Preferences that may contain passwords.</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>SpnDump.exe</td>
+<td>SpnDump.exe is used to list service principal name identifiers, which Ghost actors use for service and hostname enumeration.</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>NBT.exe</td>
+<td>A compiled version of SharpNBTScan, a NetBIOS scanner. Ghost actors use this tool for hostname and IP address enumeration.</td>
+<td>github[.]com/BronzeTicket/SharpNBTScan</td>
+</tr>
+<tr>
+<td>BadPotato.exe</td>
+<td>BadPotato.exe is an exploitation tool used for privilege escalation.</td>
+<td>github[.]com/BeichenDream/BadPotato</td>
+</tr>
+<tr>
+<td>God.exe</td>
+<td>God.exe is a compiled version of GodPotato and is used for privilege escalation.</td>
+<td>github[.]com/BeichenDream/GodPotato</td>
+</tr>
+<tr>
+<td>HFS (HTTP File Server)</td>
+<td>A portable web server program that Ghost actors use to host files for remote access and exfiltration.</td>
+<td>rejitto[.]com/hfs</td>
+</tr>
+<tr>
+<td>Ladon 911</td>
+<td>A multifunctional scanning and exploitation tool, often used by Ghost actors with the MS17010 option to scan for SMB vulnerabilities associated with <a href="https://nvd.nist.gov/vuln/detail/CVE-2017-0143">CVE-2017-0143</a> and <a href="https://nvd.nist.gov/vuln/detail/CVE-2017-0144">CVE-2017-0144</a>.</td>
+<td>github[.]com/k8gege/Ladon</td>
+</tr>
+<tr>
+<td>Web Shell</td>
+<td>A backdoor installed on a web server that allows for the execution of commands and facilitates persistent access.</td>
+<td>Slight variation of <a></a>github[.]com/BeichenDream/Chunk-Proxy/blob/main/proxy.aspx</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div>
+<table>
+<caption><em>Table 2: MD5 File Hashes Associated with Ghost Ransomware Activity</em></caption>
+<thead>
+<tr>
+<th>File name</th>
+<th>MD5 File Hash</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cring.exe</td>
+<td>c5d712f82d5d37bb284acd4468ab3533</td>
+</tr>
+<tr>
+<td>Ghost.exe</td>
+<td>
+<p>34b3009590ec2d361f07cac320671410</p>
+<p>d9c019182d88290e5489cdf3b607f982</p>
+</td>
+</tr>
+<tr>
+<td>ElysiumO.exe</td>
+<td>
+<p>29e44e8994197bdb0c2be6fc5dfc15c2</p>
+<p>c9e35b5c1dc8856da25965b385a26ec4</p>
+<p>d1c5e7b8e937625891707f8b4b594314</p>
+</td>
+</tr>
+<tr>
+<td>Locker.exe</td>
+<td>ef6a213f59f3fbee2894bd6734bbaed2</td>
+</tr>
+<tr>
+<td>iex.txt, pro.txt (IOX)</td>
+<td>ac58a214ce7deb3a578c10b97f93d9c3</td>
+</tr>
+<tr>
+<td>x86.log (IOX)</td>
+<td>
+<p>c3b8f6d102393b4542e9f951c9435255</p>
+<p>0a5c4ad3ec240fbfd00bdc1d36bd54eb</p>
+</td>
+</tr>
+<tr>
+<td>sp.txt (IOX)</td>
+<td>ff52fdf84448277b1bc121f592f753c5</td>
+</tr>
+<tr>
+<td>main.txt (IOX)</td>
+<td>a2fd181f57548c215ac6891d000ec6b9</td>
+</tr>
+<tr>
+<td>isx.txt (IOX)</td>
+<td>625bd7275e1892eac50a22f8b4a6355d</td>
+</tr>
+<tr>
+<td>sock.txt (IOX)</td>
+<td>db38ef2e3d4d8cb785df48f458b35090</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>Ransom Email Addresses</h3>
+<p><strong>Table 3</strong> is a subset of ransom email addresses that have been included in Ghost ransom notes.</p>
+<div>
+<table>
+<caption><em>Table 3: Ransom Email Addresses</em></caption>
+<thead>
+<tr>
+<th>Email Addresses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>asauribe@tutanota.com</td>
+<td>ghostbackup@skiff.com</td>
+<td>rainbowforever@tutanota.com</td>
+</tr>
+<tr>
+<td>cringghost@skiff.com</td>
+<td>ghosts1337@skiff.com</td>
+<td>retryit1998@mailfence.com</td>
+</tr>
+<tr>
+<td>crptbackup@skiff.com</td>
+<td>ghosts1337@tuta.io</td>
+<td>retryit1998@tutamail.com</td>
+</tr>
+<tr>
+<td>d3crypt@onionmail.org</td>
+<td>ghostsbackup@skiff.com</td>
+<td>rsacrpthelp@skiff.com</td>
+</tr>
+<tr>
+<td>d3svc@tuta.io</td>
+<td>hsharada@skiff.com</td>
+<td>rsahelp@protonmail.com</td>
+</tr>
+<tr>
+<td>eternalnightmare@tutanota.com</td>
+<td>just4money@tutanota.com</td>
+<td>sdghost@onionmail.org</td>
+</tr>
+<tr>
+<td>evilcorp@skiff.com</td>
+<td>kellyreiff@tutanota.com</td>
+<td>shadowghost@skiff.com</td>
+</tr>
+<tr>
+<td>fileunlock@onionmail.org</td>
+<td>kev1npt@tuta.io</td>
+<td>shadowghosts@tutanota.com</td>
+</tr>
+<tr>
+<td>fortihooks@protonmail.com</td>
+<td>lockhelp1998@skiff.com</td>
+<td>summerkiller@mailfence.com</td>
+</tr>
+<tr>
+<td>genesis1337@tutanota.com</td>
+<td>r.heisler@skiff.com</td>
+<td>summerkiller@tutanota.com</td>
+</tr>
+<tr>
+<td>ghost1998@tutamail.com</td>
+<td>rainbowforever@skiff.com</td>
+<td>webroothooks@tutanota.com</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>Ransom Notes</h3>
+<p>Starting approximately in August 2024, Ghost actors began using TOX IDs in ransom notes as an alternative method for communicating with victims. For example: EFE31926F41889DBF6588F27A2EC3A2D7DEF7D2E9E0A1DEFD39B976A49C11F0E19E03998DBDA and E83CD54EAAB0F31040D855E1ED993E2AC92652FF8E8742D3901580339D135C6EBCD71002885B.</p>
+<h2><strong>MITRE ATT&amp;CK Tactics and Techniques</strong></h2>
+<p>See <strong>Table 4 to Table 13</strong> for all referenced threat actor tactics and techniques in this advisory. For assistance with mapping malicious cyber activity to the MITRE ATT&amp;CK framework, version 16.1, see CISA and MITRE ATT&amp;CK’s <a href="https://www.cisa.gov/news-events/news/best-practices-mitre-attckr-mapping">Best Practices for MITRE ATT&amp;CK Mapping</a> and CISA’s <a href="https://github.com/cisagov/Decider/">Decider Tool</a>.</p>
+<div>
+<table>
+<caption><em>Table 4: Initial Access</em></caption>
+<thead>
+<tr>
+<th>Technique Title </th>
+<th>ID</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exploit Public-Facing Application</td>
+<td><a href="https://attack.mitre.org/versions/v16/techniques/T1190/">T1190</a></td>
+<td>Ghost actors exploit multiple vulnerabilities in public-facing systems to gain initial access to servers.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div>
+<table>
+<caption><em>Table 5: Execution</em></caption>
+<thead>
+<tr>
+<th>Technique Title </th>
+<th>ID</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows Management Instrumentation</td>
+<td><a href="https://attack.mitre.org/versions/v16/techniques/T1047/">T1047</a></td>
+<td>Ghost actors abuse WMI to run PowerShell scripts on other devices, resulting in their infection with Cobalt Strike Beacon malware.</td>
+</tr>
+<tr>
+<td>PowerShell</td>
+<td><a href="https://attack.mitre.org/versions/v16/techniques/T1059/001/">T1059.001</a></td>
+<td>Ghost actors use PowerShell for various functions including to deploy Cobalt Strike.</td>
+</tr>
+<tr>
+<td>Windows Command Shell</td>
+<td><a href="https://attack.mitre.org/techniques/T1059/003/">T1059.003</a></td>
+<td>Ghost actors use the Windows Command Shell to download malicious content on to victim servers.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div>
+<table>
+<caption><em>Table 6: Persistence</em></caption>
+<thead>
+<tr>
+<th>Technique Title </th>
+<th>ID</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Account Manipulation</td>
+<td><a href="https://attack.mitre.org/versions/v16/techniques/T1098/">T1098</a></td>
+<td>Ghost actors change passwords for already established accounts.</td>
+</tr>
+<tr>
+<td>Local Account</td>
+<td><a href="https://attack.mitre.org/versions/v16/techniques/T1136/001/">T1136.001</a></td>
+<td>Ghost actors create new accounts or makes modifications to local accounts.</td>
+</tr>
+<tr>
+<td>Domain Account</td>
+<td><a href="https://attack.mitre.org/versions/v16/techniques/T1136/002/">T1136.002</a></td>
+<td>Ghost actors create new accounts or makes modifications to domain accounts.</td>
+</tr>
+<tr>
+<td>Web Shell</td>
+<td><a href="https://attack.mitre.org/versions/v16/techniques/T1505/003/">T1505.003</a></td>
+<td>Ghost actors upload web shells to victim servers to gain access and for persistence.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div>
+<table>
+<caption><em>Table 7: Privilege Escalation</em></caption>
+<thead>
+<tr>
+<th>Technique Title </th>
+<th>ID</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exploitation for Privilege Escalation</td>
+<td><a href="https://attack.mitre.org/versions/v16/techniques/T1068/">T1068</a></td>
+<td>Ghost actors use a suite of open source tools in an attempt to gain elevated privileges through exploitation of vulnerabilities.</td>
+</tr>
+<tr>
+<td>Token Impersonation/Theft</td>
+<td><a href="https://attack.mitre.org/versions/v16/techniques/T1134/001/">T1134.001</a></td>
+<td>Ghost actors use Cobalt Strike to steal process tokens of processes running at a higher privilege.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div>
+<table>
+<caption><em>Table 8: Defense Evasion</em></caption>
+<thead>
+<tr>
+<th>Technique Title </th>
+<th>ID</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application Layer Protocol: Web Protocols</td>
+<td><a href="https://attack.mitre.org/versions/v16/techniques/T1071/001/">T1071.001</a></td>
+<td>Ghost actors use HTTP and HTTPS protocols while conducting C2 operations. </td>
+</tr>
+<tr>
+<td>Impair Defenses: Disable or Modify Tools</td>
+<td><a href="https://attack.mitre.org/versions/v16/techniques/T1562/001/">T1562.001</a></td>
+<td>Ghost actors disable antivirus products.</td>
+</tr>
+<tr>
+<td>Hidden Window</td>
+<td><a href="https://attack.mitre.org/versions/v16/techniques/T1564/003/">T1564.003</a></td>
+<td>Ghost actors use PowerShell to conceal malicious content within legitimate appearing command windows.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div>
+<table>
+<caption><em>Table 9: Credential Access</em></caption>
+<thead>
+<tr>
+<th>Technique Title </th>
+<th>ID</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OS Credential Dumping</td>
+<td><a href="https://attack.mitre.org/versions/v16/techniques/T1003/">T1003</a></td>
+<td>Ghost actors use Mimikatz and the Cobalt Strike “hashdump” command to collect passwords and password hashes.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div>
+<table>
+<caption><em>Table 10: Discovery</em></caption>
+<thead>
+<tr>
+<th>Technique Title </th>
+<th>ID</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Remote System Discovery</td>
+<td><a href="https://attack.mitre.org/versions/v16/techniques/T1018/">T1018</a></td>
+<td>Ghost actors use tools like Ladon 911 and ShapNBTScan for remote systems discovery.</td>
+</tr>
+<tr>
+<td>Process Discovery</td>
+<td><a href="https://attack.mitre.org/versions/v16/techniques/T1057/">T1057</a></td>
+<td>Ghost actors run a ps command to list running processes on an infected device.</td>
+</tr>
+<tr>
+<td>Domain Account Discovery</td>
+<td><a href="https://attack.mitre.org/techniques/T1087/002">T1087.002</a></td>
+<td>Ghost actors run commands such as net group “Domain Admins” /domain to discover a list of domain administrator accounts.</td>
+</tr>
+<tr>
+<td>Network Share Discovery</td>
+<td><a href="https://attack.mitre.org/versions/v16/techniques/T1135/">T1135</a></td>
+<td>Ghost actors use various tools for network share discovery for the purpose of host enumeration.</td>
+</tr>
+<tr>
+<td>Software Discovery</td>
+<td><a href="https://attack.mitre.org/versions/v16/techniques/T1518/">T1518</a></td>
+<td>Ghost actors use their access to determine which antivirus software is running.</td>
+</tr>
+<tr>
+<td>Security Software Discovery</td>
+<td><a href="https://attack.mitre.org/versions/v16/techniques/T1518/001/">T1518.001</a></td>
+<td>Ghost actors run Cobalt Strike to enumerate running antivirus software.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div>
+<table>
+<caption><em>Table 11: Exfiltration</em></caption>
+<thead>
+<tr>
+<th>Technique Title </th>
+<th>ID</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exfiltration Over C2 Channel</td>
+<td><a href="https://attack.mitre.org/versions/v16/techniques/T1041/">T1041</a></td>
+<td>Ghost actors use both web shells and Cobalt Strike to exfiltrate limited data.</td>
+</tr>
+<tr>
+<td>Exfiltration to Cloud Storage</td>
+<td><a href="https://attack.mitre.org/versions/v16/techniques/T1567/002/">T1567.002</a></td>
+<td>Ghost actors sometimes use legitimate cloud storage providers such as Mega.nz for malicious exfiltration operations.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div>
+<table>
+<caption><em>Table 12: Command and Control</em></caption>
+<thead>
+<tr>
+<th>Technique Title </th>
+<th>ID</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web Protocols</td>
+<td><a href="https://attack.mitre.org/versions/v16/techniques/T1071/001/">T1071.001</a></td>
+<td>Ghost actors use Cobalt Strike Beacon malware and Cobalt Strike Team Servers which communicate over HTTP and HTTPS.</td>
+</tr>
+<tr>
+<td>Ingress Tool Transfer</td>
+<td><a href="https://attack.mitre.org/versions/v16/techniques/T1105/">T1105</a></td>
+<td>Ghost actors use Cobalt Strike Beacon malware to deliver ransomware payloads to victim servers.</td>
+</tr>
+<tr>
+<td>Standard Encoding</td>
+<td><a href="https://attack.mitre.org/versions/v16/techniques/T1132/001/">T1132.001</a></td>
+<td>Ghost actors use PowerShell commands to encode network traffic which reduces their likelihood of being detected during lateral movement.</td>
+</tr>
+<tr>
+<td>Encrypted Channel</td>
+<td><a href="https://attack.mitre.org/versions/v16/techniques/T1573/">T1573</a></td>
+<td>Ghost actors use encrypted email platforms to facilitate communications. </td>
+</tr>
+</tbody>
+</table>
+</div>
+<div>
+<table>
+<caption><em>Table 13: Impact</em></caption>
+<thead>
+<tr>
+<th>Technique Title </th>
+<th>ID</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data Encrypted for Impact</td>
+<td><a href="https://attack.mitre.org/techniques/T1486">T1486</a></td>
+<td>Ghost actors use ransomware variants Cring.exe, Ghost.exe, ElysiumO.exe, and Locker.exe to encrypt victim files for ransom.</td>
+</tr>
+<tr>
+<td>Inhibit System Recovery</td>
+<td><a href="https://attack.mitre.org/versions/v16/techniques/T1490/">T1490</a></td>
+<td>Ghost actors delete volume shadow copies.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2><strong>Mitigations</strong></h2>
+<p>The FBI, CISA, and MS-ISAC recommend organizations reference their <a href="https://www.cisa.gov/stopransomware/ransomware-guide">#StopRansomware Guide</a> and implement the mitigations below to improve cybersecurity posture on the basis of the Ghost ransomware activity. These mitigations align with the <a href="https://www.cisa.gov/cross-sector-cybersecurity-performance-goals">Cross-Sector Cybersecurity Performance Goals (CPGs)</a> developed by CISA and the National Institute of Standards and Technology (NIST). The CPGs provide a minimum set of practices and protections that CISA and NIST recommend all organizations implement. CISA and NIST based the CPGs on existing cybersecurity frameworks and guidance to protect against the most common and impactful threats, tactics, techniques, and procedures. Visit CISA’s <a href="https://www.cisa.gov/cpg">CPGs webpage</a> for more information on the CPGs, including additional recommended baseline protections.</p>
+<ul>
+<li><strong>Maintain regular system backups</strong> that are known-good and stored offline or are segmented from source systems [<a href="https://www.cisa.gov/cybersecurity-performance-goals-cpgs#SystemBackups2R">CPG 2.R</a>]. Ghost ransomware victims whose backups were unaffected by the ransomware attack were often able to restore operations without needing to contact Ghost actors or pay a ransom.</li>
+<li><strong>Patch known vulnerabilities by </strong>applying timely security updates to operating systems, software, and firmware within a risk-informed timeframe [<a href="https://www.cisa.gov/cybersecurity-performance-goals-cpgs#MitigatingKnownVulnerabilities1E">CPG 1.E</a>].</li>
+<li><strong>Segment networks to restrict lateral movement from initial infected devices and other devices in the same organization [</strong><a href="https://www.cisa.gov/cybersecurity-performance-goals-cpgs#NetworkSegmentation2F">CPG 2.F</a><strong>].</strong></li>
+<li><strong>Require </strong><a href="https://www.cisa.gov/MFA"><strong>Phishing-Resistant MFA</strong></a><strong> for access to all privileged accounts and email services accounts.</strong></li>
+<li><strong>Train users to recognize phishing attempts.</strong></li>
+<li><strong>Monitor for unauthorized use of PowerShell. Ghost actors leverage PowerShell for malicious purposes, although it is often a helpful tool that is used by administrators and defenders to manage system resources. For more information, visit NSA and CISA’s </strong><a href="https://media.defense.gov/2022/Jun/22/2003021689/-1/-1/1/CSI_KEEPING_POWERSHELL_SECURITY_MEASURES_TO_USE_AND_EMBRACE_20220622.PDF">joint guidance</a><strong> on PowerShell best practices.</strong>
+<ul>
+<li>Implement the principle of least privilege when granting permissions so that employees who require access to PowerShell are aligned with organizational business requirements.</li>
+</ul>
+</li>
+<li><strong>Implement allowlisting </strong>for applications, scripts, and network traffic to prevent unauthorized execution and access [<a href="https://www.cisa.gov/cybersecurity-performance-goals-cpgs#DetectingRelevantThreatsandTTPs3A">CPG 3.A</a>].</li>
+<li><strong>Identify, alert on, and investigate abnormal network activity. Ransomware activity generates unusual network traffic across all phases of the attack chain. This includes running scans to discover other network connected devices, running commands to list, add, or alter administrator accounts, using PowerShell to download and execute remote programs, and running scripts not usually seen on a network. Organizations that can successfully identify and investigate this activity are better able to interrupt malicious activity before ransomware is executed [</strong><a href="https://www.cisa.gov/cybersecurity-performance-goals-cpgs#DetectingRelevantThreatsandTTPs3A">CPG 3.A</a><strong>].</strong>
+<ul>
+<li>Ghost actors run a significant number of commands, scripts, and programs that IT administrators would have no legitimate reason for running. Victims who have identified and responded to this unusual behavior have successfully prevented Ghost ransomware attacks.</li>
+</ul>
+</li>
+<li><strong>Limit exposure of services by disabling unused ports</strong> such as, RDP 3398, FTP 21, and SMB 445, and restricting access to essential services through securely configured VPNs or firewalls.</li>
+<li><strong>Enhance email security</strong> by implementing advanced filtering, blocking malicious attachments, and enabling DMARC, DKIM, and SPF to prevent spoofing [<a href="https://www.cisa.gov/cybersecurity-performance-goals-cpgs#EmailSecurity2M">CPG 2.M</a>].</li>
+</ul>
+<h2><strong>Validate Security Controls</strong></h2>
+<p>In addition to applying mitigations, the FBI, CISA, and MS-ISAC recommend exercising, testing, and validating your organization’s security program against the threat behaviors mapped to the MITRE ATT&amp;CK for Enterprise framework in this advisory.</p>
+<p>To get started:</p>
+<ol>
+<li>Select an ATT&amp;CK technique described in this advisory (see <strong>Table 3</strong> to <strong>Table 13</strong>).</li>
+<li>Align your security technologies against the technique.</li>
+<li>Test your technologies against the technique.</li>
+<li>Analyze your detection and prevention technologies’ performance.</li>
+<li>Repeat the process for all security technologies to obtain a set of comprehensive performance data.</li>
+<li>Tune your security program, including people, processes, and technologies, based on the data generated by this process.</li>
+</ol>
+<h2><strong>Reporting</strong></h2>
+<p>Your organization has no obligation to respond or provide information back to the FBI in response to this joint advisory. If, after reviewing the information provided, your organization decides to provide information to the FBI, reporting must be consistent with applicable state and federal laws.</p>
+<p>The FBI is interested in any information that can be shared, to include logs showing communication to and from foreign IP addresses, a sample ransom note, communications with threat actors, Bitcoin wallet information, and/or decryptor files.</p>
+<p>Additional details of interest include a targeted company point of contact, status and scope of infection, estimated loss, operational impact, date of infection, date detected, initial attack vector, and host and network-based indicators.</p>
+<p>The FBI, CISA, and MS-ISAC do not encourage paying ransom as payment does not guarantee victim files will be recovered. Furthermore, payment may also embolden adversaries to target additional organizations, encourage other criminal actors to engage in the distribution of ransomware, and/or fund illicit activities. Regardless of whether you or your organization have decided to pay the ransom, the FBI and CISA urge you to promptly report ransomware incidents to FBI’s <a href="https://www.ic3.gov/Home/ComplaintChoice">Internet Crime Complain Center (IC3)</a>, a <a href="https://www.fbi.gov/contact-us/field-offices">local FBI Field Office</a>, or CISA via the agency’s <a href="https://www.cisa.gov/report">Incident Reporting System</a> or its 24/7 Operations Center (<a href="mailto:report@cisa.gov)or">report@cisa.gov</a>) or by calling 1-844-Say-CISA (1-844-729-2472).</p>
+<h2><strong>Disclaimer</strong></h2>
+<p>The information in this report is being provided “as is” for informational purposes only. The FBI, CISA, and MS-ISAC do not endorse any commercial entity, product, company, or service, including any entities, products, or services linked within this document. Any reference to specific commercial entities, products, processes, or services by service mark, trademark, manufacturer, or otherwise, does not constitute or imply endorsement, recommendation, or favoring by the FBI, CISA, and the MS-ISAC.</p>
+<h2><strong>Version History</strong></h2>
+<p><strong>February 19, 2025:</strong> Initial version.</p>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div><p>This product is provided subject to this <a href="/notification">Notification</a> and this <a href="/privacy-policy">Privacy &amp; Use</a> policy.</p></div></div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div>
+<h3>Tags</h3>
+<div>
+<strong>Advisory CVE</strong>:
+                                                                                                                                                                                                                                                                                                                                                <a href="https://nvd.nist.gov/vuln/detail/CVE-2009-3960">CVE-2009-3960</a>,
+                                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2010-2861">CVE-2010-2861</a>,
+                                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-13379">CVE-2018-13379</a>,
+                                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2019-0604">CVE-2019-0604</a>,
+                                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2021-31207">CVE-2021-31207</a>,
+                                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2021-34473">CVE-2021-34473</a>,
+                                        <a href="https://nvd.nist.gov/vuln/detail/CVE-2021-34523">CVE-2021-34523</a>
+</div>
+<div>
+<strong>Audience</strong>:
+                                                                                                                                                                                                                                                                                                                                                <a href="/audiences/educational-institutions">Educational Institutions</a>,
+                                        <a href="/audiences/faith-based-community">Faith-Based Community</a>,
+                                        <a href="/audiences/industry">Industry</a>,
+                                        <a href="/audiences/small-and-medium-businesses">Small and Medium Businesses</a>
+</div>
+<div>
+<strong>Sector</strong>:
+                                                                                                                                                                                                                                                                                                                                                <a href="/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors/critical-manufacturing-sector">Critical Manufacturing Sector</a>,
+                                        <a href="/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors/government-services-facilities-sector">Government Services and Facilities Sector</a>,
+                                        <a href="/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors/healthcare-and-public-health-sector">Healthcare and Public Health Sector</a>,
+                                        <a href="/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors/information-technology-sector">Information Technology Sector</a>
+</div>
+<div>
+<strong>Topics</strong>:
+                                                                                                                                                                                                                                                                                                                                                <a href="/topics/critical-infrastructure-security-and-resilience">Critical Infrastructure Security and Resilience</a>,
+                                        <a href="/topics/cyber-threats-and-response">Cyber Threats and Response</a>,
+                                        <a href="/topics/cybersecurity-best-practices">Cybersecurity Best Practices</a>,
+                                        <a href="/topics/cyber-threats-and-response/incident-response">Incident Response</a>,
+                                        <a href="/topics/cyber-threats-and-response/malware-phishing-and-ransomware">Malware, Phishing, and Ransomware</a>,
+                                        <a href="/topics/cybersecurity-best-practices/multifactor-authentication">Multifactor Authentication</a>,
+                                        <a href="/topics/cybersecurity-best-practices/organizations-and-cyber-safety">Organizations and Cyber Safety</a>,
+                                        <a href="/topics/risk-management">Risk Management</a>,
+                                        <a href="/topics/cyber-threats-and-advisories/securing-networks">Securing Networks</a>
+</div>
+<div>
+<strong>Co-Sealers and Partners</strong>:
+                                                                                                                                                                                                                                                                                                                                                Federal Bureau of Investigation,
+                                        Multi-State Information Sharing and Analysis Center
+                        </div>
+<div>
+<strong>MITRE ATT&amp;CK TTP</strong>:
+                                                                                                                                                                                                                                                                                                                                                Command and Control (TA0011),
+                                        Credential Access (TA0006),
+                                        Defense Evasion (TA0005),
+                                        Discovery (TA0007),
+                                        Execution (TA0002),
+                                        Exfiltration (TA0010),
+                                        Impact (TA0040),
+                                        Initial Access (TA0001),
+                                        Lateral Movement (TA0008),
+                                        Persistence (TA0003),
+                                        Privilege Escalation (TA0004)
+                        </div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div>
+<div></div>
+<div>
+<div></div>
+<div>
+<h2>Please share your thoughts</h2>
+<p>We recently updated our anonymous <a href="https://cisasurvey.gov1.qualtrics.com/jfe/form/SV_9n4TtB8uttUPaM6?product=https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-050a">product survey</a>; we welcome your feedback.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div>
+<h2><span>Related Advisories</span></h2>
+</div>
+<div>
+<article>
+<div>
+<div>
+<div>
+<div><time>Oct 20, 2026</time>
+</div>
+<div>Cybersecurity Advisory | AA26-293A</div>
+</div>
+<h3>
+<a href="/news-events/cybersecurity-advisories/aa26-293a">
+<span>#StopRansomware: SafePay Ransomware</span>
+</a> </h3>
+</div>
+</div>
+</article>
+<article>
+<div>
+<div>
+<div>
+<div><time>Oct 08, 2026</time>
+</div>
+<div>Cybersecurity Advisory | AA26-281A</div>
+</div>
+<h3>
+<a href="/news-events/cybersecurity-advisories/aa26-281a">
+<span>Chinese Government-linked Cyber Threat Actors Combine Automated and Hands-on Hacking Tools to Steal Sensitive Data </span>
+</a> </h3>
+</div>
+</div>
+</article>
+<article>
+<div>
+<div>
+<div>
+<div><time>Sep 08, 2026</time>
+</div>
+<div>Cybersecurity Advisory | AA26-251A</div>
+</div>
+<h3>
+<a href="/news-events/cybersecurity-advisories/aa26-251a">
+<span>China-Based Artificial Intelligence Companies Conducting Industrial-Scale Distillation Campaigns Against U.S. AI Companies</span>
+</a> </h3>
+</div>
+</div>
+</article>
+<article>
+<div>
+<div>
+<div>
+<div><time>Aug 25, 2026</time>
+</div>
+<div>Cybersecurity Advisory | AA26-237A</div>
+</div>
+<h3>
+<a href="/news-events/cybersecurity-advisories/aa26-237a">
+<span>A Tale of Two SOCs: Insights From Two Red Team Assessments</span>
+</a> </h3>
+</div>
+</div>
+</article>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+
+
+<div>
+<div>
+<div>
+<div><!--BEGIN QUALTRICS WEBSITE FEEDBACK SNIPPET--><div><!--DO NOT REMOVE-CONTENTS PLACED HERE--></div><!--END WEBSITE FEEDBACK SNIPPET--></div></div>
+</div>
+</div>
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+</main>
+</body>
+</html>

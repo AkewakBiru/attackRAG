@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>#StopRansomware: Interlock | CISA</title>
+</head>
+<body>
+<main>
+
+<div>
+<a href="#main">Skip to main content</a>
+</div>
+
+<div>
+<div>
+
+<div></div>
+
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div><a href="/"><img/><img/></a></div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div><a href="/"><img/></a></div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<p>Search</p>
+</div>
+<div>
+
+<div> </div>
+</div>
+</div>
+<button>Menu</button>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div><p><center><img/></center></p></div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div>
+<div>
+<div>
+
+<div>
+<div>
+<div>
+<span>Share:</span>
+<div><link/></div>
+<div>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-203a&amp;title=%23StopRansomware%3A%20Interlock">
+
+<span>
+    Opens in a new window
+  </span>
+</a>
+<a href="https://twitter.com/intent/tweet?text=%23StopRansomware%3A%20Interlock+https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-203a">
+
+<span>
+    Opens in a new window
+  </span>
+</a>
+<a href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-203a">
+
+<span>
+    Opens in a new window
+  </span>
+</a>
+<a href="mailto:?subject=%23StopRansomware%3A%20Interlock&amp;body=https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-203a">
+
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<main>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>Cybersecurity Advisory</div>
+<h1>
+<span>#StopRansomware: Interlock</span>
+</h1>
+<div>
+<div>
+<div>Release Date</div><div><time>July 22, 2025</time></div></div>
+<div>
+<div>Alert Code</div><div>aa25-203a</div></div>
+</div>
+<div> <a href="https://cisasurvey.gov1.qualtrics.com/jfe/form/SV_9n4TtB8uttUPaM6?product=https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-203a">
+      CISA Product Feedback Survey
+    </a>
+</div>
+<div>
+<div>
+								Related topics:
+							</div>
+<div>
+<a href="/topics/cyber-threats-and-response/malware-phishing-and-ransomware">Malware, Phishing, and Ransomware</a>
+										,
+																																																							<a href="/topics/cyber-threats-and-response">Cyber Threats and Response</a>
+</div>
+</div>
+</div>
+<div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div>
+<div>
+</div>
+<div>
+<h4>Actions for Organizations to Take Today to Mitigate Cyber Threats Related to Interlock Ransomware Activity</h4>
+</div>
+</div>
+<div>
+<ol>
+<li><p>Prevent initial access by implementing domain name system (DNS) filtering and web access firewalls, and training users to spot social engineering attempts. </p></li>
+<li><p>Mitigate known vulnerabilities by ensuring operating systems, software, and firmware are patched and up to date.</p></li>
+<li><p>Segment networks to restrict lateral movement from initial infected devices and other devices in the same organization.</p></li>
+<li><p>Implement identity, credential, and access management (ICAM) policies across the organization and then require multifactor authentication (MFA) for all services to the extent possible.</p></li>
+</ol>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<h2><strong>Summary</strong></h2>
+<p><em><strong>Note</strong>: This joint Cybersecurity Advisory is part of an ongoing #StopRansomware effort to publish advisories for network defenders that detail various ransomware variants and ransomware threat actors. These #StopRansomware advisories include recently and historically observed tactics, techniques, and procedures (TTPs) and indicators of compromise (IOCs) to help organizations protect against ransomware. Visit </em><a href="/stopransomware/stopransomware"><em>stopransomware.gov</em></a><em> to see all #StopRansomware advisories and to learn more about other ransomware threats and no-cost resources.</em></p>
+<p>The Federal Bureau of Investigation (FBI), Cybersecurity and Infrastructure Security Agency (CISA), Department of Health and Human Services (HHS), and Multi-State Information Sharing and Analysis Center (MS-ISAC)—hereafter referred to as “the authoring organizations”—are releasing this joint advisory to disseminate known Interlock ransomware IOCs and TTPs identified through FBI investigations (as recently as June 2025) and trusted third-party reporting.</p>
+<p>The Interlock ransomware variant was first observed in late September 2024, targeting various business, critical infrastructure, and other organizations in North America and Europe. FBI maintains these actors target their victims based on opportunity, and their activity is financially motivated. FBI is aware of Interlock ransomware encryptors designed for both Windows and Linux operating systems; these encryptors have been observed encrypting virtual machines (VMs) across both operating systems. FBI observed actors obtaining initial access via drive-by download from compromised legitimate websites, which is an uncommon method among ransomware groups. Actors were also observed using the ClickFix social engineering technique for initial access, in which victims are tricked into executing a malicious payload under the guise of fixing an issue on the victim’s system. Actors then use various methods for discovery, credential access, and lateral movement to spread to other systems on the network.</p>
+<p>Interlock actors employ a double extortion model in which actors encrypt systems after exfiltrating data, which increases pressure on victims to pay the ransom to both get their data decrypted and prevent it from being leaked. </p>
+<p>FBI, CISA, HHS, and MS-ISAC encourage organizations to implement the recommendations in the <strong>Mitigations</strong> section of this advisory to reduce the likelihood and impact of Interlock ransomware incidents.</p>
+<p>Download the PDF version of this report:</p>
+<div>
+<div>
+<a href="/sites/default/files/2026-08/aa25-203a-stopransomware-interlock-072225.pdf">AA25 203A StopRansomware Interlock</a>
+<span>(PDF,       1.05 MB
+  )</span>
+</div>
+</div>
+<p>For a downloadable copy of IOCs, see:</p>
+<div>
+<div>
+<a href="/sites/default/files/2025-07/AA25-203A-interlock-stix.xml">AA25-203A Interlock STIX XML</a>
+<span>(XML,       63.69 KB
+  )</span>
+</div>
+</div>
+<div>
+<div>
+<a href="/sites/default/files/2025-07/AA25-203A-interlock-stix.json">AA25 203A Interlock STIX JSON</a>
+<span>(JSON,       57.47 KB
+  )</span>
+</div>
+</div>
+<h2><a><strong>Technical Details</strong></a></h2>
+<p><strong>Note</strong>: This advisory uses the <a href="https://attack.mitre.org/versions/v17/matrices/enterprise/">MITRE ATT&amp;CK® Matrix for Enterprise</a> framework, version 17. See the <strong>MITRE ATT&amp;CK Tactics and Techniques</strong> section of this advisory for tables mapped to the threat actors’ activity.</p>
+<h3><a>Overview</a></h3>
+<p>Since September 2024, Interlock ransomware actors have impacted a wide range of businesses and critical infrastructure sectors in North America and Europe. These actors are opportunistic and financially motivated in nature and employ tactics to infiltrate and disrupt the victim’s ability to provide their essential services. </p>
+<p>Interlock actors leverage a double extortion model, in which they both encrypt and exfiltrate victim data. Ransom notes do not include an initial ransom demand or payment instructions; instead, victims are provided with a unique code and are instructed to contact the ransomware group via a <code>.onion</code> URL through the Tor browser. To date, Interlock actors have been observed encrypting VMs, leaving hosts, workstations, and physical servers unaffected; however, this does not mean they will not expand to these systems in the future. To counter Interlock actors’ threat to VMs, enterprise defenders should implement robust endpoint detection and response (EDR) tooling and capabilities.</p>
+<p>The authoring agencies are aware of emerging open-source reporting detailing similarities between the Rhysida and Interlock ransomware variants.<a href="/news-events/cybersecurity-advisories/aa25-203a#note1"><sup>1</sup></a> For additional information on Rhysida ransomware, see the joint advisory, <a href="/news-events/cybersecurity-advisories/aa23-319a">#StopRansomware: Rhy</a><a href="/news-events/cybersecurity-advisories/aa23-319a#StopRansomware:">sida Ransomware</a><a href="#StopRansomware:">.</a></p>
+<h3><a>Initial Access</a></h3>
+<p>FBI has observed Interlock actors obtaining initial access [<a href="https://attack.mitre.org/versions/v17/tactics/TA0001/">TA0001</a>] via drive-by download [<a href="https://attack.mitre.org/versions/v17/techniques/T1189/">T1189</a>] from compromised legitimate websites, an atypical method for ransomware actors. Interlock ransomware methods for initial access have previously disguised malicious payloads as fake Google Chrome or Microsoft Edge browser updates, though a cybersecurity company recently reported a shift to payload filenames masquerading as updates for common security software (see Table 5 for a list of filenames).<a href="/news-events/cybersecurity-advisories/aa25-203a#note2"><sup>2</sup></a></p>
+<p>In some instances, FBI has observed Interlock actors using the ClickFix social engineering technique, in which unsuspecting users are prompted to execute a malicious payload by clicking a fake Completely Automated Public Turing test to tell Computers and Humans Apart (CAPTCHA) [<a href="https://attack.mitre.org/versions/v17/techniques/T1189/">T1189</a>]. The CAPTCHA contains instructions for users to open the Windows Run window, paste the clipboard contents, and then execute a malicious Base64-encoded PowerShell process [<a href="https://attack.mitre.org/versions/v17/techniques/T1204/004/">T1204.004</a>].<a href="/news-events/cybersecurity-advisories/aa25-203a#note3"><sup>3</sup></a></p>
+<p><strong>Note</strong>: This ClickFix technique has been used in several other malware campaigns, including Lumma Stealer and DarkGate.<a href="/news-events/cybersecurity-advisories/aa25-203a#note4"><sup>4</sup></a></p>
+<h3><a>Execution and Persistence</a></h3>
+<p>Based on FBI investigations, the fake Google Chrome browser executable functions as a remote access trojan (RAT) [<a href="https://attack.mitre.org/versions/v17/techniques/T1105/">T1105</a>] designed to execute a PowerShell script [<a href="https://attack.mitre.org/versions/v17/techniques/T1059/001/">T1059.001</a>] that drops a file into the Windows Startup folder. From there, the file is designed to run the RAT every time the victim logs in [<a href="https://attack.mitre.org/versions/v17/techniques/T1547/001/">T1547.001</a>], establishing persistence [<a href="https://attack.mitre.org/versions/v17/tactics/TA0003/">TA0003</a>]. </p>
+<p>FBI also observed instances in which Interlock actors executed a PowerShell command designed to establish persistence via a Windows Registry key modification [<a href="https://attack.mitre.org/versions/v17/techniques/T1547/001/">T1547.001</a>]. To do so, Interlock actors used a PowerShell command [<a href="https://attack.mitre.org/versions/v17/techniques/T1059/001/">T1059.001</a>] designed to add a run key value named “Chrome Updater” [<a href="https://attack.mitre.org/versions/v17/techniques/T1036/005/">T1036.005</a>] that uses a specific log file as an argument upon user login.</p>
+<h3><a>Reconnaissance</a></h3>
+<p>To facilitate reconnaissance, a PowerShell script executes a series of commands [<a href="https://attack.mitre.org/versions/v17/techniques/T1059/001/">T1059.001</a>] designed to gather information on victim machines (see <strong>Table 1</strong>).</p>
+<table>
+<caption>Table 1. PowerShell Commands for Reconnaissance</caption>
+<thead>
+<tr>
+<th>PowerShell Command</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WindowsIdentity.GetCurrent()</td>
+<td>Returns a WindowsIdentity object that represents the current Windows user [<a href="https://attack.mitre.org/versions/v17/techniques/T1033/">T1033</a>].</td>
+</tr>
+<tr>
+<td>systeminfo</td>
+<td>Displays detailed configuration information [<a href="https://attack.mitre.org/versions/v17/techniques/T1082/">T1082</a>] about a computer and its operating system, including operating system configuration, security information, product ID, and hardware properties.</td>
+</tr>
+<tr>
+<td>tasklist/svc</td>
+<td>Lists unabridged service information [<a href="https://attack.mitre.org/versions/v17/techniques/T1007/">T1007</a>] for each process currently running on the local computer.</td>
+</tr>
+<tr>
+<td>Get-Service</td>
+<td>Gets objects that represent the services [<a href="https://attack.mitre.org/versions/v17/techniques/T1007/">T1007</a>] on a computer, including running and stopped services.</td>
+</tr>
+<tr>
+<td>Get-PSDrive</td>
+<td>
+<p>Gets the drives [<a href="https://attack.mitre.org/versions/v17/techniques/T1082/">T1082</a>] in the current session, such as:</p>
+<ul>
+<li>Windows logical drives on the computer, including drives mapped to network shares.</li>
+<li>Drives exposed by PowerShell providers.</li>
+<li>Session-specified temporary drives and persistent mapped network drives.<br/> </li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>arp -a</td>
+<td>Displays and modifies entries in the Address Resolution Protocol (ARP) cache table [<a href="https://attack.mitre.org/versions/v17/techniques/T1016/">T1016</a>], which contains entries on the IPv4 and IPv6 addresses on host endpoints.</td>
+</tr>
+</tbody>
+</table>
+<h3><a>Command and Control</a></h3>
+<p>FBI observed Interlock actors using command and control (C2) [<a href="https://attack.mitre.org/versions/v17/tactics/TA0011/">TA0011</a>] applications like <a href="https://attack.mitre.org/versions/v17/software/S0154/">Cobalt Strike</a> and SystemBC. Interlock actors also used Interlock RAT<a href="/news-events/cybersecurity-advisories/aa25-203a#note5"><sup>5</sup></a> and NodeSnake RAT (as of March 2025)<a href="/news-events/cybersecurity-advisories/aa25-203a#note6"><sup>6</sup></a> for C2 and executing commands.</p>
+<h3><a>Credential Access, Lateral Movement, and Privilege Escalation</a></h3>
+<p>FBI observed that once Interlock actors establish remote control of a compromised system, they use a series of PowerShell commands to download a credential stealer (<code>cht.exe</code>) [<a href="https://attack.mitre.org/versions/v17/tactics/TA0006/">TA0006</a>] and keylogger binary (<code>klg.dll</code>) [<a href="https://attack.mitre.org/versions/v17/techniques/T1056/001/">T1056.001</a>],[<a href="https://attack.mitre.org/versions/v17/techniques/T1105/">T1105</a>]. According to open source reporting, the credential stealer collects login information and associated URLs for victims’ online accounts [<a href="https://attack.mitre.org/versions/v17/techniques/T1555/003/">T1555.003</a>], while the keylogger dynamic link library (DLL) logs users’ keystrokes in a file named <code>conhost.txt</code> [<a href="https://attack.mitre.org/versions/v17/techniques/T1036/005/">T1036.005</a>].<a href="/news-events/cybersecurity-advisories/aa25-203a#note7"><sup>7</sup></a> As of February 2025, private cybersecurity analysts also observed Interlock ransomware infections executing different versions of information stealers [<a href="https://attack.mitre.org/versions/v17/tactics/TA0006/">TA0006</a>], including Lumma Stealer<a href="/news-events/cybersecurity-advisories/aa25-203a#note8"><sup>8</sup></a> and Berserk Stealer, to harvest credentials for lateral movement and privilege escalation [<a href="https://attack.mitre.org/versions/v17/techniques/T1078/">T1078</a>].<a href="/news-events/cybersecurity-advisories/aa25-203a#note9"><sup>9</sup></a></p>
+<p>Interlock actors leverage compromised credentials and Remote Desktop Protocol (RDP)<a href="/news-events/cybersecurity-advisories/aa25-203a#note10"><sup>10</sup></a> [<a href="https://attack.mitre.org/versions/v17/techniques/T1021/001/">T1021.001</a>] to move between systems. They also use tools like AnyDesk to enable remote connectivity and PuTTY to assist with lateral movement [<a href="https://attack.mitre.org/versions/v17/techniques/T1219/">T1219</a>].<a href="/news-events/cybersecurity-advisories/aa25-203a#note11"><sup>11</sup></a> In addition to stealing users’ online credentials, Interlock actors have compromised domain administrator accounts (possibly by using a Kerberoasting attack [<a href="https://attack.mitre.org/versions/v17/techniques/T1558/003/">T1558.003</a>])<a href="/news-events/cybersecurity-advisories/aa25-203a#note12"><sup>12</sup></a> to gain additional privileges [<a href="https://attack.mitre.org/versions/v17/techniques/T1078/002/">T1078.002</a>]. </p>
+<h3><a>Collection and Exfiltration</a></h3>
+<p>Interlock actors leverage Azure Storage Explorer (<code>StorageExplorer.exe</code>) to navigate victims’ Microsoft Azure Storage accounts [<a href="https://attack.mitre.org/versions/v17/techniques/T1530/">T1530</a>] prior to exfiltrating data. According to open source reporting, Interlock actors execute AzCopy to exfiltrate data by uploading it to the Azure storage blob [<a href="https://attack.mitre.org/versions/v17/techniques/T1567/002/">T1567.002</a>].<a href="/news-events/cybersecurity-advisories/aa25-203a#note13"><sup>13</sup></a> Interlock actors also exfiltrate data over file transfer tools, including WinSCP [<a href="https://attack.mitre.org/versions/v17/techniques/T1048/">T1048</a>].</p>
+<h3><a>Impact</a></h3>
+<p>Following data exfiltration, Interlock actors deploy the encryption binary as a 64-bit executable named <code>conhost.exe</code> [<a href="https://attack.mitre.org/versions/v17/techniques/T1486/">T1486</a>],[<a href="https://attack.mitre.org/versions/v17/techniques/T1036/005/">T1036.005</a>]. FBI has observed Interlock ransomware encryptors for both Windows and Linux operating systems. Encryptors are designed to encrypt files using a combined Advanced Encryption Standard (AES) and Rivest-Shamir-Adleman (RSA) algorithm. In addition, cybersecurity researchers have identified Interlock ransomware samples using a FreeBSD ELF encryptor [<a href="https://attack.mitre.org/versions/v17/techniques/T1486/">T1486</a>], a departure from usual Linux encryptors designed for VMware ESXi servers and VMs.<a href="/news-events/cybersecurity-advisories/aa25-203a#note14"><sup>14</sup></a></p>
+<p>A cybersecurity company identified a DLL binary named <code>tmp41.wasd</code>—executed after encryption using <code>rundll32.exe</code> [<a href="https://attack.mitre.org/versions/v17/techniques/T1218/011/">T1218.011</a>]—which uses the <code>remove()</code> function to delete the encryption binary [<a href="https://attack.mitre.org/versions/v17/techniques/T1070/004/">T1070.004</a>];<a href="/news-events/cybersecurity-advisories/aa25-203a#note15"><sup>15</sup></a> on Linux machines, the encryptor uses a similar technique to execute the <code>removeme</code> function. </p>
+<p>Encrypted files are appended with either <code>a .interlock</code> or <code>.1nt3rlock</code> file extension, alongside a ransom note titled <code>!__README__!.txt</code> delivered via group policy object (GPO). Interlock actors use a double-extortion model [<a href="https://attack.mitre.org/versions/v17/techniques/T1657/">T1657</a>], encrypting systems after exfiltrating data. The ransom note provides each victim with a unique code and instructions to contact the ransomware actors via a <code>.onion</code> URL. </p>
+<p>Interlock actors do not leave an initial ransom demand or payment instructions on compromised networks, and do not relay this information until contacted by the victim. The actors instruct victims to make ransom payments in Bitcoin to cryptocurrency wallet addresses provided by the actors. The actors threaten to publish the victim’s exfiltrated data to their leak site on the Tor network unless the victim pays the ransom demand; the actors have previously followed through on this threat.<a href="/news-events/cybersecurity-advisories/aa25-203a#note16"><sup>16</sup></a></p>
+<h2><a><strong>Leveraged Tools</strong></a></h2>
+<p>See <strong>Table 2</strong> for publicly available tools and applications used by Interlock ransomware actors. This includes legitimate tools repurposed for their operations.</p>
+<p><strong>Disclaimer</strong>: Use of these tools and applications should not be attributed as malicious without analytical evidence to support threat actor use and/or control.</p>
+<table>
+<caption>Table 2. Tools Used by Interlock Ransomware Actors</caption>
+<thead>
+<tr>
+<th>Tool Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AnyDesk</td>
+<td>A common legitimate remote monitoring and management (RMM) tool maliciously used by Interlock actors to obtain remote access and maintain persistence. AnyDesk also supports remote file transfer.</td>
+</tr>
+<tr>
+<td>Cobalt Strike</td>
+<td>A penetration testing tool used by security professionals to test the security of networks and systems.</td>
+</tr>
+<tr>
+<td>PowerShell</td>
+<td>A cross-platform task automation solution made up of a command-line shell, a scripting language, and a configuration management framework, which runs on Windows, Linux, and macOS.</td>
+</tr>
+<tr>
+<td>PSExec</td>
+<td>A tool designed to run programs and execute commands on remote systems.</td>
+</tr>
+<tr>
+<td>PuTTY.exe</td>
+<td>An open source file transfer application commonly used to remotely connect to systems via Secure Shell (SSH). PuTTY also supports file transfer protocols like Secure File Transfer Protocol (SFTP) and Secure Copy Protocol (SCP).</td>
+</tr>
+<tr>
+<td>ScreenConnect</td>
+<td>A remote support, access, and meeting software that allows users to control devices remotely over the internet. CISA observed Interlock actors using a cracked version of this software in at least one incident. These versions may be standalone versions not connecting to ScreenConnect’s official cloud domains (domains available upon request from ConnectWise).</td>
+</tr>
+<tr>
+<td>SystemBC</td>
+<td>Enables Interlock actors to compromise systems, run commands, download malicious payloads, and act as a proxy tool to the actors’ C2 servers.</td>
+</tr>
+<tr>
+<td>Windows Console Host</td>
+<td>Windows Console Host (<code>conhost.exe</code>) manages the user interface for command-line applications in Windows, including Command Prompt and PowerShell. </td>
+</tr>
+<tr>
+<td>WinSCP</td>
+<td>A free and open source SSH File Transfer Protocol (FTP), WebDAV, Amazon S3, and secure copy protocol client.</td>
+</tr>
+</tbody>
+</table>
+<h2><a><strong>Leveraged Files</strong></a></h2>
+<p>See <strong>Table 3</strong> and <strong>Table 4 </strong>for files used by Interlock ransomware actors. These were obtained from FBI investigations as recently as June 2025.</p>
+<p><strong>Disclaimer</strong>: Some of the hashes are for legitimate tools and applications and should not be attributed as malicious without analytical evidence to support threat actor use and/or control. The authoring agencies recommend organizations investigate or vet these hashes prior to taking action, such as blocking.</p>
+<table>
+<caption>Table 3. Files Used by Interlock Ransomware Actors (SHA-256)</caption>
+<thead>
+<tr>
+<th>File Name</th>
+<th>Hash</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.ps1</td>
+<td>fba4883bf4f73aa48a957d894051d78e0085ecc3170b1ff50e61ccec6aeee2cd </td>
+</tr>
+<tr>
+<td>advanced_port_scanner.exe</td>
+<td>4b036cc9930bb42454172f888b8fde1087797fc0c9d31ab546748bd2496bd3e5</td>
+</tr>
+<tr>
+<td>Aisa.exe</td>
+<td>18a507bf1c533aad8e6f2a2b023fbbcac02a477e8f05b095ee29b52b90d47421</td>
+</tr>
+<tr>
+<td>AnyDesk.exe</td>
+<td>1a70f4eef11fbecb721b9bab1c9ff43a8c4cd7b2cafef08c033c77070c6fe069</td>
+</tr>
+<tr>
+<td>autoservice.dll</td>
+<td>a4069aa29628e64ea63b4fb3e29d16dcc368c5add304358a47097eedafbbb565</td>
+</tr>
+<tr>
+<td>Autostart.exe</td>
+<td>d535bdc9970a3c6f7ebf0b229c695082a73eaeaf35a63cd8a0e7e6e3ceb22795</td>
+</tr>
+<tr>
+<td>cht</td>
+<td>FAFCD5404A992850FFCFFEE46221F9B2FF716006AECB637B80E5CD5AA112D79C</td>
+</tr>
+<tr>
+<td>cht.exe</td>
+<td>C20BABA26EBB596DE14B403B9F78DDC3C13CE9870EEA332476AC2C1DD582AA07</td>
+</tr>
+<tr>
+<td>cleanup.dll (SystemBC)</td>
+<td>1845a910dcde8c6e45ad2e0c48439e5ab8bbbeb731f2af11a1b7bbab3bfe0127</td>
+</tr>
+<tr>
+<td>conhost</td>
+<td>44887125aa2df864226421ee694d51e5535d8c6f70e327e9bcb366e43fd892c1</td>
+</tr>
+<tr>
+<td>conhost.dll</td>
+<td>a70af759e38219ca3a7f7645f3e103b13c9fb1db6d13b68f3d468b7987540ddf</td>
+</tr>
+<tr>
+<td>conhost.dll</td>
+<td>96babe53d6569ee3b4d8fc09c2a6557e49ebc2ed1b965abda0f7f51378557eb1</td>
+</tr>
+<tr>
+<td>difxepi.dll (SystemBC)</td>
+<td>1845a910dcde8c6e45ad2e0c48439e5ab8bbbeb731f2af11a1b7bbab3bfe0127</td>
+</tr>
+<tr>
+<td>iexplore.exe</td>
+<td>d0c1662ce239e4d288048c0e3324ec52962f6ddda77da0cb7af9c1d9c2f1e2eb</td>
+</tr>
+<tr>
+<td>klg.dll</td>
+<td>A4F0B68052E8DA9A80B70407A92400C6A5DEF19717E0240AC608612476E1137E</td>
+</tr>
+<tr>
+<td>!!!OPEN_ME!!!.txt</td>
+<td>68A49D5A097E3850F3BB572BAF2B75A8E158DADB70BADDC205C2628A9B660E7A</td>
+</tr>
+<tr>
+<td>processhacker-2.39-bin.zip</td>
+<td>88f26f3721076f74996f8518469d98bf9be0eaee5b9eccc72867ebfc25ea4e83</td>
+</tr>
+<tr>
+<td>PsExec.exe</td>
+<td>078163d5c16f64caa5a14784323fd51451b8c831c73396b967b4e35e6879937b</td>
+</tr>
+<tr>
+<td>putty.exe</td>
+<td>7a43789216ce242524e321d2222fa50820a532e29175e0a2e685459a19e09069</td>
+</tr>
+<tr>
+<td>puttyportable.exe</td>
+<td>97931d2e2e449ac3691eb526f6f60e2f828de89074bdac07bd7dbdfd51af9fa0</td>
+</tr>
+<tr>
+<td>PuTTYPortable.zip</td>
+<td>ff7ad2376ae01e4b3f1e1d7ae630f87b8262b5c11bc5d953e1ac34ffe81401b5</td>
+</tr>
+<tr>
+<td>qrpce91.exe.asd</td>
+<td>64a0ab00d90682b1807c5d7da1a4ae67cde4c5757fc7d995d8f126f0ec8ae983</td>
+</tr>
+<tr>
+<td>ScreenConnect.ClientService.exe</td>
+<td>2814b33ce81d2d2e528bb1ed4290d665569f112c9be54e65abca50c41314d462</td>
+</tr>
+<tr>
+<td>SophosendpointAgent.exe</td>
+<td>f51b3d054995803d04a754ea3ff7d31823fab654393e8054b227092580be43db</td>
+</tr>
+<tr>
+<td>SophosScaner.exe</td>
+<td>dfb5ba578b81f05593c047f2c822eeb03785aecffb1504dcb7f8357e898b5024</td>
+</tr>
+<tr>
+<td>Starship.exe</td>
+<td>94bf0aba5f9f32b9c35e8dfc70afd8a35621ed6ef084453dc1b10719ae72f8e2</td>
+</tr>
+<tr>
+<td>start</td>
+<td>28c3c50d115d2b8ffc7ba0a8de9572fbe307907aaae3a486aabd8c0266e9426f</td>
+</tr>
+<tr>
+<td>start.exe</td>
+<td>70bb799557da5ac4f18093decc60c96c13359e30f246683815a512d7f9824c8f</td>
+</tr>
+<tr>
+<td>StorageExplorer.exe</td>
+<td>73a9a1e38ff40908bcc15df2954246883dadfb991f3c74f6c514b4cffdabde66</td>
+</tr>
+<tr>
+<td>Sysmon.sys</td>
+<td>1d04e33009bcd017898b9e1387e40b5c04279c02ebc110f12e4a724ccdb9e4fb</td>
+</tr>
+<tr>
+<td>upd_2327991.exe</td>
+<td>7b9e12e3561285181634ab32015eb653ab5e5cfa157dd16cdd327104b258c332</td>
+</tr>
+<tr>
+<td>webujgd.lnk</td>
+<td>70EE22D394E107FBB807D86D187C216AD66B8537EDC67931559A8AEF18F6B5B3</td>
+</tr>
+<tr>
+<td>WinSCP-6.3.5-Setup.exe</td>
+<td>8eb7e3e8f3ee31d382359a8a232c984bdaa130584cad11683749026e5df1fdc3</td>
+</tr>
+<tr>
+<td>Proxy Tool</td>
+<td>e4d6fe517cdf3790dfa51c62457f5acd8cb961ab1f083de37b15fd2fddeb9b8f</td>
+</tr>
+<tr>
+<td>Encryptor</td>
+<td>e86bb8361c436be94b0901e5b39db9b6666134f23cce1e5581421c2981405cb1</td>
+</tr>
+<tr>
+<td>Encryptor</td>
+<td>c733d85f445004c9d6918f7c09a1e0d38a8f3b37ad825cd544b865dba36a1ba6</td>
+</tr>
+<tr>
+<td>Encryptor</td>
+<td>28c3c50d115d2b8ffc7ba0a8de9572fbe307907aaae3a486aabd8c0266e9426f</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>Table 4. Files Used by Interlock Ransomware Actors (SHA-1)</caption>
+<thead>
+<tr>
+<th>File Name</th>
+<th>Hash</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>autorun.log</td>
+<td>514946a8fc248de1ccf0dbeee2108a3b4d75b5f6</td>
+</tr>
+<tr>
+<td>jar.jar</td>
+<td>b625cc9e4024d09084e80a4a42ab7ccaa6afb61d</td>
+</tr>
+<tr>
+<td>pack.jar</td>
+<td>3703374c9622f74edc9c8e3a47a5d53007f7721e</td>
+</tr>
+</tbody>
+</table>
+<h2><a><strong>MITRE ATT&amp;CK Tactics and Techniques</strong></a></h2>
+<p>See <strong>Table 5</strong> through <strong>Table 16</strong> for all referenced threat actor tactics and techniques in this advisory. For assistance with mapping malicious cyber activity to the MITRE ATT&amp;CK framework, see CISA and MITRE ATT&amp;CK’s <a href="/news-events/news/best-practices-mitre-attckr-mapping">Best Practices for MITRE ATT&amp;CK Mapping</a> and CISA’s <a href="https://github.com/cisagov/Decider/">Decider Tool</a>.</p>
+<table>
+<caption>Table 5. Initial Access</caption>
+<thead>
+<tr>
+<th>Technique Title</th>
+<th>ID</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Drive-By Compromise</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1189/">T1189</a></td>
+<td>
+<p>Interlock actors obtain initial access by compromising a legitimate website that network users visit, or by disguising malicious payloads as fake browser updates or common security software, including the following:<a href="/news-events/cybersecurity-advisories/aa25-203a#note17"><sup>17</sup></a></p>
+<ul>
+<li>FortiClient.exe</li>
+<li>Ivanti-Secure-Access-Client.exe</li>
+<li>GlobalProtect.exe</li>
+<li>Webex.exe</li>
+<li>AnyConnectVPN.exe</li>
+<li>Cisco-Secure-Client.exe</li>
+<li>zyzoom_antimalware.exe</li>
+</ul>
+<p>Interlock actors also gain access via the ClickFix social engineering technique, in which users are tricked into executing a malicious payload by clicking on a fake CAPTCHA that prompts users to execute a malicious PowerShell script. <br/> </p>
+</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>Table 6. Execution</caption>
+<thead>
+<tr>
+<th>Technique Title</th>
+<th>ID</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Command and Scripting Interpreter: PowerShell</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1059/001/">T1059.001 </a></td>
+<td>
+<p>Interlock actors implement PowerShell scripts to drop a malicious file into the Windows Startup folder.</p>
+<p>Interlock actors execute a PowerShell command for registry key modification.</p>
+<p>Interlock actors use a PowerShell script to execute a series of commands to facilitate reconnaissance.</p>
+</td>
+</tr>
+<tr>
+<td>User Execution: Malicious Copy and Paste</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1204/004/">T1204.004</a></td>
+<td>Via the ClickFix social engineering technique, users are tricked into clicking a fake CAPTCHA and prompted into executing a malicious Base64-encoded PowerShell process by following instructions to open a Windows Run window (Windows Button + R), pasting clipboard contents (“CTRL + V”), and then executing the malicious script (“Enter”).</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>Table 7. Persistence</caption>
+<thead>
+<tr>
+<th>Technique Title</th>
+<th>ID</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Boot or Logon Autostart Execution: Registry Run Keys/Startup Folder</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1547/001/">T1547.001</a></td>
+<td>
+<p>Interlock actors establish persistence by adding a file into a Windows StartUp folder that executes a RAT every time a user logs in.</p>
+<p>Interlock actors also implement registry key modification by using a PowerShell command to add a run key value (named “Chrome Updater”) that uses a log file as an argument every time a user logs in.<br/> </p>
+</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>Table 8. Privilege Escalation</caption>
+<thead>
+<tr>
+<th>Technique Title</th>
+<th>ID</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Valid Accounts: Domain Accounts</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1078/002/">T1078.002</a></td>
+<td>Interlock actors compromise domain administrator accounts to gain additional privileges. </td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>Table 9. Defense Escalation</caption>
+<thead>
+<tr>
+<th>Technique Title</th>
+<th>ID</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Defense Evasion</td>
+<td><a href="https://attack.mitre.org/versions/v17/tactics/TA0005/">TA0005</a></td>
+<td>Interlock actors execute the <code>removeme</code> function on Linux systems to delete the encryption binary for defense evasion. </td>
+</tr>
+<tr>
+<td>Masquerading: Match Legitimate Resource Name or Location</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1036/005/">T1036.005</a></td>
+<td>
+<p>Interlock actors disguise a malicious run key value by naming it “Chrome Updater”; the run key value uses a specific log file as an argument upon user login.</p>
+<p>Interlock actors disguise files of keystrokes logged by one of their credential stealers with a legitimate Windows filename: <code>conhost.txt</code>.</p>
+<p>Interlock actors disguise an encryption binary, a 64-bit executable, by giving it the same name as the legitimate Console Windows Host executable: <code>conhost.exe</code></p>
+</td>
+</tr>
+<tr>
+<td>System Binary Proxy Execution: Rundll32</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1218/011/">T1218.011</a></td>
+<td>Interlock actors use <code>rundll32.exe</code> to proxy execution of a malicious DLL binary <code>tmp41.wasd</code>. </td>
+</tr>
+<tr>
+<td>Indicator Removal: File Deletion</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1070/004/">T1070.004</a></td>
+<td>Interlock actors execute a DLL binary <code>tmp41.wasd</code> that uses the <code>remove()</code> function to delete their encryption binary for defense evasion. </td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>Table 10. Credential Access</caption>
+<thead>
+<tr>
+<th>Technique Title</th>
+<th>ID</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Credential Access</td>
+<td><a href="https://attack.mitre.org/versions/v17/tactics/TA0006/">TA0006</a></td>
+<td>Interlock actors download credential stealer <code>cht.exe </code>and execute other versions information stealers (including Lumma Stealer and Berserk Stealer) to harvest credentials.</td>
+</tr>
+<tr>
+<td>Credentials from Password Stores: Credentials from Web Browsers</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1555/003/">T1555.003</a></td>
+<td>Interlock actors download a credential stealer that collects login information and associated URLs for victims’ online accounts.</td>
+</tr>
+<tr>
+<td>Input Capture</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1056/">T1056</a></td>
+<td>Interlock actors execute Lumma Stealer and Berserk Stealer information stealers on victim systems.</td>
+</tr>
+<tr>
+<td>Input Capture: Keylogging</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1056/001/">T1056.001</a></td>
+<td>Interlock actors download <code>klg.dll</code>, a keylogger binary, onto compromised systems, where it logs users’ keystrokes in a file named <code>conhost.txt</code>. </td>
+</tr>
+<tr>
+<td>Steal or Forge Kerberos Tickets: Kerberoasting</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1558/003/">T1558.003</a></td>
+<td>Interlock actors possibly use a Kerberoasting attack to compromise domain administrator accounts. </td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>Table 11. Discovery</caption>
+<thead>
+<tr>
+<th>Technique Title</th>
+<th>ID</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System Owner/User Discovery</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1033/">T1033</a></td>
+<td>Interlock actors execute a PowerShell command <code>WindowsIdentity.GetCurrent()</code> on victim systems to retrieve a WindowsIdentity object that represents the current Windows user.</td>
+</tr>
+<tr>
+<td>System Information Discovery</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1082/">T1082</a></td>
+<td>
+<p>Interlock actors execute a PowerShell command <code>systeminfo</code> on victim systems to access detailed configuration information about the system, including OS configuration, security information, product ID, and hardware properties.</p>
+<p>Interlock actors execute a PowerShell command <code>Get-PSDrive</code> on victim systems to discover the drives in the current session, such as: </p>
+<ul>
+<li>Windows logical drives on the computer, including drives mapped to network shares.</li>
+<li>Drives exposed by PowerShell providers.</li>
+<li>Session-specified temporary drives and persistent mapped network drives.</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>System Service Discovery</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1007/">T1007</a></td>
+<td>
+<p>Interlock actors execute a PowerShell command <code>tasklist /svc</code> on victim systems that lists service information for each process currently running on the system. </p>
+<p>Actors also execute a PowerShell command <code>Get-Service</code> on victim systems that retrieves objects that represent the services (including running and stopped services) on the system.</p>
+</td>
+</tr>
+<tr>
+<td>System Network Configuration Discovery</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1016/">T1016</a></td>
+<td>Interlock actors execute a PowerShell command <code>arp -a</code> on victim systems that displays and modifies entries in the Address Resolution Protocol (ARP) cache table (which contains entries on the IPv4 and IPv6 addresses on host endpoints).</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>Table 12. Lateral Movement</caption>
+<thead>
+<tr>
+<th>Technique Title</th>
+<th>ID</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Valid Accounts</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1078/">T1078</a></td>
+<td>Interlock actors harvest and abuse valid credentials for lateral movement and privilege escalation.</td>
+</tr>
+<tr>
+<td>Remote Services: Remote Desktop Protocol</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1021/001/">T1021.001</a></td>
+<td>Interlock actors use RDP and valid credentials to move laterally between systems.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>Table 13. Collection</caption>
+<thead>
+<tr>
+<th>Technique Title</th>
+<th>ID</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data from Cloud Storage</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1530/">T1530</a></td>
+<td>Interlock actors use <code>StorageExplorer.exe</code>, the cloud storage solution Azure Storage Explorer, to explore Microsoft Azure Storage accounts. </td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>Table 14. Command and Control</caption>
+<thead>
+<tr>
+<th>Technique Title</th>
+<th>ID</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Command and Control</td>
+<td><a href="https://attack.mitre.org/versions/v17/tactics/TA0011/">TA0011</a></td>
+<td>Interlock actors use applications Cobalt Strike and SystemBC for C2. </td>
+</tr>
+<tr>
+<td>Ingress Tool Transfer</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1105/">T1105</a></td>
+<td>
+<p>Interlock actors use a fake Google Chrome or Microsoft Edge browser update to cause users to execute a RAT on the victimized system.</p>
+<p>Interlock actors download credential stealers (<code>cht.exe</code>) and keylogger binaries (<code>klg.dll</code>) once actors establish remote control of a compromised system. </p>
+</td>
+</tr>
+<tr>
+<td>Remote Access Tools</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1219/">T1219</a></td>
+<td>Interlock actors use legitimate remote access tools such as AnyDesk to enable remote connectivity and PuTTY to assist with lateral movement.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>Table 15. Exfiltration</caption>
+<thead>
+<tr>
+<th>Technique Title </th>
+<th>ID</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exfiltration Over Web Service: Exfiltration to Cloud Storage</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1567/002/">T1567.002</a></td>
+<td>Interlock actors exfiltrate data to cloud storage by executing AzCopy to upload data to the Azure storage blob.</td>
+</tr>
+<tr>
+<td>Exfiltration Over Alternative Protocol</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1048/">T1048</a></td>
+<td>Interlock actors use file transfer tools like WinSCP to exfiltrate data.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>Table 16. Impact</caption>
+<thead>
+<tr>
+<th>Technique Title </th>
+<th>ID</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data Encrypted for Impact</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1486/">T1486</a></td>
+<td>
+<p>Interlock actors encrypt victim data using a combined AES and RSA algorithm on compromised systems to interrupt availability to system and network resources. Actors code encryptors using C/C++. Interlock actors use encryptors for both Windows and Linux operating systems. </p>
+<p>Interlock actors also use a FreeBSD ELF encryptor to encrypt victim data. </p>
+</td>
+</tr>
+<tr>
+<td>Financial Theft  </td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1657/">T1657</a></td>
+<td>Interlock actors deliver a ransom note titled <code>!__README__!.txt</code> via a GPO which provides victims with instructions to use a <code>.onion </code>URL to contact the actors over the Tor network. Actors use a double-extortion model, both encrypting victim data and threatening release of victim data on their Tor network leak site if the ransom is not paid.</td>
+</tr>
+</tbody>
+</table>
+<h2><a><strong>Mitigations</strong></a></h2>
+<p>The authoring agencies recommend organizations implement the mitigations below to improve your organization’s cybersecurity posture on the basis of the Interlock ransomware actors’ activity. These mitigations align with the Cross-Sector Cybersecurity Performance Goals (CPGs) developed by CISA and the National Institute of Standards and Technology (NIST). The CPGs provide a minimum set of practices and protections that CISA and NIST recommend all organizations implement. CISA and NIST based the CPGs on existing cybersecurity frameworks and guidance to protect against the most common and impactful threats and TTPs. Visit CISA’s <a href="/cross-sector-cybersecurity-performance-goals">CPGs webpage</a> for more information on the CPGs, including additional recommended baseline protections.</p>
+<p>In addition to the below mitigations, Healthcare and Public Health (HPH) organizations should use <a href="/cross-sector-cybersecurity-performance-goals">HPH Sector CPGs</a> to implement cybersecurity protections to address the most common threats and TTPs used against this sector.</p>
+<p>At-risk organizations should implement the following mitigations:</p>
+<ul>
+<li><strong>Prevent Interlock ransomware actors from obtaining initial access</strong>:
+<ul>
+<li><strong>Implement domain name system (DNS) filtering</strong> to block users from accessing malicious sites and applications.</li>
+<li><strong>Implement web access firewalls</strong> to mitigate and prevent unknown commands or process injection from malicious domains or websites.</li>
+<li><strong>Train users</strong> [<a href="https://www.cisa.gov/cybersecurity-performance-goals-cpgs#BasicCybersecurityTraining2I">CPG 2.I</a>] to identify, avoid, and report <strong>social engineering attempts</strong>.</li>
+</ul>
+</li>
+<li><strong>Implement a recovery plan</strong> [<a href="https://www.cisa.gov/cybersecurity-performance-goals-cpgs#IncidentPlanningandPreparedness5A">CPG 5.A</a>] to maintain and retain multiple copies of sensitive or proprietary data and servers in a physically separate, segmented, and secure location (e.g., hard drive, storage device, the cloud) [<a href="https://www.cisa.gov/cybersecurity-performance-goals-cpgs#SystemBackups2R">CPG 2.R</a>].</li>
+<li><strong>Require all accounts </strong>with password logins (e.g., service accounts, admin accounts, and domain admin accounts) to comply with <a href="https://pages.nist.gov/800-63-4/sp800-63b/passwords/">NIST password standards</a>.
+<ul>
+<li>Require employees to use long passwords [<a href="https://www.cisa.gov/cybersecurity-performance-goals-cpgs#MinimumPasswordStrength2B">CPG 2.B</a>] and consider not requiring recurring password changes, as these can weaken security.</li>
+</ul>
+</li>
+<li><strong>Require MFA </strong>[<a href="https://www.cisa.gov/cybersecurity-performance-goals-cpgs#PhishingResistantMultifactorAuthenticationMFA2H">CPG 2.H</a>] for all services to the extent possible, particularly for webmail, virtual private networks (VPNs), and accounts that access critical systems.
+<ul>
+<li>Implement ICAM policies across the organization as a precursor to MFA.</li>
+</ul>
+</li>
+<li><strong>Keep all operating systems, software, and firmware up to date</strong>; prioritize patching <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">known exploited vulnerabilities</a> in internet-facing systems [<a href="https://www.cisa.gov/cybersecurity-performance-goals-cpgs#MitigatingKnownVulnerabilities1E">CPG 1.E</a>].
+<ul>
+<li>Timely patching is efficient and cost effective for minimizing an organization’s exposure to cybersecurity threats.</li>
+</ul>
+</li>
+<li><strong>Implement robust EDR capabilities</strong> on VMs, systems, and networks.</li>
+<li><strong>Segment networks</strong> [<a href="https://www.cisa.gov/cybersecurity-performance-goals-cpgs#NetworkSegmentation2F">CPG 2.F</a>] to prevent the spread of ransomware.
+<ul>
+<li>Network segmentation can help prevent the spread of ransomware by controlling traffic flows between—and access to—various subnetworks and by restricting adversary lateral movement.</li>
+</ul>
+</li>
+<li><strong>Identify, detect, and investigate abnormal activity and potential traversal of the indicated ransomware </strong>[<a href="https://www.cisa.gov/cybersecurity-performance-goals-cpgs#DetectingRelevantThreatsandTTPs3A">CPG 3.A</a>] <strong>with a networking monitoring tool </strong>[<a href="https://www.cisa.gov/cybersecurity-performance-goals-cpgs#LogCollection2T">CPG 2.T</a>].
+<ul>
+<li>To aid in detecting ransomware, implement a tool that logs and reports all network traffic, including lateral movement activity on a network.</li>
+<li>Implement EDR tools; these are useful for detecting lateral connections as they provide insight into common and uncommon network connections for each host.</li>
+</ul>
+</li>
+<li><strong>Filter network traffic</strong> by preventing unknown or untrusted origins from accessing remote services on internal systems.
+<ul>
+<li>This prevents threat actors from directly connecting to remote access services that they have established for persistence.</li>
+</ul>
+</li>
+<li><strong>Install, regularly update, and enable real time detection for antivirus software </strong>on all hosts.</li>
+<li><strong>Review domain controllers, servers, workstations, and active directories </strong>for new and/or unrecognized accounts.</li>
+<li><strong>Audit user accounts with administrative privileges</strong> and configure access controls according to the principle of least privilege [<a href="https://www.cisa.gov/cybersecurity-performance-goals-cpgs#SeparatingUserandPrivilegedAccounts2E">CPG 2.E</a>].</li>
+<li><strong>Disable unused ports</strong>.</li>
+<li><strong>Consider adding an email banner to emails</strong> received from outside of your organization [<a href="https://www.cisa.gov/cybersecurity-performance-goals-cpgs#EmailSecurity2M">CPG 2.M</a>].</li>
+<li><strong>Disable hyperlinks</strong> in received emails.</li>
+<li><strong>Implement time-based access for accounts set at the admin level and higher; </strong>for example, the just-in-time (JIT) access method provisions privileged access when needed and can support enforcement of the principle of least privilege (as well as the <a href="https://www.cisa.gov/zero-trust-maturity-model">Zero Trust model</a>):
+<ul>
+<li>This is a process where a network-wide policy is set in place to automatically disable admin accounts at the Active Directory level when the account is not in direct need.</li>
+<li>Individual users may submit their requests through an automated process that grants them access to a specified system for a set timeframe when they need to support the completion of a certain task.</li>
+</ul>
+</li>
+<li><strong>Disable command line and scripting activities and permissions </strong>[<a href="https://www.cisa.gov/cybersecurity-performance-goals-cpgs#DisableMacrosbyDefault2N">CPG 2.N</a>].
+<ul>
+<li>Disabling software utilities that run from the command line makes it more difficult for threat actors to escalate privileges and move laterally.</li>
+</ul>
+</li>
+<li><strong>Maintain offline backups of data</strong> and regularly maintain backups and restorations [<a href="https://www.cisa.gov/cybersecurity-performance-goals-cpgs#SystemBackups2R">CPG 2.R</a>]; this avoids severe service interruption and irretrievable data in the event of a compromise.</li>
+<li><strong>Ensure all backup data is encrypted, immutable </strong>(i.e., cannot be altered or deleted), and covers the entire organization’s data infrastructure [<a href="https://www.cisa.gov/cybersecurity-performance-goals-cpgs#SystemBackups2R">CPG 2.R</a>].</li>
+</ul>
+<h2><a><strong>Validate Security Controls</strong></a></h2>
+<p>In addition to applying mitigations, the authoring agencies recommend exercising, testing, and validating your organization's security program against the threat behaviors mapped to the MITRE ATT&amp;CK for Enterprise framework in this advisory. The authoring agencies recommend testing your existing security controls inventory to assess how they perform against the ATT&amp;CK techniques described in this advisory.</p>
+<p>To get started:</p>
+<ol>
+<li>Select an ATT&amp;CK technique described in this advisory (see <strong>Table 5 </strong>through <strong>Table 16</strong>).</li>
+<li>Align your security technologies against the technique.</li>
+<li>Test your technologies against the technique.</li>
+<li>Analyze your detection and prevention technologies’ performance.</li>
+<li>Repeat the process for all security technologies to obtain a set of comprehensive performance data.</li>
+<li>Tune your security program, including people, processes, and technologies, based on the data generated by this process.</li>
+</ol>
+<p>The authoring agencies recommend continually testing your security program, at scale, in a production environment to ensure optimal performance against the MITRE ATT&amp;CK techniques identified in this advisory.</p>
+<h2><a><strong>Resources</strong></a></h2>
+<ul>
+<li><a href="/stopransomware">Stopransomware.gov</a>: Whole-of-government, central location for ransomware resources and alerts.</li>
+<li><a href="/stopransomware">HHS Cyber Gateway</a>: Contains key resources for HPH entities to bolster their cyber resilience.</li>
+<li><a href="/resources-tools/resources/stopransomware-guide">#StopRansomware Guide</a>: Resource to mitigate a ransomware attack.</li>
+<li><a href="/cyber-hygiene-services">Cyber Hygiene Services</a>, <a href="/cyber-hygiene-services">Ransomware Readiness Assessment</a>: CISA’s no-cost cyber hygiene services.</li>
+<li><a href="/cyber-hygiene-services">MS-ISAC Services</a>: MS-ISAC’s no-cost cybersecurity services for state, local, tribal, and territorial (SLTT) entities.</li>
+<li><a href="/cyber-hygiene-services">Ransomware Defense-in-Depth</a>: MS-ISAC guidance for SLTT entities to mitigate the threat of ransomware using a defense-in-depth strategy.</li>
+<li><a href="/cyber-hygiene-services">Combatting Ransomware</a>: MS-ISAC guidance on ransomware mitigation strategies aligned with recommendations from NIST and CSF.</li>
+</ul>
+<h2><a><strong>Reporting</strong></a></h2>
+<p>Your organization has no obligation to respond or provide information back to FBI in response to this joint advisory. If, after reviewing the information provided, your organization decides to provide information to FBI, reporting must be consistent with applicable state and federal laws.</p>
+<p>FBI is interested in any information that can be shared, to include boundary logs showing communication to and from foreign IP addresses, a sample ransom note, communications with threat actors, Bitcoin wallet information, decryptor files, and/or a benign sample of an encrypted file.</p>
+<p>Additional details of interest include a targeted company point of contact, status and scope of infection, estimated loss, operational impact, transaction IDs, date of infection, date detected, initial attack vector, and host- and network-based indicators.</p>
+<p>The authoring agencies do not encourage paying ransom as payment does not guarantee victim files will be recovered. Furthermore, payment may also embolden adversaries to target additional organizations, encourage other criminal actors to engage in the distribution of ransomware, and/or fund illicit activities. Regardless of whether you or your organization have decided to pay the ransom, FBI and CISA urge you to promptly report ransomware incidents to FBI’s <a href="https://www.ic3.gov/Home/ComplaintChoice">Internet Crime Complain Center (IC3)</a>, a <a href="https://www.fbi.gov/contact-us/field-offices">local FBI Field Office</a>, or CISA via the agency’s <a href="https://myservices.cisa.gov/irf">Incident Reporting System</a> or its 24/7 Operations Center (<a href="mailto:contact@mail.cisa.dhs.gov">contact@mail.cisa.dhs.gov</a>) or by calling 1-844-Say-CISA (1-844-729-2472).</p>
+<p>State, local, tribal, and territorial governments should report incidents to the MS-ISAC (<a href="mailto:SOC@cisecurity.org">SOC@cisecurity.org</a> or 866-787-4722).</p>
+<p>HPH Sector organizations should report incidents to FBI or CISA but also can reach out to HHS at <a href="mailto:HHScyber@hhs.gov">HHScyber@hhs.gov</a> for cyber incident support focused on mitigating adverse patient impacts.</p>
+<h2><a><strong>Disclaimer</strong></a></h2>
+<p>The information in this report is being provided “as is” for informational purposes only. The authoring agencies do not endorse any commercial entity, product, company, or service, including any entities, products, or services linked within this document. Any reference to specific commercial entities, products, processes, or services by service mark, trademark, manufacturer, or otherwise, does not constitute or imply endorsement, recommendation, or favor by the authoring agencies. </p>
+<h2><a><strong>Acknowledgements</strong></a></h2>
+<p>Cisco Talos contributed to this advisory.</p>
+<h2><a><strong>Version History</strong></a></h2>
+<p><strong>July 22, 2025</strong>: Initial version.</p>
+<h2><a><strong>Notes</strong></a></h2>
+<p><a><sup>1</sup></a> Elio Biasiotto, et. al., “Unwrapping the Emerging Interlock Ransomware Attack,” <em>Talos Intelligence</em> (blog), <em>Cisco Talos</em>, last modified November 7, 2024, <a href="https://blog.talosintelligence.com/emerging-interlock-ransomware/">https://blog.talosintelligence.com/emerging-interlock-ransomware/</a>.</p>
+<p><a><sup>2</sup></a> Sekoia Threat Detection and Research team, “Interlock Ransomware Evolving Under the Radar,” <em>Sekoia </em>(blog), <em>Sekoia</em>, last modified April 16, 2025, <a href="https://blog.sekoia.io/interlock-ransomware-evolving-under-the-radar/">https://blog.sekoia.io/interlock-ransomware-evolving-under-the-radar/</a>.</p>
+<p><a><sup>3</sup></a> Yashvi Shah and Vignesh Dhatchanamoorthy, “ClickFix Deception: A Social Engineering Tactic to Deploy Malware,” <em>McAfee Labs </em>(blog), <em>McAfee</em>,last modified June 11, 2024,<em> </em><a href="https://www.mcafee.com/blogs/other-blogs/mcafee-labs/clickfix-deception-a-social-engineering-tactic-to-deploy-malware/">https://www.mcafee.com/blogs/other-blogs/mcafee-labs/clickfix-deception-a-social-engineering-tactic-to-deploy-malware/</a> and “HC3 Sector Alert: ClickFix Attacks,” Health Sector Cybersecurity Coordination Center, Department of Health and Human Services, last modified October 29, 2024, <a href="https://www.hhs.gov/sites/default/files/clickfix-attacks-sector-alert-tlpclear.pdf">https://www.hhs.gov/sites/default/files/clickfix-attacks-sector-alert-tlpclear.pdf</a>.</p>
+<p><a><sup>4</sup></a> Shah, “<a href="https://www.mcafee.com/blogs/other-blogs/mcafee-labs/clickfix-deception-a-social-engineering-tactic-to-deploy-malware/">ClickFix Deception: A Social Engineering Tactic to Deploy Malware</a>.”</p>
+<p><a><sup>5</sup></a> Sekoia Threat Detection and Research team, “<a href="https://blog.sekoia.io/interlock-ransomware-evolving-under-the-radar/">Interlock Ransomware Evolving Under the Radar.</a>”</p>
+<p><a><sup>6</sup></a> Bill Toulas, “Interlock Ransomware Gang Deploys New NodeSnake RAT on Universities,“ <em>Bleeping Computer</em>, May 28, 2025, <a href="https://www.bleepingcomputer.com/news/security/interlock-ransomware-gang-deploys-new-nodesnake-rat-on-universities/">https://www.bleepingcomputer.com/news/security/interlock-ransomware-gang-deploys-new-nodesnake-rat-on-universities/</a>.</p>
+<p><a><sup>7</sup></a> Biasiotto, “<a href="https://blog.talosintelligence.com/emerging-interlock-ransomware/">Unwrapping the Emerging Interlock Ransomware Attack</a>.”</p>
+<p><a><sup>8</sup></a> International law-enforcement and Microsoft took down the Lumma Stealer malware in May 2025 by seizing internet domains the actors used to distribute the malware to actors and taking down domains that hosted the malware’s infrastructure. For more information, see Tara Seals, “Lumma Stealer Takedown Reveals Sprawling Operation,” <em>Dark Reading, </em>May 21, 2025,<em> </em><a href="https://www.darkreading.com/cybersecurity-operations/lumma-stealer-takedown-sprawling-operation">https://www.darkreading.com/cybersecurity-operations/lumma-stealer-takedown-sprawling-operation</a>, and Steven Masada, “Disrupting Lumma Stealer: Microsoft Leads Global Action Against Favored Cybercrime Tool,” <em>Microsoft On the Issues</em> (blog), <em>Microsoft</em>, last modified May 21, 2025, <a href="https://blogs.microsoft.com/on-the-issues/2025/05/21/microsoft-leads-global-action-against-favored-cybercrime-tool/">https://blogs.microsoft.com/on-the-issues/2025/05/21/microsoft-leads-global-action-against-favored-cybercrime-tool/</a>.</p>
+<p><a><sup>9</sup></a> Sekoia Threat Detection and Research team, “<a href="https://blog.sekoia.io/interlock-ransomware-evolving-under-the-radar/">Interlock Ransomware Evolving Under the Radar</a>.”</p>
+<p><a><sup>10</sup></a> Biasiotto, “<a href="https://blog.talosintelligence.com/emerging-interlock-ransomware/">Unwrapping the Emerging Interlock Ransomware Attack</a>.”</p>
+<p><a><sup>11</sup></a> Biasiotto, “<a href="https://blog.talosintelligence.com/emerging-interlock-ransomware/">Unwrapping the Emerging Interlock Ransomware Attack</a>.”</p>
+<p><a><sup>12</sup></a> Biasiotto, “<a href="https://blog.talosintelligence.com/emerging-interlock-ransomware/">Unwrapping the Emerging Interlock Ransomware Attack</a>.”</p>
+<p><a><sup>13</sup></a> Biasiotto, “<a href="https://blog.talosintelligence.com/emerging-interlock-ransomware/">Unwrapping the Emerging Interlock Ransomware Attack</a>.”</p>
+<p><a><sup>14</sup></a> Lawrence Abrams, “Meet Interlock — The New Ransomware Targeting FreeBSD Servers,” <em>Bleeping Computer</em>, November 3, 2024, <a href="https://www.bleepingcomputer.com/news/security/meet-interlock-the-new-ransomware-targeting-freebsd-servers/">https://www.bleepingcomputer.com/news/security/meet-interlock-the-new-ransomware-targeting-freebsd-servers/</a>.</p>
+<p><a><sup>15</sup></a> Biasiotto, “<a href="https://blog.talosintelligence.com/emerging-interlock-ransomware/">Unwrapping the Emerging Interlock Ransomware Attack</a>.”</p>
+<p><a><sup>16</sup></a> Graham Cluley, “Interlock Ransomware: What You Need to Know,” <em>Fortra </em>(blog), <em>Fortra</em>, last modified May 30, 2025, <a href="https://www.tripwire.com/state-of-security/interlock-ransomware-what-you-need-know">https://www.tripwire.com/state-of-security/interlock-ransomware-what-you-need-know</a>.</p>
+<p><a><sup>17</sup></a> Sekoia Threat Detection and Research team, “<a href="https://blog.sekoia.io/interlock-ransomware-evolving-under-the-radar/">Interlock Ransomware Evolving Under the Radar</a>.”</p>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div><p>This product is provided subject to this <a href="/notification">Notification</a> and this <a href="/privacy-policy">Privacy &amp; Use</a> policy.</p></div></div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div>
+<h3>Tags</h3>
+<div>
+<strong>Topics</strong>:
+                                                                                                                                                                                                                                                                                                                                                <a href="/topics/cyber-threats-and-response">Cyber Threats and Response</a>,
+                                        <a href="/topics/cyber-threats-and-response/malware-phishing-and-ransomware">Malware, Phishing, and Ransomware</a>
+</div>
+<div>
+<strong>Co-Sealers and Partners</strong>:
+                                                                                                                                                                                                                                                                                                                                                Federal Bureau of Investigation,
+                                        Multi-State Information Sharing and Analysis Center
+                        </div>
+<div>
+<strong>MITRE ATT&amp;CK TTP</strong>:
+                                                                                                                                                                                                                                                                                                                                                Command and Control (TA0011)
+                        </div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div>
+<div></div>
+<div>
+<div></div>
+<div>
+<h2>Please share your thoughts</h2>
+<p>We recently updated our anonymous <a href="https://cisasurvey.gov1.qualtrics.com/jfe/form/SV_9n4TtB8uttUPaM6?product=https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-203a">product survey</a>; we welcome your feedback.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div>
+<h2><span>Related Advisories</span></h2>
+</div>
+<div>
+<article>
+<div>
+<div>
+<div>
+<div><time>Oct 20, 2026</time>
+</div>
+<div>Cybersecurity Advisory | AA26-293A</div>
+</div>
+<h3>
+<a href="/news-events/cybersecurity-advisories/aa26-293a">
+<span>#StopRansomware: SafePay Ransomware</span>
+</a> </h3>
+</div>
+</div>
+</article>
+<article>
+<div>
+<div>
+<div>
+<div><time>Oct 08, 2026</time>
+</div>
+<div>Cybersecurity Advisory | AA26-281A</div>
+</div>
+<h3>
+<a href="/news-events/cybersecurity-advisories/aa26-281a">
+<span>Chinese Government-linked Cyber Threat Actors Combine Automated and Hands-on Hacking Tools to Steal Sensitive Data </span>
+</a> </h3>
+</div>
+</div>
+</article>
+<article>
+<div>
+<div>
+<div>
+<div><time>Sep 08, 2026</time>
+</div>
+<div>Cybersecurity Advisory | AA26-251A</div>
+</div>
+<h3>
+<a href="/news-events/cybersecurity-advisories/aa26-251a">
+<span>China-Based Artificial Intelligence Companies Conducting Industrial-Scale Distillation Campaigns Against U.S. AI Companies</span>
+</a> </h3>
+</div>
+</div>
+</article>
+<article>
+<div>
+<div>
+<div>
+<div><time>Aug 25, 2026</time>
+</div>
+<div>Cybersecurity Advisory | AA26-237A</div>
+</div>
+<h3>
+<a href="/news-events/cybersecurity-advisories/aa26-237a">
+<span>A Tale of Two SOCs: Insights From Two Red Team Assessments</span>
+</a> </h3>
+</div>
+</div>
+</article>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+
+
+<div>
+<div>
+<div>
+<div><!--BEGIN QUALTRICS WEBSITE FEEDBACK SNIPPET--><div><!--DO NOT REMOVE-CONTENTS PLACED HERE--></div><!--END WEBSITE FEEDBACK SNIPPET--></div></div>
+</div>
+</div>
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+</main>
+</body>
+</html>

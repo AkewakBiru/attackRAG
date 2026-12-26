@@ -254,36 +254,98 @@ def parse_yaml_file(path: Path, chunker: TokenChunker) -> list[Chunk]:
 
 def parse_html_file(path: Path, chunker: TokenChunker) -> list[Chunk]:
     soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
-    for tag in soup(["script", "style", "nav", "svg"]):
+    for tag in soup(["script", "style", "nav", "footer", "svg", "noscript"]):
         tag.decompose()
 
     doc_title = soup.title.get_text(" ", strip=True) if soup.title else path.stem
-    sections = soup.find_all(["section", "article"])
-    if not sections:
-        main = soup.find("main") or soup.body or soup
-        sections = [main]
+    container = soup.find("main") or soup.find("article") or soup.body or soup
+
+    # Convert HTML headings to Markdown-style markers so CISA/IC3/Cloudflare/DFIR
+    # pages split cleanly by heading hierarchy (matching src/ingest.py).
+    for h_level in range(1, 5):
+        for header in container.find_all(f"h{h_level}"):
+            header_text = header.get_text(" ", strip=True)
+            if header_text:
+                header.replace_with(f"\n{'#' * h_level} {header_text}\n")
+
+    raw_text = container.get_text(separator="\n")
+    sections = re.split(r"(?m)^(#{1,4}\s+.+)$", raw_text)
 
     chunks: list[Chunk] = []
-    for sec_idx, sec in enumerate(sections):
-        heading_el = sec.find(["h1", "h2", "h3"])
-        sec_title = heading_el.get_text(" ", strip=True) if heading_el else f"Section {sec_idx}"
-        sec_text = sec.get_text(" ", strip=True)
-        if len(sec_text) < 60:
+    current_header = doc_title
+    sec_idx = 0
+    i = 0
+    while i < len(sections):
+        part = sections[i].strip()
+        if not part:
+            i += 1
             continue
-        prefixed = f"Incident Report: {doc_title} | Section: {sec_title}. {sec_text}"
+        if re.match(r"^#{1,4}\s+", part):
+            current_header = part.lstrip("#").strip()
+            i += 1
+            continue
+        if len(part) < 60:
+            i += 1
+            continue
+        prefixed = f"Incident Report: {doc_title} | Section: {current_header}. {part}"
         meta = {
             "source_file": path.name,
             "source_format": "html",
             "feed_type": "dfir_html",
             "title": doc_title,
-            "section": sec_title,
-            "date": "2026",
+            "section_header": current_header,
+            "date": "2026" if "2026" in path.name or "26-" in path.name else "2025",
             "category": "incident-analysis",
             "cves": extract_cves(prefixed),
         }
         chunks.extend(
             _make_chunks(f"html:{path.stem}:s{sec_idx:02d}", prefixed, meta, chunker)
         )
+        sec_idx += 1
+        i += 1
+    return chunks
+
+
+def parse_markdown_file(path: Path, chunker: TokenChunker) -> list[Chunk]:
+    content = path.read_text(encoding="utf-8")
+    sections = re.split(r"(?m)^(#{1,4}\s+.+)$", content)
+    chunks: list[Chunk] = []
+    current_header = path.stem
+    doc_title = path.stem
+    sec_idx = 0
+
+    i = 0
+    while i < len(sections):
+        part = sections[i].strip()
+        if not part:
+            i += 1
+            continue
+        if re.match(r"^#{1,4}\s+", part):
+            heading = part.lstrip("#").strip()
+            if part.startswith("# ") and doc_title == path.stem:
+                doc_title = heading
+            current_header = heading
+            i += 1
+            continue
+        if len(part) < 40:
+            i += 1
+            continue
+        prefixed = f"Document: {doc_title} | Section: {current_header}. {part}"
+        meta = {
+            "source_file": path.name,
+            "source_format": "md",
+            "feed_type": "markdown_doc",
+            "title": doc_title,
+            "section_header": current_header,
+            "date": "2026" if "2026" in path.name else "2025",
+            "category": "technical-guidance",
+            "cves": extract_cves(prefixed),
+        }
+        chunks.extend(
+            _make_chunks(f"md:{path.stem}:s{sec_idx:02d}", prefixed, meta, chunker)
+        )
+        sec_idx += 1
+        i += 1
     return chunks
 
 
@@ -332,7 +394,7 @@ def build_corpus_chunks(
         if not path.is_file() or path.name in _SKIP_FILES or path.name.startswith("."):
             continue
         suffix = path.suffix.lower()
-        if suffix not in (".json", ".yaml", ".yml", ".html", ".htm", ".pdf"):
+        if suffix not in (".json", ".yaml", ".yml", ".html", ".htm", ".md", ".markdown", ".pdf"):
             continue
         # Skip generated benchmark JSON files inside data/.
         if path.name.startswith("benchmark_"):
@@ -346,6 +408,8 @@ def build_corpus_chunks(
             parsed = parse_yaml_file(path, chunker)
         elif suffix in (".html", ".htm"):
             parsed = parse_html_file(path, chunker)
+        elif suffix in (".md", ".markdown"):
+            parsed = parse_markdown_file(path, chunker)
         elif suffix == ".pdf" and include_pdfs:
             parsed = parse_pdf_file(path, chunker)
 
