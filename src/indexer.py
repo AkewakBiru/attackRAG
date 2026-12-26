@@ -1,14 +1,17 @@
 """Module 2 (Part A): Vector & Lexical Indexing for AttackRAG.
 
 Builds and persists:
-1. Dense embeddings via a local SentenceTransformer model (default: BAAI/bge-base-en-v1.5).
+1. Dense embeddings via Ollama (`nomic-embed-text`, default) or SentenceTransformers
+   (`BAAI/bge-base-en-v1.5`, `BAAI/bge-small-en-v1.5`).
 2. A configurable FAISS index (`flat`, `hnsw`, `ivf`, or `ivfpq`) using inner product
    on L2-normalized vectors (equivalent to cosine similarity) or L2 distance.
 3. A BM25 lexical index (`BM25Okapi`) backed by the cybersecurity-aware tokenizer.
-4. Chunk metadata, token-length truncation audit, and an index manifest.
+4. Chunk metadata, length audit, and an index manifest recording the exact backend
+   and model so `src/retriever.py` loads matching query encoders automatically.
 
 CLI usage:
     python -m src.indexer --chunks res/processed_chunks.json --index-dir indexes/hnsw_default
+    python -m src.indexer --embedding-backend sentence-transformers --embedding-model BAAI/bge-small-en-v1.5
 """
 
 from __future__ import annotations
@@ -26,10 +29,16 @@ from typing import Literal
 
 import faiss
 import numpy as np
-import torch
 from rank_bm25 import BM25Okapi
-from sentence_transformers import SentenceTransformer
 
+from src.embedder import (
+    EmbeddingBackend,
+    OllamaEmbedder,
+    SentenceTransformerEmbedder,
+    TextEmbedder,
+    create_embedder,
+    select_device,
+)
 from src.models import Chunk, load_chunks, save_chunks_jsonl
 from src.tokenizer import tokenize_cti
 
@@ -40,22 +49,13 @@ IndexType = Literal["flat", "hnsw", "ivf", "ivfpq"]
 MetricType = Literal["ip", "l2"]
 
 
-def select_device(preferred: str | None = None) -> str:
-    """Pick the fastest available local PyTorch device."""
-    if preferred:
-        return preferred
-    if torch.backends.mps.is_available():
-        return "mps"
-    if torch.cuda.is_available():
-        return "cuda"
-    return "cpu"
-
-
 @dataclass
 class IndexConfig:
     """Configuration for embedding generation and FAISS index construction."""
 
-    embedding_model: str = "BAAI/bge-base-en-v1.5"
+    embedding_backend: EmbeddingBackend = "ollama"
+    embedding_model: str = "nomic-embed-text"
+    ollama_base_url: str = "http://localhost:11434"
     index_type: IndexType = "hnsw"
     metric: MetricType = "ip"
     normalize_embeddings: bool = True
@@ -183,66 +183,71 @@ def build_faiss_index(
 class AttackRAGIndexer:
     """Offline indexer producing dense FAISS and sparse BM25 artifacts."""
 
-    def __init__(self, config: IndexConfig | None = None) -> None:
+    def __init__(
+        self,
+        config: IndexConfig | None = None,
+        *,
+        embedder: TextEmbedder | None = None,
+    ) -> None:
         self.config = config or IndexConfig()
         self.device = select_device(self.config.device)
-        self._model: SentenceTransformer | None = None
+        self._embedder: TextEmbedder | None = embedder
 
     @property
-    def model(self) -> SentenceTransformer:
-        if self._model is None:
-            self._model = SentenceTransformer(
+    def embedder(self) -> TextEmbedder:
+        if self._embedder is None:
+            self._embedder = create_embedder(
+                self.config.embedding_backend,
                 self.config.embedding_model,
+                ollama_base_url=self.config.ollama_base_url,
+                batch_size=self.config.batch_size,
+                normalize_embeddings=self.config.normalize_embeddings,
                 device=self.device,
             )
-        return self._model
+        return self._embedder
 
     def audit_chunk_lengths(self, chunks: list[Chunk]) -> dict:
-        """Check how many chunks exceed the embedding model's max token window."""
-        if self._model is None or not hasattr(self._model, "tokenizer"):
-            char_lengths = [len(c.text) for c in chunks]
-            return {
-                "max_seq_length": None,
-                "max_chunk_chars": max(char_lengths, default=0),
-                "mean_chunk_chars": round(float(np.mean(char_lengths)), 1) if char_lengths else 0.0,
-                "oversized_chunks": 0,
-            }
-
-        max_seq = int(getattr(self._model, "max_seq_length", 512) or 512)
-        tokenizer = self._model.tokenizer
-        token_counts = [
-            len(tokenizer.encode(c.text, add_special_tokens=True, truncation=False))
-            for c in chunks
-        ]
-        oversized = [
-            (chunks[i].chunk_id, count)
-            for i, count in enumerate(token_counts)
-            if count > max_seq
-        ]
-        if oversized:
-            sample = ", ".join(f"{cid} ({cnt} tok)" for cid, cnt in oversized[:3])
-            print(
-                f"[WARN] {len(oversized)}/{len(chunks)} chunks exceed {max_seq}-token limit "
-                f"and will be truncated by {self.config.embedding_model} (e.g. {sample}).",
-                file=sys.stderr,
-            )
-        return {
-            "max_seq_length": max_seq,
-            "max_chunk_tokens": max(token_counts, default=0),
-            "mean_chunk_tokens": round(float(np.mean(token_counts)), 1) if token_counts else 0.0,
-            "oversized_chunks": len(oversized),
+        """Record chunk lengths and warn if chunks exceed a SentenceTransformer window."""
+        char_lengths = [len(c.text) for c in chunks]
+        stats: dict = {
+            "max_chunk_chars": max(char_lengths, default=0),
+            "mean_chunk_chars": round(float(np.mean(char_lengths)), 1) if char_lengths else 0.0,
+            "oversized_chunks": 0,
         }
+
+        if isinstance(self._embedder, SentenceTransformerEmbedder) and self._embedder._model is not None:
+            st_model = self._embedder._model
+            if hasattr(st_model, "tokenizer"):
+                max_seq = int(getattr(st_model, "max_seq_length", 512) or 512)
+                token_counts = [
+                    len(st_model.tokenizer.encode(c.text, add_special_tokens=True, truncation=False))
+                    for c in chunks
+                ]
+                oversized = [
+                    (chunks[i].chunk_id, count)
+                    for i, count in enumerate(token_counts)
+                    if count > max_seq
+                ]
+                if oversized:
+                    sample = ", ".join(f"{cid} ({cnt} tok)" for cid, cnt in oversized[:3])
+                    print(
+                        f"[WARN] {len(oversized)}/{len(chunks)} chunks exceed {max_seq}-token limit "
+                        f"and will be truncated by {self.config.embedding_model} (e.g. {sample}).",
+                        file=sys.stderr,
+                    )
+                stats.update(
+                    {
+                        "max_seq_length": max_seq,
+                        "max_chunk_tokens": max(token_counts, default=0),
+                        "mean_chunk_tokens": round(float(np.mean(token_counts)), 1) if token_counts else 0.0,
+                        "oversized_chunks": len(oversized),
+                    }
+                )
+        return stats
 
     def embed_texts(self, texts: list[str], show_progress: bool = True) -> np.ndarray:
         """Encode passage texts into float32 embeddings."""
-        embeddings = self.model.encode(
-            texts,
-            batch_size=self.config.batch_size,
-            show_progress_bar=show_progress,
-            normalize_embeddings=self.config.normalize_embeddings,
-            convert_to_numpy=True,
-        )
-        return np.ascontiguousarray(embeddings, dtype=np.float32)
+        return self.embedder.embed_passages(texts, show_progress=show_progress)
 
     def build_bm25(self, chunks: list[Chunk]) -> tuple[BM25Okapi, float]:
         """Build BM25Okapi lexical index with the CTI-aware tokenizer."""
@@ -309,7 +314,9 @@ class AttackRAGIndexer:
             np.save(embeddings_path, embeddings)
 
         manifest = {
+            "embedding_backend": self.config.embedding_backend,
             "embedding_model": self.config.embedding_model,
+            "ollama_base_url": self.config.ollama_base_url,
             "embedding_dim": int(embeddings.shape[1]),
             "num_chunks": len(chunks),
             "normalize_embeddings": self.config.normalize_embeddings,
@@ -365,7 +372,9 @@ def rebuild_vector_index(
             shutil.copy2(src_file, dst_file)
 
     manifest = {
-        "embedding_model": new_config.embedding_model,
+        "embedding_backend": src_manifest.get("embedding_backend", new_config.embedding_backend),
+        "embedding_model": src_manifest.get("embedding_model", new_config.embedding_model),
+        "ollama_base_url": src_manifest.get("ollama_base_url", new_config.ollama_base_url),
         "embedding_dim": int(embeddings.shape[1]),
         "num_chunks": len(chunks),
         "normalize_embeddings": new_config.normalize_embeddings,
@@ -406,10 +415,22 @@ def _build_arg_parser() -> argparse.ArgumentParser:
         help="Output directory for index artifacts.",
     )
     parser.add_argument(
+        "--embedding-backend",
+        choices=["ollama", "sentence-transformers"],
+        default="ollama",
+        help="Local embedding backend (default: ollama).",
+    )
+    parser.add_argument(
         "--embedding-model",
         type=str,
-        default="BAAI/bge-base-en-v1.5",
-        help="HuggingFace SentenceTransformer model name.",
+        default="nomic-embed-text",
+        help="Model name for the selected backend (e.g. nomic-embed-text or BAAI/bge-base-en-v1.5).",
+    )
+    parser.add_argument(
+        "--ollama-url",
+        type=str,
+        default="http://localhost:11434",
+        help="Ollama server base URL when --embedding-backend=ollama.",
     )
     parser.add_argument(
         "--index-type",
@@ -444,7 +465,9 @@ def main() -> None:
                 f"Chunk file '{args.chunks}' is empty. Run src/ingest.py first."
             )
         config = IndexConfig(
+            embedding_backend=args.embedding_backend,
             embedding_model=args.embedding_model,
+            ollama_base_url=args.ollama_url,
             index_type=args.index_type,
             metric=args.metric,
             hnsw_m=args.hnsw_m,
@@ -463,8 +486,9 @@ def main() -> None:
             save_embeddings=not args.no_save_embeddings,
         )
         print(
-            f"[DONE] Indexed {manifest['num_chunks']} chunks ({manifest['index_type']}, "
-            f"dim={manifest['embedding_dim']}) -> {args.index_dir}"
+            f"[DONE] Indexed {manifest['num_chunks']} chunks "
+            f"({manifest['embedding_backend']}:{manifest['embedding_model']}, "
+            f"{manifest['index_type']}, dim={manifest['embedding_dim']}) -> {args.index_dir}"
         )
     except Exception as exc:
         print(f"[ERROR] Indexing failed: {exc}", file=sys.stderr)

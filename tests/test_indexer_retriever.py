@@ -1,41 +1,45 @@
-"""Fast deterministic unit tests for Module 2 (no HuggingFace downloads needed)."""
+"""Fast deterministic unit tests for Module 2 (no live Ollama or HF downloads needed)."""
 
 from __future__ import annotations
 
+import io
+import json
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 import pytest
 
+from src.embedder import OllamaEmbedder, format_passage, format_query
 from src.indexer import AttackRAGIndexer, IndexConfig, rebuild_vector_index
 from src.models import Chunk, load_chunks, save_chunks_json, save_chunks_jsonl
 from src.retriever import AttackRAGRetriever, RetrieverConfig, reciprocal_rank_fusion
 from src.tokenizer import tokenize_cti
 
 
-class _FakeEmbedModel:
-    """Deterministic bag-of-hash embedding stub for offline unit testing."""
+class _FakeEmbedder:
+    """Deterministic bag-of-hash embedder stub implementing TextEmbedder."""
+
+    backend: str = "ollama"
+    model_name: str = "nomic-embed-text"
 
     def __init__(self, dim: int = 32) -> None:
         self.dim = dim
 
-    def encode(
-        self,
-        texts: list[str],
-        normalize_embeddings: bool = True,
-        convert_to_numpy: bool = True,
-        show_progress_bar: bool = False,
-        batch_size: int = 32,
-    ) -> np.ndarray:
+    def _encode(self, texts: list[str]) -> np.ndarray:
         vecs = np.zeros((len(texts), self.dim), dtype=np.float32)
         for row, text in enumerate(texts):
             for tok in tokenize_cti(text):
                 bucket = hash(tok) % self.dim
                 vecs[row, bucket] += 1.0
-        if normalize_embeddings:
-            norms = np.linalg.norm(vecs, axis=1, keepdims=True)
-            vecs = vecs / np.maximum(norms, 1e-12)
-        return vecs
+        norms = np.linalg.norm(vecs, axis=1, keepdims=True)
+        return np.ascontiguousarray(vecs / np.maximum(norms, 1e-12), dtype=np.float32)
+
+    def embed_passages(self, texts: list[str], *, show_progress: bool = True) -> np.ndarray:
+        return self._encode(texts)
+
+    def embed_query(self, query: str) -> np.ndarray:
+        return self._encode([query])
 
 
 class _FakeReranker:
@@ -132,6 +136,42 @@ def test_load_chunks_reads_member1_json_and_jsonl(tmp_path: Path) -> None:
     assert [c.chunk_id for c in loaded_jsonl] == [c.chunk_id for c in chunks]
 
 
+def test_ollama_embedder_prefixes_batches_and_normalizes() -> None:
+    assert format_passage("CVE-2026-109618", "nomic-embed-text") == "search_document: CVE-2026-109618"
+    assert format_query("PHP2Shell", "nomic-embed-text") == "search_query: PHP2Shell"
+    assert format_query("PHP2Shell", "BAAI/bge-base-en-v1.5").startswith(
+        "Represent this sentence for searching relevant passages:"
+    )
+
+    seen_payloads: list[dict] = []
+
+    class _FakeHTTPResp(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    def _fake_urlopen(req, timeout=120.0):
+        body = json.loads(req.data.decode("utf-8"))
+        seen_payloads.append(body)
+        embs = [[3.0, 4.0] for _ in body["input"]]
+        return _FakeHTTPResp(json.dumps({"embeddings": embs}).encode("utf-8"))
+
+    embedder = OllamaEmbedder(model_name="nomic-embed-text", batch_size=2)
+    with patch("urllib.request.urlopen", side_effect=_fake_urlopen):
+        vecs = embedder.embed_passages(["doc 1", "doc 2", "doc 3"], show_progress=False)
+        qvec = embedder.embed_query("find doc 1")
+
+    assert len(seen_payloads) == 3  # 2 passage batches + 1 query call
+    assert seen_payloads[0]["input"] == ["search_document: doc 1", "search_document: doc 2"]
+    assert seen_payloads[2]["input"] == ["search_query: find doc 1"]
+    assert vecs.shape == (3, 2)
+    assert qvec.shape == (1, 2)
+    # (3, 4) L2-normalized -> (0.6, 0.8)
+    assert np.allclose(vecs[0], [0.6, 0.8], atol=1e-5)
+
+
 def test_cti_tokenizer_preserves_identifiers() -> None:
     tokens = tokenize_cti(
         "Detect CVE-2026-109618, CWE-918, T1059.001, UNC6780, and C2 sfrclak[.]com"
@@ -153,26 +193,28 @@ def test_rrf_fusion_boosts_consensus_docs() -> None:
 @pytest.mark.parametrize("index_type", ["flat", "hnsw", "ivf", "ivfpq"])
 def test_all_faiss_index_types_build_and_search(tmp_path: Path, index_type: str) -> None:
     chunks = _sample_chunks(80)
-    embedder = _FakeEmbedModel(dim=32)
-    embeddings = embedder.encode([c.text for c in chunks])
+    embedder = _FakeEmbedder(dim=32)
+    embeddings = embedder.embed_passages([c.text for c in chunks], show_progress=False)
 
     cfg = IndexConfig(
-        embedding_model="fake-model",
+        embedding_backend="ollama",
+        embedding_model="nomic-embed-text",
         index_type=index_type,  # type: ignore[arg-type]
         pq_m=8,
         pq_nbits=4,
     )
-    indexer = AttackRAGIndexer(cfg)
+    indexer = AttackRAGIndexer(cfg, embedder=embedder)
     index_dir = tmp_path / index_type
     manifest = indexer.build_and_save(chunks, index_dir, cached_embeddings=embeddings)
     assert manifest["num_chunks"] == 80
     assert manifest["index_type"] == index_type
+    assert manifest["embedding_backend"] == "ollama"
     assert "token_stats" in manifest
 
     retriever = AttackRAGRetriever(
         index_dir,
         config=RetrieverConfig(rerank_threshold=0.0),
-        embed_model=embedder,  # type: ignore[arg-type]
+        embedder=embedder,
         reranker=_FakeReranker(),  # type: ignore[arg-type]
     )
 
@@ -184,21 +226,23 @@ def test_all_faiss_index_types_build_and_search(tmp_path: Path, index_type: str)
 
 def test_member1_metadata_filtering_and_trap_flag(tmp_path: Path) -> None:
     chunks = _sample_chunks(40)
-    embedder = _FakeEmbedModel(dim=32)
-    embeddings = embedder.encode([c.text for c in chunks])
+    embedder = _FakeEmbedder(dim=32)
+    embeddings = embedder.embed_passages([c.text for c in chunks], show_progress=False)
 
-    indexer = AttackRAGIndexer(IndexConfig(embedding_model="fake", index_type="hnsw"))
+    indexer = AttackRAGIndexer(
+        IndexConfig(embedding_backend="ollama", embedding_model="nomic-embed-text", index_type="hnsw"),
+        embedder=embedder,
+    )
     index_dir = tmp_path / "idx"
     indexer.build_and_save(chunks, index_dir, cached_embeddings=embeddings)
 
     retriever = AttackRAGRetriever(
         index_dir,
         config=RetrieverConfig(rerank_threshold=0.0),
-        embed_model=embedder,  # type: ignore[arg-type]
+        embedder=embedder,
         reranker=_FakeReranker(),  # type: ignore[arg-type]
     )
 
-    # Filter using Member 1's canonical metadata keys
     by_format = retriever.search(
         "CareCloud breach",
         top_k=5,
@@ -207,7 +251,6 @@ def test_member1_metadata_filtering_and_trap_flag(tmp_path: Path) -> None:
     )
     assert by_format.retrieved_chunk_ids == ["carecloud_0_d4e5f6a7"]
 
-    # Filter by single-string cve_id from Member 1's NVD/KEV schema
     by_cve = retriever.search(
         "GeoServer XML injection",
         top_k=5,
@@ -216,7 +259,6 @@ def test_member1_metadata_filtering_and_trap_flag(tmp_path: Path) -> None:
     )
     assert by_cve.retrieved_chunk_ids == ["nvd_geoserver_0_c3d4e5f6"]
 
-    # Filter by comma-separated tactic string
     by_tactic = retriever.search(
         "axios npm supply chain",
         top_k=5,
@@ -235,20 +277,22 @@ def test_member1_metadata_filtering_and_trap_flag(tmp_path: Path) -> None:
 
 def test_rebuild_vector_index_reuses_embeddings(tmp_path: Path) -> None:
     chunks = _sample_chunks(40)
-    embedder = _FakeEmbedModel(dim=32)
-    embeddings = embedder.encode([c.text for c in chunks])
+    embedder = _FakeEmbedder(dim=32)
+    embeddings = embedder.embed_passages([c.text for c in chunks], show_progress=False)
 
     flat_dir = tmp_path / "flat"
-    AttackRAGIndexer(IndexConfig(embedding_model="fake", index_type="flat")).build_and_save(
-        chunks, flat_dir, cached_embeddings=embeddings
-    )
+    AttackRAGIndexer(
+        IndexConfig(embedding_backend="ollama", embedding_model="nomic-embed-text", index_type="flat"),
+        embedder=embedder,
+    ).build_and_save(chunks, flat_dir, cached_embeddings=embeddings)
 
     hnsw_dir = tmp_path / "hnsw"
     manifest = rebuild_vector_index(
         flat_dir,
         hnsw_dir,
-        IndexConfig(embedding_model="fake", index_type="hnsw", hnsw_m=16),
+        IndexConfig(embedding_backend="ollama", embedding_model="nomic-embed-text", index_type="hnsw", hnsw_m=16),
     )
     assert manifest["index_type"] == "hnsw"
+    assert manifest["embedding_backend"] == "ollama"
     assert (hnsw_dir / "index.faiss").exists()
     assert (hnsw_dir / "bm25.pkl").exists()

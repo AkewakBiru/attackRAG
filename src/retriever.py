@@ -6,9 +6,10 @@ Supports four retrieval modes for clean ablation studies:
 - `hybrid`: Reciprocal Rank Fusion (RRF) combining Dense + BM25 candidate lists.
 - `hybrid_rerank`: Hybrid RRF candidates re-ranked by a local Cross-Encoder.
 
-Aligned with Member 1's `src/ingest.py` metadata schema (`format`, `attack_category`,
-`cve_id`, `mitre_id`, `tactic`, `tags`, `section_header`, `page`, `severity`) as well
-as backward-compatible aliases (`source_format`, `category`, `cve`).
+Automatically loads the matching query embedding backend (`ollama` or
+`sentence-transformers`) recorded in `manifest.json`. Cross-encoder re-ranking
+uses a local SentenceTransformers CrossEncoder because Ollama does not provide
+a native cross-encoder sequence-classification endpoint.
 
 CLI usage:
     python -m src.retriever "How did TeamPCP compromise Cisco?" --index-dir indexes/hnsw_default
@@ -28,16 +29,18 @@ from typing import Any, Literal
 import faiss
 import numpy as np
 from rank_bm25 import BM25Okapi
-from sentence_transformers import CrossEncoder, SentenceTransformer
+from sentence_transformers import CrossEncoder
 
-from src.indexer import select_device
+from src.embedder import (
+    EmbeddingBackend,
+    TextEmbedder,
+    create_embedder,
+    select_device,
+)
 from src.models import Chunk, RetrievedChunk, SearchResult, load_chunks
 from src.tokenizer import tokenize_cti
 
 RetrievalMode = Literal["dense", "bm25", "hybrid", "hybrid_rerank"]
-
-# BGE v1.5 retrieval models expect this prefix on queries (never on passages).
-_BGE_QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 
 # Metadata keys where Member 1 stores comma-separated strings (e.g., "t1660, cve.2026").
 _CSV_LIST_KEYS = frozenset({"tactic", "tags"})
@@ -47,14 +50,15 @@ _CSV_LIST_KEYS = frozenset({"tactic", "tags"})
 class RetrieverConfig:
     """Runtime retrieval, fusion, re-ranking, and trap-confidence settings."""
 
-    reranker_model: str = "BAAI/bge-reranker-base"
+    reranker_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
     rrf_k: int = 60
     dense_weight: float = 1.0
     bm25_weight: float = 1.0
     candidate_k: int = 30
-    rerank_threshold: float = 0.0
+    rerank_threshold: float = 1.5
     dense_threshold: float = 0.45
     device: str | None = None
+    ollama_base_url: str | None = None
 
 
 def _extract_values(value: Any, *, split_csv: bool = False) -> list[str]:
@@ -120,13 +124,6 @@ def _matches_filters(chunk: Chunk, filters: dict[str, Any] | None) -> bool:
     return True
 
 
-def _apply_query_prefix(query: str, model_name: str) -> str:
-    lower = model_name.lower()
-    if "bge-" in lower and "v1.5" in lower:
-        return f"{_BGE_QUERY_PREFIX}{query}"
-    return query
-
-
 def reciprocal_rank_fusion(
     ranked_lists: list[tuple[list[int], float]],
     rrf_k: int = 60,
@@ -155,7 +152,7 @@ class AttackRAGRetriever:
         index_dir: str | Path,
         config: RetrieverConfig | None = None,
         *,
-        embed_model: SentenceTransformer | None = None,
+        embedder: TextEmbedder | None = None,
         reranker: CrossEncoder | None = None,
     ) -> None:
         self.index_dir = Path(index_dir)
@@ -172,22 +169,34 @@ class AttackRAGRetriever:
             self.bm25: BM25Okapi = pickle.load(fh)
         self.chunks: list[Chunk] = load_chunks(self.index_dir / "chunks.jsonl")
 
+        # Older manifests built before dual-backend support used sentence-transformers.
+        self.embedding_backend: EmbeddingBackend = self.manifest.get(
+            "embedding_backend", "sentence-transformers"
+        )
         self.embedding_model_name: str = self.manifest["embedding_model"]
+        self.ollama_base_url: str = (
+            self.config.ollama_base_url
+            or self.manifest.get("ollama_base_url")
+            or "http://localhost:11434"
+        )
         self.index_type: str = self.manifest["index_type"]
         self.metric: str = self.manifest.get("metric", "ip")
         self.normalize_embeddings: bool = self.manifest.get("normalize_embeddings", True)
 
-        self._embed_model: SentenceTransformer | None = embed_model
+        self._embedder: TextEmbedder | None = embedder
         self._reranker: CrossEncoder | None = reranker
 
     @property
-    def embed_model(self) -> SentenceTransformer:
-        if self._embed_model is None:
-            self._embed_model = SentenceTransformer(
+    def embedder(self) -> TextEmbedder:
+        if self._embedder is None:
+            self._embedder = create_embedder(
+                self.embedding_backend,
                 self.embedding_model_name,
+                ollama_base_url=self.ollama_base_url,
+                normalize_embeddings=self.normalize_embeddings,
                 device=self.device,
             )
-        return self._embed_model
+        return self._embedder
 
     @property
     def reranker(self) -> CrossEncoder:
@@ -200,14 +209,7 @@ class AttackRAGRetriever:
 
     def encode_query(self, query: str) -> np.ndarray:
         """Encode a single query into a (1, D) float32 vector."""
-        prefixed = _apply_query_prefix(query, self.embedding_model_name)
-        vec = self.embed_model.encode(
-            [prefixed],
-            normalize_embeddings=self.normalize_embeddings,
-            convert_to_numpy=True,
-            show_progress_bar=False,
-        )
-        return np.ascontiguousarray(vec, dtype=np.float32)
+        return self.embedder.embed_query(query)
 
     def _set_runtime_search_params(
         self,
@@ -410,8 +412,13 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--top-k", type=int, default=5)
     parser.add_argument("--candidate-k", type=int, default=30)
-    parser.add_argument("--reranker-model", type=str, default="BAAI/bge-reranker-base")
-    parser.add_argument("--rerank-threshold", type=float, default=0.0)
+    parser.add_argument(
+        "--reranker-model",
+        type=str,
+        default="cross-encoder/ms-marco-MiniLM-L-6-v2",
+    )
+    parser.add_argument("--rerank-threshold", type=float, default=1.5)
+    parser.add_argument("--ollama-url", type=str, default=None)
     parser.add_argument("--format", dest="source_format", type=str, default=None)
     parser.add_argument("--attack-category", type=str, default=None)
     parser.add_argument("--cve", type=str, default=None)
@@ -428,6 +435,7 @@ def main() -> None:
                 reranker_model=args.reranker_model,
                 candidate_k=args.candidate_k,
                 rerank_threshold=args.rerank_threshold,
+                ollama_base_url=args.ollama_url,
             ),
         )
         filters = {
@@ -449,6 +457,7 @@ def main() -> None:
 
         print(
             f"Query: {result.query}\n"
+            f"Backend: {retriever.embedding_backend}:{retriever.embedding_model_name} | "
             f"Mode: {result.mode} | Index: {result.index_type} | "
             f"Latency: {result.latency_ms:.1f} ms | Top score: {result.top_score} | "
             f"Low confidence: {result.low_confidence}\n"

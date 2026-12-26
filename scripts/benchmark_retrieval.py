@@ -22,10 +22,11 @@ import numpy as np
 from rich.console import Console
 from rich.table import Table
 
-from src.indexer import AttackRAGIndexer, IndexConfig, rebuild_vector_index, select_device
+from src.embedder import TextEmbedder, create_embedder, select_device
+from src.indexer import AttackRAGIndexer, IndexConfig, rebuild_vector_index
 from src.models import load_chunks
 from src.retriever import AttackRAGRetriever, RetrievalMode, RetrieverConfig
-from sentence_transformers import CrossEncoder, SentenceTransformer
+from sentence_transformers import CrossEncoder
 
 
 @dataclass
@@ -164,7 +165,7 @@ def _chunk_matches(text: str, expected_substrings: list[str]) -> bool:
 def run_index_algorithm_benchmark(
     base_index_dir: Path,
     bench_root: Path,
-    embed_model: SentenceTransformer,
+    embedder: TextEmbedder,
     *,
     num_queries: int = 200,
     top_k: int = 10,
@@ -174,19 +175,14 @@ def run_index_algorithm_benchmark(
     embeddings = np.load(base_index_dir / "embeddings.npy")
     num_chunks = embeddings.shape[0]
     manifest = json.loads((base_index_dir / "manifest.json").read_text(encoding="utf-8"))
+    backend = manifest.get("embedding_backend", "sentence-transformers")
     model_name = manifest["embedding_model"]
 
     # Build a deterministic query vector bank: real eval queries + sampled perturbed embeddings.
     rng = np.random.default_rng(42)
-    real_vecs = embed_model.encode(
-        [
-            f"Represent this sentence for searching relevant passages: {q.query}"
-            for q in EVAL_QUERIES
-        ],
-        normalize_embeddings=True,
-        convert_to_numpy=True,
-        show_progress_bar=False,
-    ).astype(np.float32)
+    real_vecs = np.vstack([embedder.embed_query(q.query) for q in EVAL_QUERIES]).astype(
+        np.float32
+    )
 
     extra_n = max(0, num_queries - len(real_vecs))
     if extra_n > 0:
@@ -202,11 +198,17 @@ def run_index_algorithm_benchmark(
     variants: list[tuple[str, IndexConfig]] = [
         (
             "Flat (Exact IP)",
-            IndexConfig(embedding_model=model_name, index_type="flat", metric="ip"),
+            IndexConfig(
+                embedding_backend=backend,
+                embedding_model=model_name,
+                index_type="flat",
+                metric="ip",
+            ),
         ),
         (
             "HNSW (M=16, efS=32)",
             IndexConfig(
+                embedding_backend=backend,
                 embedding_model=model_name,
                 index_type="hnsw",
                 hnsw_m=16,
@@ -217,6 +219,7 @@ def run_index_algorithm_benchmark(
         (
             "HNSW (M=32, efS=64)",
             IndexConfig(
+                embedding_backend=backend,
                 embedding_model=model_name,
                 index_type="hnsw",
                 hnsw_m=32,
@@ -227,6 +230,7 @@ def run_index_algorithm_benchmark(
         (
             "HNSW (M=32, efS=128)",
             IndexConfig(
+                embedding_backend=backend,
                 embedding_model=model_name,
                 index_type="hnsw",
                 hnsw_m=32,
@@ -236,19 +240,35 @@ def run_index_algorithm_benchmark(
         ),
         (
             "IVF-Flat (nprobe=4)",
-            IndexConfig(embedding_model=model_name, index_type="ivf", ivf_nprobe=4),
+            IndexConfig(
+                embedding_backend=backend,
+                embedding_model=model_name,
+                index_type="ivf",
+                ivf_nprobe=4,
+            ),
         ),
         (
             "IVF-Flat (nprobe=10)",
-            IndexConfig(embedding_model=model_name, index_type="ivf", ivf_nprobe=10),
+            IndexConfig(
+                embedding_backend=backend,
+                embedding_model=model_name,
+                index_type="ivf",
+                ivf_nprobe=10,
+            ),
         ),
         (
             "IVF-Flat (nprobe=25)",
-            IndexConfig(embedding_model=model_name, index_type="ivf", ivf_nprobe=25),
+            IndexConfig(
+                embedding_backend=backend,
+                embedding_model=model_name,
+                index_type="ivf",
+                ivf_nprobe=25,
+            ),
         ),
         (
             "IVF-PQ (m=16, nb=6, np=10)",
             IndexConfig(
+                embedding_backend=backend,
                 embedding_model=model_name,
                 index_type="ivfpq",
                 pq_m=16,
@@ -259,6 +279,7 @@ def run_index_algorithm_benchmark(
         (
             "IVF-PQ (m=32, nb=8, np=16)",
             IndexConfig(
+                embedding_backend=backend,
                 embedding_model=model_name,
                 index_type="ivfpq",
                 pq_m=32,
@@ -284,7 +305,7 @@ def run_index_algorithm_benchmark(
         )
         variant_dir = bench_root / slug
         v_manifest = rebuild_vector_index(base_index_dir, variant_dir, cfg)
-        retriever = AttackRAGRetriever(variant_dir, embed_model=embed_model)
+        retriever = AttackRAGRetriever(variant_dir, embedder=embedder)
 
         # Warm-up pass
         for i in range(min(5, len(query_vecs))):
@@ -371,7 +392,7 @@ def run_index_algorithm_benchmark(
 
 def run_retrieval_strategy_benchmark(
     index_dir: Path,
-    embed_model: SentenceTransformer,
+    embedder: TextEmbedder,
     reranker: CrossEncoder,
     *,
     top_k: int = 5,
@@ -381,7 +402,7 @@ def run_retrieval_strategy_benchmark(
     retriever = AttackRAGRetriever(
         index_dir,
         config=RetrieverConfig(candidate_k=30),
-        embed_model=embed_model,
+        embedder=embedder,
         reranker=reranker,
     )
     modes: list[RetrievalMode] = ["dense", "bm25", "hybrid", "hybrid_rerank"]
@@ -510,34 +531,55 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Benchmark AttackRAG indexing & retrieval.")
     parser.add_argument("--chunks", type=Path, default=Path("data/dev_chunks.jsonl"))
     parser.add_argument("--index-root", type=Path, default=Path("indexes"))
-    parser.add_argument("--embedding-model", type=str, default="BAAI/bge-base-en-v1.5")
-    parser.add_argument("--reranker-model", type=str, default="BAAI/bge-reranker-base")
+    parser.add_argument(
+        "--embedding-backend",
+        choices=["ollama", "sentence-transformers"],
+        default="ollama",
+    )
+    parser.add_argument("--embedding-model", type=str, default="nomic-embed-text")
+    parser.add_argument("--ollama-url", type=str, default="http://localhost:11434")
+    parser.add_argument(
+        "--reranker-model",
+        type=str,
+        default="cross-encoder/ms-marco-MiniLM-L-6-v2",
+    )
     parser.add_argument("--rebuild-embeddings", action="store_true")
     parser.add_argument("--output-json", type=Path, default=Path("data/benchmark_module2.json"))
     args = parser.parse_args()
 
     console = Console()
     device = select_device()
-    console.print(f"[bold]Device:[/bold] {device}")
+    console.print(
+        f"[bold]Device:[/bold] {device} | "
+        f"[bold]Embedding backend:[/bold] {args.embedding_backend}:{args.embedding_model}"
+    )
 
     chunks = load_chunks(args.chunks)
     console.print(f"[bold]Loaded chunks:[/bold] {len(chunks)} from {args.chunks}")
 
     base_dir = args.index_root / "hnsw_default"
-    embed_model = SentenceTransformer(args.embedding_model, device=device)
+    embedder = create_embedder(
+        args.embedding_backend,
+        args.embedding_model,
+        ollama_base_url=args.ollama_url,
+        device=device,
+    )
 
     if args.rebuild_embeddings or not (base_dir / "embeddings.npy").exists():
         console.print(
-            f"Building base HNSW + BM25 index with [cyan]{args.embedding_model}[/cyan]..."
+            f"Building base HNSW + BM25 index with "
+            f"[cyan]{args.embedding_backend}:{args.embedding_model}[/cyan]..."
         )
         indexer = AttackRAGIndexer(
             IndexConfig(
+                embedding_backend=args.embedding_backend,
                 embedding_model=args.embedding_model,
+                ollama_base_url=args.ollama_url,
                 index_type="hnsw",
                 device=device,
-            )
+            ),
+            embedder=embedder,
         )
-        indexer._model = embed_model
         base_manifest = indexer.build_and_save(chunks, base_dir, save_embeddings=True)
         console.print(
             f"Embedded {base_manifest['num_chunks']} chunks in "
@@ -551,7 +593,7 @@ def main() -> None:
     index_results = run_index_algorithm_benchmark(
         base_dir,
         args.index_root / "bench",
-        embed_model,
+        embedder,
         console=console,
     )
 
@@ -560,7 +602,7 @@ def main() -> None:
 
     retrieval_results = run_retrieval_strategy_benchmark(
         base_dir,
-        embed_model,
+        embedder,
         reranker,
         console=console,
     )
@@ -571,6 +613,7 @@ def main() -> None:
             {
                 "device": device,
                 "num_chunks": len(chunks),
+                "embedding_backend": args.embedding_backend,
                 "embedding_model": args.embedding_model,
                 "reranker_model": args.reranker_model,
                 "experiment_1_index_algorithms": index_results,
