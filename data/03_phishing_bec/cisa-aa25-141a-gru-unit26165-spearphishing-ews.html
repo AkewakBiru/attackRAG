@@ -1,0 +1,2830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Russian GRU Targeting Western Logistics Entities and Technology Companies | CISA</title>
+</head>
+<body>
+<main>
+
+<div>
+<a href="#main">Skip to main content</a>
+</div>
+
+<div>
+<div>
+
+<div></div>
+
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div><a href="/"><img/><img/></a></div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div><a href="/"><img/></a></div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<p>Search</p>
+</div>
+<div>
+
+<div> </div>
+</div>
+</div>
+<button>Menu</button>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div><p><center><img/></center></p></div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div>
+<div>
+<div>
+
+<div>
+<div>
+<div>
+<span>Share:</span>
+<div><link/></div>
+<div>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-141a&amp;title=Russian%20GRU%20Targeting%20Western%20Logistics%20Entities%20and%20Technology%20Companies">
+
+<span>
+    Opens in a new window
+  </span>
+</a>
+<a href="https://twitter.com/intent/tweet?text=Russian%20GRU%20Targeting%20Western%20Logistics%20Entities%20and%20Technology%20Companies+https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-141a">
+
+<span>
+    Opens in a new window
+  </span>
+</a>
+<a href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-141a">
+
+<span>
+    Opens in a new window
+  </span>
+</a>
+<a href="mailto:?subject=Russian%20GRU%20Targeting%20Western%20Logistics%20Entities%20and%20Technology%20Companies&amp;body=https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-141a">
+
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<main>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>Cybersecurity Advisory</div>
+<h1>
+<span>Russian GRU Targeting Western Logistics Entities and Technology Companies</span>
+</h1>
+<div>
+<div>
+<div>Last Revised</div><div><time>April 17, 2026</time></div></div>
+<div>
+<div>Alert Code</div><div>AA25-141A</div></div>
+</div>
+<div> <a href="https://cisasurvey.gov1.qualtrics.com/jfe/form/SV_9n4TtB8uttUPaM6?product=https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-141a">
+      CISA Product Feedback Survey
+    </a>
+</div>
+<div>
+<div>
+								Related topics:
+							</div>
+<div>
+<a href="/topics/cybersecurity-best-practices">Cybersecurity Best Practices</a>
+										,
+																																																							<a href="/topics/critical-infrastructure-security-and-resilience">Critical Infrastructure Security and Resilience</a>
+</div>
+</div>
+</div>
+<div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div>
+<h2><strong>Executive Summary</strong></h2>
+<p>This joint cybersecurity advisory (CSA) highlights a Russian state-sponsored cyber campaign targeting Western logistics entities and technology companies. This includes those involved in the coordination, transport, and delivery of foreign assistance to Ukraine. Since 2022, Western logistics entities and IT companies have faced an elevated risk of targeting by the Russian General Staff Main Intelligence Directorate (GRU) 85th Main Special Service Center (85th GTsSS), military unit 26165—tracked in the cybersecurity community under several names (see “<a href="/news-events/cybersecurity-advisories/aa25-141a#CybersecurityIndustryTracking">Cybersecurity Industry Tracking</a>”). The actors’ cyber espionage-oriented campaign, targeting technology companies and logistics entities, uses a mix of previously disclosed tactics, techniques, and procedures (TTPs). The authoring agencies expect similar targeting and TTP use to continue.</p>
+<p>Executives and network defenders at logistics entities and technology companies should recognize the elevated threat of unit 26165 targeting, increase monitoring and threat hunting for known TTPs and indicators of compromise (IOCs), and posture network defenses with a presumption of targeting.</p>
+<p>This cyber espionage-oriented campaign targeting logistics entities and technology companies uses a mix of previously disclosed TTPs and is likely connected to these actors’ wide scale targeting of IP cameras in Ukraine and bordering NATO nations.</p>
+<p>The following authors and co-sealers are releasing this CSA:</p>
+<ul>
+<li>United States National Security Agency (NSA)</li>
+<li>United States Federal Bureau of Investigation (FBI)</li>
+<li>United Kingdom National Cyber Security Centre (NCSC-UK)</li>
+<li>Germany Federal Intelligence Service (BND) Bundesnachrichtendienst</li>
+<li>Germany Federal Office for Information Security (BSI) Bundesamt für Sicherheit in der Informationstechnik</li>
+<li>Germany Federal Office for the Protection of the Constitution (BfV) Bundesamt für Verfassungsschutz</li>
+<li>Czech Republic Military Intelligence (VZ)  Vojenské zpravodajství</li>
+<li>Czech Republic National Cyber and Information Security Agency (NÚKIB) Národní úřad pro kybernetickou a informační bezpečnost</li>
+<li>Czech Republic Security Information Service (BIS) Bezpečnostní informační služba</li>
+<li>Poland Internal Security Agency (ABW) Agencja Bezpieczeństwa Wewnętrznego</li>
+<li>Poland Military Counterintelligence Service (SKW) Służba Kontrwywiadu Wojskowego</li>
+<li>United States Cybersecurity and Infrastructure Security Agency (CISA)</li>
+<li>United States Department of Defense Cyber Crime Center (DC3)</li>
+<li>United States Cyber Command (USCYBERCOM)</li>
+<li>Australian Signals Directorate’s Australian Cyber Security Centre (ASD’s ACSC)</li>
+<li>Canadian Centre for Cyber Security (Cyber Centre)</li>
+<li>Danish Defence Intelligence Service (DDIS) Forsvarets Efterretningstjeneste</li>
+<li>Estonian Foreign Intelligence Service (EFIS) Välisluureamet</li>
+<li>Estonian National Cyber Security Centre (NCSC-EE) Küberturvalisuse keskus</li>
+<li>French Cybersecurity Agency (ANSSI) Agence nationale de la sécurité des systèmes d'information</li>
+<li>Netherlands Defence Intelligence and Security Service (MIVD) Militaire Inlichtingen- en Veiligheidsdienst<br/> </li>
+</ul>
+<p>Download the PDF version of this report:</p>
+<ul>
+<li><a href="https://media.defense.gov/2025/May/21/2003719846/-1/-1/0/CSA_Russian_GRU_Target_Logistics_v1-1.PDF">Russian GRU Targeting Western Logistics Entities and Technology Companies</a> (PDF, 965KB)</li>
+</ul>
+<p>For a downloadable list of IOCs, visit:</p>
+<ul>
+<li><a href="/sites/default/files/AA25-141A_Russian_GRU_Targeting_Western_Logistics_Entities_and_Technology_Companies.stix.xml">AA25-141A STIX XML</a> (xml, 117.02 KB)</li>
+<li><a href="/sites/default/files/AA25-141A_Russian_GRU_Targeting_Western_Logistics_Entities_and_Technology_Companies.stix.json">AA25-141A STIX JSON</a> (json, 144.29 KB)</li>
+</ul>
+<h2><strong>Introduction</strong></h2>
+<p>For over two years, the Russian GRU 85th GTsSS, military unit 26165—commonly known in the cybersecurity community as APT28, Fancy Bear, Forest Blizzard, BlueDelta, and a variety of other identifiers—has conducted this campaign using a mix of known tactics, techniques, and procedures (TTPs), including reconstituted password spraying capabilities, spearphishing, and modification of Microsoft Exchange mailbox permissions.</p>
+<p>In late February 2022, multiple Russian state-sponsored cyber actors increased the variety of cyber operations for purposes of espionage, destruction, and influence—with unit 26165 predominately involved in espionage. [<a href="/news-events/cybersecurity-advisories/aa25-141a#cited1">1</a>] As Russian military forces failed to meet their military objectives and Western countries provided aid to support Ukraine’s territorial defense, unit 26165 expanded its targeting of logistics entities and technology companies involved in the delivery of aid. These actors have also targeted Internet-connected cameras at Ukrainian border crossings to monitor and track aid shipments.</p>
+<p>Note: This advisory uses the MITRE ATT&amp;CK® for Enterprise framework, version 17. See <a href="/news-events/cybersecurity-advisories/aa25-141a#appendixa">Appendix A: MITRE ATT&amp;CK tactics and techniques</a> for a table of the threat actors’ activity mapped to MITRE ATT&amp;CK tactics and techniques. This advisory uses the MITRE D3FEND® framework, version 1.0.</p>
+<h2><strong>Description of Targets</strong></h2>
+<p>The GRU unit 26165 cyber campaign against Western logistics providers and technology companies has targeted dozens of entities, including government organizations and private/commercial entities across virtually all transportation modes: air, sea, and rail. These actors have targeted entities associated with the following verticals within NATO member states, Ukraine, and at international organizations: </p>
+<ul>
+<li> Defense Industry</li>
+<li>Transportation and Transportation Hubs (ports, airports, etc.)</li>
+<li>Maritime</li>
+<li>Air Traffic Management</li>
+<li>IT Services</li>
+</ul>
+<p>In the course of the targeting lifecycle, unit 26165 actors identified and conducted follow-on targeting of additional entities in the transportation sector that had business ties to the primary target, exploiting trust relationships to attempt to gain additional access [<a href="https://attack.mitre.org/versions/v17/techniques/T1199/">T1199</a>].</p>
+<p>The actors also conducted reconnaissance on at least one entity involved in the production of industrial control system (ICS) components for railway management, though a successful compromise was not confirmed [<a href="https://attack.mitre.org/versions/v17/tactics/TA0043/">TA0043</a>].</p>
+<p>The countries with targeted entities include the following, as illustrated in <a href="#Fig1"><strong>Figure 1</strong></a>:</p>
+<ul>
+<li>Bulgaria</li>
+<li>Czech Republic</li>
+<li>France</li>
+<li>Germany</li>
+<li>Greece</li>
+<li>Italy</li>
+<li>Moldova</li>
+<li>Netherlands</li>
+<li>Poland</li>
+<li>Romania</li>
+<li>Slovakia</li>
+<li>Ukraine</li>
+<li>United States<br/><a></a> </li>
+</ul>
+<figure>
+<div> <img/>
+</div>
+<figcaption>Figure 1: Countries with Targeted Entities</figcaption>
+</figure>
+<h2><strong>Initial Access TTPs</strong></h2>
+<p>To gain initial access to targeted entities, unit 26165 actors used several techniques to gain initial access to targeted entities, including (but not limited to):</p>
+<ul>
+<li>Credential guessing [<a href="https://attack.mitre.org/versions/v17/techniques/T1110/001/">T1110.001</a>] / brute force [<a href="https://attack.mitre.org/versions/v17/techniques/T1110/003/">T1110.003</a>]</li>
+<li>Spearphishing for credentials [<a href="https://attack.mitre.org/versions/v17/techniques/T1566/">T1566</a>]</li>
+<li>Spearphishing delivering malware [<a href="https://attack.mitre.org/versions/v17/techniques/T1566/">T1566</a>]</li>
+<li>Outlook NTLM vulnerability (<a href="https://nvd.nist.gov/vuln/detail/CVE-2023-23397">CVE-2023-23397</a>)</li>
+<li>Roundcube vulnerabilities (<a href="https://nvd.nist.gov/vuln/detail/CVE-2020-12641">CVE-2020-12641</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2020-35730">CVE-2020-35730</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2021-44026">CVE-2021-44026</a>)</li>
+<li>Exploitation of Internet-facing infrastructure, including corporate VPNs [<a href="https://attack.mitre.org/versions/v17/techniques/T1133/">T1133</a>], via public vulnerabilities and SQL injection [<a href="https://attack.mitre.org/versions/v17/techniques/T1190/">T1190</a>]</li>
+<li>Exploitation of WinRAR vulnerability (<a href="https://nvd.nist.gov/vuln/detail/CVE-2023-38831">CVE-2023-38831</a>)</li>
+</ul>
+<p>The actors abused vulnerabilities associated with a range of brands and models of small office/home office (SOHO) devices to facilitate covert cyber operations, as well as proxy malicious activity via devices with geolocation in proximity to the target [<a href="https://attack.mitre.org/versions/v17/techniques/T1665/">T1665</a>]. [<a href="/news-events/cybersecurity-advisories/aa25-141a#cited2">2</a>]</p>
+<h3>Credential Guessing/Brute Force</h3>
+<p>Unit 26165 actors’ credential guessing [<a href="https://attack.mitre.org/versions/v17/techniques/T1110/001/">T1110.001</a>] operations in this campaign exhibit some similar characteristics to those disclosed in the previous CSA “<a href="https://media.defense.gov/2021/Jul/01/2002753896/-1/-1/0/CSA_GRU_GLOBAL_BRUTE_FORCE_CAMPAIGN_UOO158036-21.PDF">Russian GRU Conducting Global Brute Force Campaign to Compromise Enterprise and Cloud Environments</a>.” [<a href="/news-events/cybersecurity-advisories/aa25-141a#cited3">3</a>] Based on victim network investigations, the current iteration of this TTP employs a similar blend of anonymization infrastructure, including the use of Tor and commercial VPNs [<a href="https://attack.mitre.org/versions/v17/techniques/T1090/003/">T1090.003</a>]. The actors frequently rotated the IP addresses used to further hamper detection. All observed connections were made via encrypted TLS [<a href="https://attack.mitre.org/versions/v17/techniques/T1573/">T1573</a>]. </p>
+<h3>Spearphishing</h3>
+<p>GRU unit 26165 actors’ spearphishing emails included links [<a href="https://attack.mitre.org/versions/v17/techniques/T1566/002/">T1566.002</a>] leading to fake login pages impersonating a variety of government entities and Western cloud email providers’ webpages. These webpages were typically hosted on free third-party services or compromised SOHO devices and often used legitimate documents associated with thematically similar entities as lures. The subjects of spearphishing emails were diverse and ranged from professional topics to adult themes. Phishing emails were frequently sent via compromised accounts or free webmail accounts [<a href="https://attack.mitre.org/versions/v17/techniques/T1586/002/">T1586.002</a>, <a href="https://attack.mitre.org/versions/v17/techniques/T1586/003/">T1586.003</a>]. The emails were typically written in the target’s native language and sent to a single targeted recipient. </p>
+<p>Some campaigns employed multi-stage redirectors [<a href="https://attack.mitre.org/versions/v17/techniques/T1104/">T1104</a>] verifying IP-geolocation [<a href="https://attack.mitre.org/versions/v17/techniques/T1627/001/">T1627.001</a>] and browser fingerprints [<a href="https://attack.mitre.org/versions/v17/techniques/T1627/001/">T1627</a>] to protect credential harvesting infrastructure or provide multifactor authentication (MFA) [<a href="https://attack.mitre.org/versions/v17/techniques/T1111/">T1111</a>] and CAPTCHA relaying capabilities [<a href="https://attack.mitre.org/versions/v17/techniques/T1056/">T1056</a>]. Connecting endpoints failing the location checks were redirected to a benign URL [<a href="https://attack.mitre.org/versions/v17/techniques/T1627/001/">T1627</a>], such as msn.com. Redirector services used include:</p>
+<ul>
+<li>Webhook[.]site</li>
+<li>FrgeIO</li>
+<li>InfinityFree</li>
+<li>Dynu</li>
+<li>Mocky</li>
+<li>Pipedream</li>
+<li>Mockbin[.]org</li>
+</ul>
+<p>The actors also used spearphishing to deliver malware (including HEADLACE and MASEPIE) executables [<a href="https://attack.mitre.org/versions/v17/techniques/T1204/002/">T1204.002</a>] delivered via third-party services and redirectors [<a href="https://attack.mitre.org/versions/v17/techniques/T1566/002/">T1566.002</a>], scripts in a mix of languages [<a href="https://attack.mitre.org/versions/v17/techniques/T1059/">T1059</a>] (including BAT [<a href="https://attack.mitre.org/versions/v17/techniques/T1059/003/">T1059.003</a>] and VBScript [<a href="https://attack.mitre.org/versions/v17/techniques/T1059/005/">T1059.005</a>]) and links to hosted shortcuts [<a href="https://attack.mitre.org/versions/v17/techniques/T1204/001/">T1204.001</a>].</p>
+<h3>CVE Usage</h3>
+<p>Throughout this campaign, GRU unit 26165 weaponized an Outlook NTLM vulnerability (<a href="https://nvd.nist.gov/vuln/detail/CVE-2023-23397">CVE-2023-23397</a>) to collect NTLM hashes and credentials via specially crafted Outlook calendar appointment invitations [<a href="https://d3fend.mitre.org/technique/d3f:EncryptedTunnels/">T1187</a>]. [<a href="/news-events/cybersecurity-advisories/aa25-141a#cited4">4</a>],[<a href="/news-events/cybersecurity-advisories/aa25-141a#cited5">5</a>] These actors also used a series of Roundcube CVEs (<a href="https://nvd.nist.gov/vuln/detail/CVE-2020-12641">CVE-2020-12641</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2020-35730">CVE-2020-35730</a>, and <a href="https://nvd.nist.gov/vuln/detail/CVE-2021-44026">CVE-2021-44026</a>) to execute arbitrary shell commands [<a href="https://attack.mitre.org/versions/v17/techniques/T1059/005/">T1059</a>], gain access to victim email accounts, and retrieve sensitive data from email servers [<a href="https://attack.mitre.org/versions/v17/techniques/T1114/">T1114</a>].</p>
+<p>Since at least fall 2023, the actors leveraged a WinRAR vulnerability (<a href="https://nvd.nist.gov/vuln/detail/CVE-2023-38831">CVE-2023-38831</a>) allowing for the execution of arbitrary code embedded in an archive as a means of initial access [<a href="https://attack.mitre.org/versions/v17/techniques/T1659/">T1659</a>]. The actors sent emails with malicious attachments [<a href="https://attack.mitre.org/versions/v17/techniques/T1566/001/">T1566.001</a>] or embedded hyperlinks [<a href="https://attack.mitre.org/versions/v17/techniques/T1566/002/">T1566.002</a>] that downloaded a malicious archive prepared using this CVE. </p>
+<h3>Post-Compromise TTPs</h3>
+<p>After an initial compromise using one of the above techniques, unit 26165 actors conducted contact information reconnaissance to identify additional targets in key positions [<a href="https://attack.mitre.org/versions/v17/techniques/T1589/002/">T1589.002</a>]. The actors also conducted reconnaissance of the cybersecurity department [<a href="https://attack.mitre.org/versions/v17/techniques/T1591/">T1591</a>], individuals responsible for coordinating transport [<a href="https://attack.mitre.org/versions/v17/techniques/T1591/004/">T1591.004</a>], and other companies cooperating with the victim entity [<a href="https://attack.mitre.org/versions/v17/techniques/T1591/002/">T1591.002</a>].</p>
+<p>The actors used native commands and open source tools, such as Impacket and PsExec, to move laterally within the environment [<a href="https://attack.mitre.org/versions/v17/tactics/TA0008/">TA0008</a>]. Multiple Impacket scripts were used as .exe files, in addition to the python versions, depending on the victim environment. The actors also moved laterally within the network using Remote Desktop Protocol (RDP) [<a href="https://attack.mitre.org/versions/v17/techniques/T1021/001/">T1021.001</a>] to access additional hosts and attempt to dump Active Directory NTDS.dit domain databases [<a href="https://attack.mitre.org/versions/v17/techniques/T1003/003/">T1003.003</a>] using native Active Directory Domain Services commands, such as in <a href="#Fig2"><strong>Figure 2</strong></a>: Example Active Directory Domain Services command: <a></a></p>
+<table>
+<caption>Figure 2: Example Active Directory Domain Services command</caption>
+<tbody>
+<tr>
+<td><code>C:\Windows\system32\ntdsutil.exe "activate instance ntds" ifm "create full C:\temp\[a-z]{3}" quit quit</code></td>
+</tr>
+</tbody>
+</table>
+<p>Additionally, GRU unit 26165 actors used the tools Certipy and ADExplorer.exe to exfiltrate information from the Active Directory. The actors installed python [<a href="https://attack.mitre.org/versions/v17/techniques/T1059/006/">T1059.006</a>] on infected machines to enable the execution of Certipy. Accessed files were archived in .zip files prior to exfiltration [<a href="https://attack.mitre.org/versions/v17/techniques/T1560/">T1560</a>]. The actors attempted to exfiltrate archived data via a previously dropped OpenSSH binary [<a href="https://attack.mitre.org/versions/v17/techniques/T1048/">T1048</a>].</p>
+<p>Incident response investigations revealed that the actors would take steps to locate and exfiltrate lists of Office 365 users and set up sustained email collection. The actors used manipulation of mailbox permissions [<a href="https://attack.mitre.org/versions/v17/techniques/T1098/002/">T1098.002</a>] to establish sustained email collection at compromised logistics entities, as detailed in a Polish Cybercommand blog. [<a href="/news-events/cybersecurity-advisories/aa25-141a#cited6">6</a>]</p>
+<p>After initial authentication, unit 26165 actors would change accounts' folder permissions and enroll compromised accounts in MFA mechanisms to increase the trust-level of compromised accounts and enable sustained access [<a href="https://attack.mitre.org/versions/v17/techniques/T1556/006/">T1556.006</a>]. The actors leveraged python scripts to retrieve plaintext passwords via Group Policy Preferences [<a href="https://attack.mitre.org/versions/v17/techniques/T1552/006/">T1552.006</a>] using Get-GPPPassword.py and a modified ldap-dump.py to enumerate the Windows environment [<a href="https://attack.mitre.org/versions/v17/techniques/T1087/002/">T1087.002</a>] and conduct a brute force password spray [<a href="https://attack.mitre.org/versions/v17/techniques/T1110/003/">T1110.003</a>] via Lightweight Directory Access Protocol (LDAP). The actors would additionally delete event logs through the wevtutil utility [<a href="https://attack.mitre.org/versions/v17/techniques/T1070/001/">T1070.001</a>].</p>
+<p>After gaining initial access to the network, the actors pursued further access to accounts with access to sensitive information on shipments, such as train schedules and shipping manifests. These accounts contained information on aid shipments to Ukraine, including: </p>
+<ul>
+<li>sender,</li>
+<li>recipient,</li>
+<li>train/plane/ship numbers,</li>
+<li>point of departure,</li>
+<li>destination,</li>
+<li>container registration numbers,</li>
+<li>travel route, and</li>
+<li>cargo contents. </li>
+</ul>
+<p>In at least one instance, the actors attempted to use voice phishing [<a href="https://attack.mitre.org/versions/v17/techniques/T1566/004/">T1566.004</a>] to gain access to privileged accounts by impersonating IT staff.</p>
+<h3>Malware</h3>
+<p>Unit 26165’s use of malware in this campaign ranged from gaining initial access to establishing persistence and exfiltrating data. In some cases, the attack chain resulted in multiple pieces of malware being deployed in succession. The actors used dynamic link library (DLL) search order hijacking [<a href="https://attack.mitre.org/versions/v17/techniques/T1574/001/">T1574.001</a>] to facilitate malware execution. There were a number of known malware variants tied to this campaign against logistics sector victims, including:</p>
+<ul>
+<li>HEADLACE [<a href="/news-events/cybersecurity-advisories/aa25-141a#cited7">7</a>]</li>
+<li>MASEPIE [<a href="/news-events/cybersecurity-advisories/aa25-141a#cited8">8</a>]</li>
+</ul>
+<p>While other malware variants, such as OCEANMAP and STEELHOOK, [<a href="/news-events/cybersecurity-advisories/aa25-141a#cited8">8</a>] were not directly observed targeting logistics or IT entities, their deployment against victims in other sectors in Ukraine and other Western countries suggest that they could be deployed against logistics and IT entities should the need arise. </p>
+<h3>Persistence</h3>
+<p>In addition to the abovementioned mailbox permissions abuse, unit 26165 actors also used scheduled tasks [<a href="https://attack.mitre.org/versions/v17/techniques/T1053/005/">T1053.005</a>], run keys [<a href="https://attack.mitre.org/versions/v17/techniques/T1547/001/">T1547.001</a>], and placed malicious shortcuts [<a href="https://attack.mitre.org/versions/v17/techniques/T1547/009/">T1547.009</a>] in the startup folder to establish persistence. </p>
+<h3>Exfiltration</h3>
+<p>GRU unit 26165 actors used a variety of methods for data exfiltration that varied based on the victim environment, including both malware and living off the land binaries. PowerShell commands [<a href="https://attack.mitre.org/versions/v17/techniques/T1059/001/">T1059.001</a>] were often used to prepare data for exfiltration; for example, the actors prepared zip archives [<a href="https://attack.mitre.org/versions/v17/techniques/T1560/001/">T1560.001</a>] for upload to their own infrastructure. </p>
+<p>The actors also used server data exchange protocols and Application Programming Interfaces (APIs) such as Exchange Web Services (EWS) and Internet Message Access Protocol (IMAP) [<a href="https://attack.mitre.org/versions/v17/techniques/T1114/002/">T1114.002</a>] to exfiltrate data from email servers. In multiple instances, the actors used periodic EWS queries [<a href="https://attack.mitre.org/versions/v17/techniques/T1119/">T1119</a>] to collect new emails sent and received since the last data exfiltration [<a href="https://attack.mitre.org/versions/v17/techniques/T1029/">T1029</a>]. The actors typically used infrastructure in close geographic proximity to the victim. Long gaps between exfiltration, the use of trusted and legitimate protocols, and the use of local infrastructure allowed for long-term collection of sensitive data to go undetected. </p>
+<h2><strong>Connections to Targeting of IP Cameras</strong></h2>
+<p>In addition to targeting logistics entities, unit 26165 actors likely used access to private cameras at key locations, such as near border crossings, military installations, and rail stations, to track the movement of materials into Ukraine. The actors also used legitimate municipal services, such as traffic cams. </p>
+<p>The actors targeted Real Time Streaming Protocol (RTSP) servers hosting IP cameras primarily located in Ukraine as early as March 2022 in a large-scale campaign, which included attempts to enumerate devices [<a href="https://attack.mitre.org/versions/v17/techniques/T1592/">T1592</a>] and gain access to the cameras’ feeds [<a href="https://attack.mitre.org/versions/v17/techniques/T1125/">T1125</a>]. Actor-controlled servers sent RTSP DESCRIBE requests destined for RTSP servers, primarily hosting IP cameras [<a href="https://attack.mitre.org/versions/v17/techniques/T1090/002/">T1090.002</a>]. The DESCRIBE requests were crafted to obtain access to IP cameras located on logically distinct networks from that of the routers that received the request. The requests included Base64-encoded credentials for the RTSP server, which included publicly documented default credentials and likely generic attempts to brute force access to the devices [<a href="https://attack.mitre.org/versions/v17/techniques/T1110/">T1110</a>]. An example of an RTSP request is shown in <a href="#Fig3"><strong>Figure 3</strong></a>.<a></a></p>
+<div>
+<table>
+<caption>Figure 3: Example RTSP request</caption>
+<tbody>
+<tr>
+<td>
+<p><code>DESCRIBE rtsp://[IP ADDRESS] RTSP/1.0</code></p>
+<p><code>CSeq: 1</code></p>
+<p><code>Authorization: Basic &lt;Base64-encoded credentials&gt;</code></p>
+<p><code>User-Agent: WebClient</code></p>
+<p><code>Accept: application/sdp</code></p>
+<p> </p>
+<p><code>DESCRIBE rtsp://[IP ADDRESS] RTSP/1.0</code></p>
+<p><code>CSeq: 2</code></p>
+<p><code>Authorization: Digest username="admin", realm="[a-f0-9]{12}", algorithm="MD5", nonce="[a-f0-9]{32}", uri="", response="[a-f0-9]{32}"</code></p>
+<p><code>User-Agent: WebClient</code></p>
+<p><code>Accept: application/sdp</code></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>Successful RTSP 200 OK responses contained a snapshot of the IP camera's image and IP camera metadata such as video codec, resolution, and other properties depending on the IP camera's configuration. </p>
+<p>From a sample available to the authoring agencies of over 10,000 cameras targeted via this effort, the geographic distribution of victims showed a strong focus on cameras in Ukraine and border countries, as shown in <a href="#Table1"><strong>Table 1</strong></a>:</p>
+<table>
+<caption><a></a>Table 1: Geographic distribution of targeted IP cameras</caption>
+<thead>
+<tr>
+<th><strong>Country</strong></th>
+<th><strong>Percentage of Total Attempts</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ukraine</td>
+<td>81.0%</td>
+</tr>
+<tr>
+<td>Romania</td>
+<td>9.9%</td>
+</tr>
+<tr>
+<td>Poland</td>
+<td>4.0%</td>
+</tr>
+<tr>
+<td>Hungary</td>
+<td>2.8%</td>
+</tr>
+<tr>
+<td>Slovakia</td>
+<td>1.7%</td>
+</tr>
+<tr>
+<td>Others</td>
+<td>0.6%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2><strong>Mitigation Actions</strong></h2>
+<h3><strong>General Security Mitigations</strong></h3>
+<p><strong>Architecture and Configuration</strong></p>
+<ul>
+<li>Employ appropriate network segmentation [<a href="https://d3fend.mitre.org/technique/d3f:NetworkIsolation/">D3-NI</a>] and restrictions to limit access and utilize additional attributes (such as device information, environment, and access path) when making access decisions [<a href="https://d3fend.mitre.org/technique/d3f:AccessMediation/">D3-AMED</a>].
+<ul>
+<li>Consider Zero Trust principles when designing systems. Base product choices on how those products can solve specific risks identified as part of the end-to-end design. [<a href="/news-events/cybersecurity-advisories/aa25-141a#cited9">9</a>]</li>
+</ul>
+</li>
+<li>Ensure that host firewalls and network security appliances (e.g., firewalls) are configured to only allow legitimately needed data flows between devices and servers to prevent lateral movement [<a href="https://d3fend.mitre.org/technique/d3f:InboundTrafficFiltering/">D3-ITF</a>]. Alert on attempts to connect laterally between host devices or other unusual data flows.</li>
+<li>Use automated tools to audit access logs for security concerns and identify anomalous access requests [<a href="https://d3fend.mitre.org/technique/d3f:ResourceAccessPatternAnalysis/">D3-RAPA</a>].</li>
+<li>For organizations using on-premises authentication and email services, block and alert on NTLM/SMB requests to external infrastructure [<a href="https://d3fend.mitre.org/technique/d3f:OutboundTrafficFiltering/">D3-OTF</a>].</li>
+<li>Utilize endpoint, detection, and response (EDR) and other cybersecurity solutions on all systems, prioritizing high value systems with large amounts of sensitive data such as mail servers and domain controllers [<a href="https://d3fend.mitre.org/technique/d3f:PlatformMonitoring/">D3-PM</a>] first.
+<ul>
+<li>Perform threat and attack modeling to understand how sensitive systems may be compromised within an organization’s specific architecture and security controls. Use this to develop a monitoring strategy to detect compromise attempts and select appropriate products to enact this strategy.</li>
+</ul>
+</li>
+<li>Collect and monitor Windows logs for certain events, especially for events that indicate that a log was cleared unexpectedly [<a href="https://d3fend.mitre.org/technique/d3f:SystemFileAnalysis/">D3-SFA</a>].</li>
+<li>Enable optional security features in Windows to harden endpoints and mitigate initial access techniques [<a href="https://d3fend.mitre.org/technique/d3f:ApplicationHardening/">D3-AH</a>]:
+<ul>
+<li>Enable attack surface reduction rules to prevent executable content from email [<a href="https://d3fend.mitre.org/technique/d3f:Application-basedProcessIsolation/">D3-ABPI</a>].</li>
+<li>Enable attack surface reduction rules to prevent execution of files from globally writeable directories, such as Downloads or %APPDATA% [<a href="https://d3fend.mitre.org/technique/d3f:ExecutableAllowlisting/">D3-EAL</a>].</li>
+<li>Unless users are involved in the development of scripts, limit the local execution of scripts (such as batch scripts, VBScript, JScript/JavaScript, and PowerShell [<a href="/news-events/cybersecurity-advisories/aa25-141a#cited10">10</a>]) to known scripts [<a href="https://d3fend.mitre.org/technique/d3f:ExecutionIsolation/">D3-EI</a>], and audit execution attempts.</li>
+<li>Disable Windows Host Scripting functionality and configure PowerShell to run in Constrained mode [<a href="https://d3fend.mitre.org/technique/d3f:ApplicationConfigurationHardening/">D3-ACH</a>].</li>
+</ul>
+</li>
+<li>Where feasible, implement allowlisting for applications and scripts to limit execution to only those needed for authorized activities, blocking all others by default [<a href="https://d3fend.mitre.org/technique/d3f:ExecutableAllowlisting/">D3-EAL</a>].</li>
+<li>Consider using <a href="https://github.com/SigmaHQ/sigma">open source SIGMA rules</a> as a baseline for detecting and alerting on suspicious file execution or command parameters [<a href="https://d3fend.mitre.org/technique/d3f:ProcessSpawnAnalysis/">D3-PSA</a>].</li>
+<li>Use services that provide enhanced browsing services and safe link checking [<a href="https://d3fend.mitre.org/technique/d3f:URLReputationAnalysis/">D3-URA</a>]. Significant reductions in successful spearphishing attempts were noted when email providers began offering link checking and automatic file detonation to block malicious content.</li>
+<li>Where possible, block logins from public VPNs, including exit nodes in the same country as target systems, or, if they need to be allowed, alert on them for further investigation. Most organizations should not need to allow incoming traffic, especially logins to systems, from VPN services [<a href="https://d3fend.mitre.org/technique/d3f:NetworkAccessMediation/">D3-NAM</a>].</li>
+<li>Educate users to only use approved corporate systems for relevant government and military business and avoid the use of personal accounts on cloud email providers to conduct official business. Network administrators should also audit both email and web request logs to detect such activity.</li>
+</ul>
+<p>Many organizations may not need to allow outgoing traffic to hosting and API mocking services, which are frequently used by GRU unit 26165. Organizations should consider alerting on or blocking the following services, with exceptions allowlisted for legitimate activity [<a href="https://d3fend.mitre.org/technique/d3f:DNSDenylisting/">D3-DNSDL</a>].</p>
+<ul>
+<li>*.000[.]pe</li>
+<li>*.1cooldns[.]com</li>
+<li>*.42web[.]io</li>
+<li>*.4cloud[.]click</li>
+<li>*.accesscam[.]org</li>
+<li>*.bumbleshrimp[.]com</li>
+<li>*.camdvr[.]org</li>
+<li>*.casacam[.]net</li>
+<li>*.ddnsfree[.]com</li>
+<li>*.ddnsgeek[.]com</li>
+<li>*.ddnsguru[.]com</li>
+<li>*.dynuddns[.]com</li>
+<li>*.dynuddns[.]net</li>
+<li>*.free[.]nf</li>
+<li>*.freeddns[.]org</li>
+<li>*.frge[.]io</li>
+<li>*giize[.]com</li>
+<li>*.great-site[.]net</li>
+<li>*.infinityfreeapp[.]com</li>
+<li>*.kesug[.]com</li>
+<li>*.loseyourip[.]com</li>
+<li>*.lovestoblog[.]com</li>
+<li>*.mockbin[.]io</li>
+<li>*.mockbin[.]org</li>
+<li>*.mocky[.]io</li>
+<li>*.mybiolink[.]io</li>
+<li>*.mysynology[.]net</li>
+<li>*.mywire[.]org</li>
+<li>*.ngrok[.]io</li>
+<li>*.ooguy[.]com</li>
+<li>*.pipedream[.]net</li>
+<li>*.rf[.]gd</li>
+<li>*.urlbae[.]com</li>
+<li>*.webhook[.]site</li>
+<li>*.webhookapp[.]com</li>
+<li>*.webredirect[.]org</li>
+<li>*.wuaze[.]com</li>
+</ul>
+<p>Heuristic detections for web requests to new subdomains, including of the above providers, may uncover malicious phishing activity [<a href="https://d3fend.mitre.org/technique/d3f:DomainNameReputationAnalysis/">D3-DNRA</a>]. Logging the requests for each sub-domain requested by users on a network, such as in DNS or firewall logs, may enable system administrators to identify new targeting and victims.</p>
+<p><strong>Identity and Access Management</strong></p>
+<p>Organizations should take measures to ensure strong access controls and mitigate against common credential theft techniques: </p>
+<ul>
+<li>Use MFA with strong factors, such as passkeys or PKI smartcards, and require regular re-authentication [<a href="https://d3fend.mitre.org/technique/d3f:Multi-factorAuthentication/">D3-MFA</a>]. [<a href="/news-events/cybersecurity-advisories/aa25-141a#cited11">11</a>], [<a href="/news-events/cybersecurity-advisories/aa25-141a#cited12">12</a>] Strong authentication factors are not guessable using dictionary techniques, so they resist brute force attempts.</li>
+<li>Implement other mitigations for privileged accounts: including limiting the number of admin accounts, considering using hardware MFA tokens, and regularly reviewing all privileged user accounts [<a href="https://d3fend.mitre.org/technique/d3f:JobFunctionAccessPatternAnalysis/">D3-JFAPA</a>].</li>
+<li>Separate privileged accounts by role and alert on misuse of privileged accounts [<a href="https://d3fend.mitre.org/technique/d3f:UserAccountPermissions/">D3-UAP</a>]. For example, email administrator accounts should be different from domain administrator accounts.</li>
+<li>Reduce reliance on passwords; instead, consider using services like single sign-on [<a href="https://d3fend.mitre.org/technique/d3f:Token-basedAuthentication/">D3-TBA</a>].
+<ul>
+<li>For organizations using on-premises authentication and email services, plan to disable NTLM entirely and migrate to more robust authentication processes such as PKI certificate authentication.</li>
+</ul>
+</li>
+<li>Do not store passwords in Group Policy Preferences (GPP). Remove all passwords previously included in GPP and change all passwords on the corresponding accounts [<a href="https://d3fend.mitre.org/technique/d3f:CredentialHardening/">D3-CH</a>]. [<a href="/news-events/cybersecurity-advisories/aa25-141a#cited13">13</a>]</li>
+<li>Use account throttling or account lockout [<a href="https://d3fend.mitre.org/technique/d3f:AuthenticationEventThresholding/">D3-ANET</a>]:
+<ul>
+<li>Throttling is preferred to lockout. Throttling progressively increases time delay between successive login attempts.</li>
+<li>Account lockout can leave legitimate users unable to access their accounts and requires access to an account recovery process.</li>
+<li>Account lockout can provide a malicious actor with an easy way to launch a Denial of Service (DoS).</li>
+<li>If using lockout, then allowing 5 to 10 attempts before lockout is recommended.</li>
+</ul>
+</li>
+<li>Use a service to check for compromised passwords before using them [<a href="https://d3fend.mitre.org/technique/d3f:StrongPasswordPolicy/">D3-SPP</a>]. For example, “Have I Been Pwned” can be used to check whether a password has been previously compromised without disclosing the potential password.</li>
+<li>Change all default credentials [<a href="https://d3fend.mitre.org/technique/d3f:CredentialRotation/">D3-CRO</a>] and disable protocols that use weak authentication (e.g., clear-text passwords or outdated and vulnerable authentication or encryption protocols) or do not support multi-factor authentication [<a href="https://d3fend.mitre.org/technique/d3f:ApplicationConfigurationHardening/">D3-ACH</a>] [<a href="https://d3fend.mitre.org/technique/d3f:EncryptedTunnels/">D3-ET</a>]. Always configure access controls carefully to ensure that only well-maintained and well-authenticated accounts have access. [<a href="/news-events/cybersecurity-advisories/aa25-141a#cited13">13</a>]</li>
+</ul>
+<h3>IP Camera Mitigations</h3>
+<p>The following mitigation techniques for IP cameras can be used to defend against this type of malicious activity:</p>
+<ul>
+<li>Ensure IP cameras are currently supported. Replace devices that are out of support.</li>
+<li>Apply security patches and firmware updates to all IP cameras [<a href="https://d3fend.mitre.org/technique/d3f:SoftwareUpdate/">D3-SU</a>].</li>
+<li>Disable remote access to the IP camera, if unnecessary [<a href="https://d3fend.mitre.org/technique/d3f:InboundTrafficFiltering/">D3-ITF</a>].</li>
+<li>Ensure cameras are protected by a security appliance, if possible, such as by using a firewall to prevent communication with the camera from IP addresses not on an allowlist [<a href="https://d3fend.mitre.org/technique/d3f:NetworkAccessMediation/">D3-NAM</a>].</li>
+<li>If remote access to IP camera feeds is required, ensure authentication is enabled [<a href="https://d3fend.mitre.org/technique/d3f:AgentAuthentication/">D3-AA</a>] and use a VPN to connect remotely [<a href="https://d3fend.mitre.org/technique/d3f:EncryptedTunnels/">D3-ET</a>]. Use MFA for management accounts if supported [<a href="https://d3fend.mitre.org/technique/d3f:Multi-factorAuthentication/">D3-MFA</a>].</li>
+<li>Disable Universal Plug and Play (UPnP), Peer-to-Peer (P2P), and Anonymous Visit features on IP cameras and routers [<a href="https://d3fend.mitre.org/technique/d3f:NetworkIsolation/">D3-NI</a>].</li>
+<li>Turn off other ports/services not in use (e.g., FTP, web interface, etc.) [<a href="https://d3fend.mitre.org/technique/d3f:ApplicationConfigurationHardening/">D3-ACH</a>].</li>
+<li>If supported, enable authenticated RTSP access only [<a href="https://d3fend.mitre.org/technique/d3f:AgentAuthentication/">D3-AA</a>].</li>
+<li>Review all authentication activity for remote access to make sure it is valid and expected [<a href="https://d3fend.mitre.org/technique/d3f:UserBehaviorAnalysis/">D3-UBA</a>]. Investigate any unexpected or unusual activity.</li>
+<li>Audit IP camera user accounts to ensure they are an accurate reflection of your organization and that they are being used as expected [<a href="https://d3fend.mitre.org/technique/d3f:UserAccountPermissions/">D3-UAP</a>].</li>
+<li>Configure, tune, and monitor logging—if available—on the IP camera.</li>
+</ul>
+<h2><strong>Indicators of Compromise (IOCs)</strong></h2>
+<p><strong>Note</strong>: Specific IoCs may no longer be actor controlled, may themselves be compromised infrastructure or email accounts, or may be shared infrastructure such as public VPN or Tor exit nodes. Care should be taken when basing triaging logs or developing detection rules on these indicators. GRU unit 26165 almost certainly uses extensive further infrastructure and TTPs not specifically listed in this report.</p>
+<h3>Utilities and scripts</h3>
+<p><strong>Legitimate utilities</strong></p>
+<p>Unauthorized or unusual use of the following legitimate utilities can be an indication of a potential compromise:</p>
+<ul>
+<li>ntdsutil – A legitimate Windows executable used by threat actors to export contents of Active Directory</li>
+<li>wevtutil – A legitimate Windows executable used by threat actors to delete event logs</li>
+<li>vssadmin – A legitimate Windows executable possibly used by threat actors to make a copy of the server’s C: drive</li>
+<li>ADexplorer – A legitimate window executable to view, edit, and backup Active Directory Certificate Services</li>
+<li>OpenSSH – The Windows version of a legitimate open source SSH client</li>
+<li>schtasks – A legitimate Windows executable used to create persistence using scheduled tasks</li>
+<li>whoami – A legitimate Windows executable used to retrieve the name of the current user</li>
+<li>tasklist – A legitimate Windows executable used to retrieve the list of running processes</li>
+<li>hostname – A legitimate Windows executable used to retrieve the device name</li>
+<li>arp – A legitimate Windows executable used to retrieve the ARP table for mapping the network environment</li>
+<li>systeminfo – A legitimate Windows executable used to retrieve a comprehensive summary of device and operating system information</li>
+<li>net – A legitimate Windows executable used to retrieve detailed user information</li>
+<li>wmic – A legitimate Windows executable used to interact with Windows Management Instrumentation (WMI), such as to retrieve letters assigned to logical partitions on storage drives</li>
+<li>cacls – A legitimate Windows executable used to modify permissions on files</li>
+<li>icacls – A legitimate Windows executable used to modify permissions to files and handle integrity levels and ownership</li>
+<li>ssh – A legitimate Windows executable used to establish network shell connections</li>
+<li>reg – A legitimate Windows executable used to add to or modify the system registry </li>
+</ul>
+<p>Note: Additional heuristics are needed for effective hunting for these and other living off the land (LOTL) binaries to avoid being overwhelmed by false positives if these legitimate management tools are used regularly. See the joint guide, <a href="https://www.cisa.gov/resources-tools/resources/identifying-and-mitigating-living-land-techniques">Identifying and Mitigating Living Off the Land Techniques</a>, for guidance on developing a multifaceted cybersecurity strategy that enables behavior analytics, anomaly detection, and proactive hunting, which are part of a comprehensive approach to mitigating cyber threats that employ LOTL techniques.</p>
+<p><strong>Malicious scripts</strong></p>
+<ul>
+<li>Certipy – An open source python tool for enumerating and abusing Active Directory Certificate Services</li>
+<li>Get-GPPPassword.py – An open source python script for finding insecure passwords stored in Group Policy Preferences</li>
+<li>ldap-dump.py – A script for enumerating user accounts and other information in Active Directory</li>
+<li>Hikvision backdoor string: “YWRtaW46MTEK”</li>
+</ul>
+<p><strong>Suspicious command lines</strong></p>
+<p>While the following utilities are legitimate, and using them with the command lines shown may also be legitimate, these command lines are often used during malicious activities and could be an indication of a compromise:</p>
+<ul>
+<li>edge.exe “-headless-new -disable-gpu”</li>
+<li>ntdsutil.exe "activate instance ntds" ifm "create full C:\temp\[a-z]{3}" quit quit</li>
+<li>ssh -Nf</li>
+<li>schtasks /create /xml</li>
+</ul>
+<h3>Outlook CVE Exploitation IOCs</h3>
+<ul>
+<li>md-shoeb@alfathdoor[.]com[.]sa</li>
+<li>jayam@wizzsolutions[.]com</li>
+<li>accounts@regencyservice[.]in</li>
+<li>m.salim@tsc-me[.]com</li>
+<li>vikram.anand@4ginfosource[.]com</li>
+<li>mdelafuente@ukwwfze[.]com</li>
+<li>sarah@cosmicgold469[.]co[.]za</li>
+<li>franch1.lanka@bplanka[.]com</li>
+<li>commerical@vanadrink[.]com</li>
+<li>maint@goldenloaduae[.]com</li>
+<li>karina@bhpcapital[.]com</li>
+<li>tv@coastalareabank[.]com</li>
+<li>ashoke.kumar@hbclife[.]in</li>
+<li>213[.]32[.]252[.]221</li>
+<li>124[.]168[.]91[.]178</li>
+<li>194[.]126[.]178[.]8</li>
+<li>159[.]196[.]128[.]120</li>
+</ul>
+<h3>Commonly Used Webmail Providers</h3>
+<ul>
+<li>portugalmail[.]pt</li>
+<li>mail-online[.]dk</li>
+<li>email[.]cz</li>
+<li>seznam[.]cz</li>
+</ul>
+<h3>Malicious Archive Filenames Involving CVE-2023-38831</h3>
+<ul>
+<li>calc.war.zip</li>
+<li>news_week_6.zip</li>
+<li>Roadmap.zip</li>
+<li>SEDE-PV-2023-10-09-1_EN.zip</li>
+<li>war.zip</li>
+<li>Zeyilname.zip</li>
+</ul>
+<h3>Brute Forcing IP Addresses</h3>
+<p>Disclaimer: These IP addresses date June 2024 through August 2024. The authoring agencies recommend organizations investigate or vet these IP addresses prior to taking action, such as blocking.</p>
+<table>
+<thead>
+<tr>
+<th><strong>June 2024</strong></th>
+<th><strong>July 2024</strong></th>
+<th><strong>August 2024</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>192[.]162[.]174[.]94</td>
+<td>207[.]244[.]71[.]84</td>
+<td>31[.]135[.]199[.]145</td>
+<td>79[.]184[.]25[.]198</td>
+<td>91[.]149[.]253[.]204  </td>
+</tr>
+<tr>
+<td>103[.]97[.]203[.]29</td>
+<td>162[.]210[.]194[.]2</td>
+<td>31[.]42[.]4[.]138</td>
+<td>79[.]185[.]5[.]142</td>
+<td>91[.]149[.]254[.]75  </td>
+</tr>
+<tr>
+<td>209[.]14[.]71[.]127</td>
+<td> </td>
+<td>46[.]112[.]70[.]252</td>
+<td>83[.]10[.]46[.]174</td>
+<td>91[.]149[.]255[.]122  </td>
+</tr>
+<tr>
+<td>109[.]95[.]151[.]207</td>
+<td> </td>
+<td>46[.]248[.]185[.]236</td>
+<td>83[.]168[.]66[.]145</td>
+<td>91[.]149[.]255[.]19  </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td>64[.]176[.]67[.]117</td>
+<td>83[.]168[.]78[.]27</td>
+<td>91[.]149[.]255[.]195  </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td>64[.]176[.]69[.]196</td>
+<td>83[.]168[.]78[.]31  </td>
+<td>91[.]221[.]88[.]76  </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td>64[.]176[.]70[.]18</td>
+<td>83[.]168[.]78[.]55  </td>
+<td>93[.]105[.]185[.]139  </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td>64[.]176[.]70[.]238</td>
+<td>83[.]23[.]130[.]49  </td>
+<td>95[.]215[.]76[.]209  </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td>64[.]176[.]71[.]201</td>
+<td>83[.]29[.]138[.]115  </td>
+<td>138[.]199[.]59[.]43  </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td>70[.]34[.]242[.]220</td>
+<td>89[.]64[.]70[.]69  </td>
+<td>147[.]135[.]209[.]245  </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td>70[.]34[.]243[.]226</td>
+<td>90[.]156[.]4[.]204  </td>
+<td>178[.]235[.]191[.]182  </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td>70[.]34[.]244[.]100</td>
+<td>91[.]149[.]202[.]215  </td>
+<td>178[.]37[.]97[.]243  </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td>70[.]34[.]245[.]215</td>
+<td>91[.]149[.]203[.]73  </td>
+<td>185[.]234[.]235[.]69  </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td>70[.]34[.]252[.]168</td>
+<td>91[.]149[.]219[.]158</td>
+<td>192[.]162[.]174[.]67  </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td>70[.]34[.]252[.]186</td>
+<td>91[.]149[.]219[.]23  </td>
+<td>194[.]187[.]180[.]20  </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td>70[.]34[.]252[.]222</td>
+<td>91[.]149[.]223[.]130  </td>
+<td>212[.]127[.]78[.]170  </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td>70[.]34[.]253[.]13</td>
+<td>91[.]149[.]253[.]118</td>
+<td>213[.]134[.]184[.]167</td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td>70[.]34[.]253[.]247  </td>
+<td>91[.]149[.]253[.]198  </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td>70[.]34[.]254[.]245</td>
+<td>91[.]149[.]253[.]20  </td>
+<td> </td>
+</tr>
+</tbody>
+</table>
+<h2><strong>Detections</strong></h2>
+<h3>Customized NTLM listener</h3>
+<div>
+<div>
+<p><code>rule APT28_NTLM_LISTENER {</code></p>
+<p><code>       meta:</code></p>
+<p><code>              description = "Detects NTLM listeners including APT28's custom one"</code></p>
+<p> </p>
+<p><code>       strings:</code></p>
+<p><code>              $command_1 = "start-process powershell.exe -WindowStyle hidden"</code></p>
+<p><code>              $command_2 = "New-Object System.Net.HttpListener"</code></p>
+<p><code>              $command_3 = "Prefixes.Add('http://localhost:8080/')"</code></p>
+<p><code>              $command_4 = "-match 'Authorization'"</code></p>
+<p><code>              $command_5 = "GetValues('Authorization')"</code></p>
+<p><code>              $command_6 = "Request.RemoteEndPoint.Address.IPAddressToString"</code></p>
+<p><code>              $command_7 = "@(0x4e,0x54,0x4c,0x4d, 0x53,0x53,0x50,0x00,0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x28,0x00,0x00,0x01,0x82,0x00,0x00,0x11,0x22,0x33,0x44,0x55,0x66,0x77,0x88,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00)"</code></p>
+<p><code>              $command_8 = ".AllKeys"</code></p>
+<p><code>              </code></p>
+<p><code>              $variable_1 = "$NTLMAuthentication" nocase</code></p>
+<p><code>              $variable_2 = "$NTLMType2" nocase</code></p>
+<p><code>              $variable_3 = "$listener" nocase</code></p>
+<p><code>              $variable_4 = "$hostip" nocase</code></p>
+<p><code>              $variable_5 = "$request" nocase</code></p>
+<p><code>              $variable_6 = "$ntlmt2" nocase</code></p>
+<p><code>              $variable_7 = "$NTLMType2Response" nocase</code></p>
+<p><code>              $variable_8 = "$buffer" nocase</code></p>
+<p> </p>
+<p><code>       condition:</code></p>
+<p><code>              5 of ($command_*) </code></p>
+<p><code>              or</code></p>
+<p><code>              all of ($variable_*)</code></p>
+</div>
+<p><code>}</code></p>
+</div>
+<h3>HEADLACE shortcut</h3>
+<p><code>rule APT28_HEADLACE_SHORTCUT {</code></p>
+<div>
+<p><code>       meta:</code></p>
+<p><code>              description = "Detects the HEADLACE backdoor shortcut dropper. Rule is meant for threat hunting."</code></p>
+<p> </p>
+<p><code>       strings:</code></p>
+<p><code>              $type = "[InternetShortcut]" ascii nocase</code></p>
+<p><code>              $url  = "file://"</code></p>
+<p><code>              $edge = "msedge.exe"</code></p>
+<p><code>              $icon = "IconFile"</code></p>
+<p> </p>
+<p><code>       condition:</code></p>
+<p><code>              all of them</code></p>
+<p><code>}</code></p>
+</div>
+<h3>HEADLACE credential dialogbox phishing </h3>
+<div>
+<div>
+<p><code>rule APT28_HEADLACE_CREDENTIALDIALOG {</code></p>
+<p><code>       meta:</code></p>
+<p><code>              description = "Detects scripts used by APT28 to lure user into entering credentials"</code></p>
+<p> </p>
+<p><code>       strings:</code></p>
+<p><code>              $command_1 = "while($true)"</code></p>
+<p><code>              $command_2 = "Get-Credential $(whoami)"</code></p>
+<p><code>              $command_3 = "Add-Content"</code></p>
+<p><code>              $command_4 = ".UserName"</code></p>
+<p><code>              $command_5 = ".GetNetworkCredential().Password"</code></p>
+<p><code>              $command_6 = "GetNetworkCredential().Password.Length -ne 0"</code></p>
+<p> </p>
+<p><code>       condition:</code></p>
+<p><code>              5 of them</code></p>
+<p><code>}</code></p>
+</div>
+<h3>HEADLACE core script</h3>
+<div>
+<div>
+<p><code>rule APT28_HEADLACE_CORE {</code></p>
+<p><code>       meta:</code></p>
+<p><code>              description = "Detects HEADLACE core batch scripts"</code></p>
+<p> </p>
+<p><code>       strings:</code></p>
+<p><code>              $chcp = "chcp 65001" ascii</code></p>
+<p><code>              $headless = "start \"\" msedge --headless=new --disable-gpu" ascii</code></p>
+<p><code>              </code></p>
+<p><code>              $command_1 = "taskkill /im msedge.exe /f" ascii</code></p>
+<p><code>              $command_2 = "whoami&gt;\"%programdata%" ascii</code></p>
+<p><code>              $command_3 = "timeout" ascii</code></p>
+<p><code>              $command_4 = "copy \"%programdata%\\" ascii</code></p>
+<p> </p>
+<p><code>              $non_generic_del_1 = "del /q /f \"%programdata%" ascii</code></p>
+<p><code>              $non_generic_del_3 = "del /q /f \"%userprofile%\\Downloads\\" ascii</code></p>
+<p><code> </code></p>
+<p><code>              $generic_del = "del /q /f" ascii</code></p>
+<p> </p>
+<p><code>       condition:</code></p>
+<p><code>              (</code></p>
+<p><code>                      $chcp </code></p>
+<p><code>                      and </code></p>
+<p><code>                      $headless</code></p>
+<p><code>              )</code></p>
+<p><code>              and</code></p>
+<p><code>              (</code></p>
+<p><code>                      1 of ($non_generic_del_*)</code></p>
+<p><code>                      or</code></p>
+<p><code>                      ($generic_del)</code></p>
+<p><code>                      or</code></p>
+<p><code>                      3 of ($command_*)</code></p>
+<p><code>              )</code></p>
+<p><code>}</code></p>
+</div>
+</div>
+<h3>MASEPIE</h3>
+<div>
+<div>
+<p><code>rule APT28_MASEPIE {</code></p>
+<p><code>       meta:</code></p>
+<p><code>              description = "Detects MASEPIE python script"</code></p>
+<p> </p>
+<p><code>       strings:</code></p>
+<p><code>              $masepie_unique_1 = "os.popen('whoami').read()"</code></p>
+<p><code>              $masepie_unique_2 = "elif message == 'check'"</code></p>
+<p><code>              $masepie_unique_3 = "elif message == 'send_file':"</code></p>
+<p><code>              $masepie_unique_4 = "elif message == 'get_file'"</code></p>
+<p><code>              $masepie_unique_5 = "enc_mes('ok'"</code></p>
+<p><code>              $masepie_unique_6 = "Bad command!'.encode('ascii'"</code></p>
+<p><code>              $masepie_unique_7 = "{user}{SEPARATOR}{k}"</code></p>
+<p><code>              $masepie_unique_8 = "raise Exception(\"Reconnect"</code></p>
+<p> </p>
+<p><code>       condition:</code></p>
+<p><code>              3 of ($masepie_unique_*)</code></p>
+<p><code>}</code></p>
+</div>
+</div>
+<h3>STEELHOOK</h3>
+<div>
+<div>
+<p><code>rule APT28_STEELHOOK {</code></p>
+<p><code>       meta:</code></p>
+<p><code>              description = "Detects APT28's STEELHOOK powershell script"</code></p>
+<p> </p>
+<p><code>       strings:</code></p>
+<p><code>              $s_1 = "$($env:LOCALAPPDATA\\\\Google\\\\Chrome\\\\User Data\\\\Local State)"</code></p>
+<p><code>              $s_2 = "$($env:LOCALAPPDATA\\\\Google\\\\Chrome\\\\User Data\\\\Default\\\\Login Data)"</code></p>
+<p> </p>
+<p><code>              $s_3 = "$($env:LOCALAPPDATA\\\\Microsoft\\\\Edge\\\\User Data\\\\Local State)"</code></p>
+<p><code>              $s_4 = "$($env:LOCALAPPDATA\\\\Microsoft\\\\Edge\\\\User Data\\\\Default\\\\Login Data)"</code></p>
+<p> </p>
+<p><code>              $s_5 = "os_crypt.encrypted_key"</code></p>
+<p><code>              $s_6 = "System.Security.Cryptography.DataProtectionScope"</code></p>
+<p><code>              $s_7 = "[system.security.cryptography.protectdata]::Unprotect"</code></p>
+<p><code>              $s_8 = "Invoke-RestMethod"</code></p>
+<p> </p>
+<p><code>       condition:</code></p>
+<p><code>              all of them</code></p>
+<p><code>}</code></p>
+</div>
+</div>
+<h3>PSEXEC</h3>
+<div>
+<p><code>rule GENERIC_PSEXEC {</code></p>
+<p><code>       meta:</code></p>
+<p><code>              description = "Detects SysInternals PSEXEC executable"</code></p>
+<p> </p>
+<p><code>       strings:</code></p>
+<p><code>              $sysinternals_1 = "SYSINTERNALS SOFTWARE LICENCE TERMS"</code></p>
+<p><code>              $sysinternals_2 = "/accepteula"</code></p>
+<p><code>              $sysinternals_3 = "Software\\Sysinternals"</code></p>
+<p> </p>
+<p><code>              $network_1 = "\\\\%s\\IPC$"</code></p>
+<p><code>              $network_2 = "\\\\%s\\ADMIN$\\%s"</code></p>
+<p><code>              $network_3 = "\\Device\\LanmanRedirector\\%s\\ipc$"</code></p>
+<p> </p>
+<p><code>              $psexec_1 = "PSEXESVC"</code></p>
+<p><code>              $psexec_2 = "PSEXEC-{}-"</code></p>
+<p><code>              $psexec_3 = "Copying %s to %s..."</code></p>
+<p><code>              $psexec_4 = "gPSINFSVC"</code></p>
+<p> </p>
+<p> </p>
+<p><code>       condition:</code></p>
+<p><code>              (</code></p>
+<p><code>                      ( uint16( 0x0 ) ==0x5a4d )</code></p>
+<p><code>                      and</code></p>
+<p><code>                      ( uint16( uint32( 0x3c )) == 0x4550 )</code></p>
+<p><code>              )</code></p>
+<p><code>              and </code></p>
+<p><code>                      filesize &lt; 1024KB</code></p>
+<p><code>              and</code></p>
+<p><code>              (</code></p>
+<p><code>                      ( any of ($sysinternals_*) and any of ($psexec_*) )</code></p>
+<p><code>                      or</code></p>
+<p><code>                      ( 2 of ($network_*) and 2 of ($psexec_*))</code></p>
+<p><code>              )</code></p>
+<p><code>}</code></p>
+</div>
+<h2><a><strong>Cybersecurity Industry Tracking </strong></a></h2>
+<p>The cybersecurity industry provides overlapping cyber threat intelligence, IOCs, and mitigation recommendations related to GRU unit 26165 cyber actors. While not all encompassing, the following are the most notable threat group names related under <a href="https://attack.mitre.org/groups/G0007">MITRE ATT&amp;CK G0007</a> and commonly used within the cybersecurity community: </p>
+<ul>
+<li>APT28 [<a href="/news-events/cybersecurity-advisories/aa25-141a#cited14">14</a>]</li>
+<li>Fancy Bear [<a href="/news-events/cybersecurity-advisories/aa25-141a#cited14">14</a>]</li>
+<li>Forest Blizzard [<a href="/news-events/cybersecurity-advisories/aa25-141a#cited14">14</a>]</li>
+<li>Blue Delta [<a href="/news-events/cybersecurity-advisories/aa25-141a#cited15">15</a>]</li>
+</ul>
+<p>Note: Cybersecurity companies have different methods of tracking and attributing cyber actors, and this may not be a 1:1 correlation to the U.S. government’s understanding for all activity related to these groupings.</p>
+<h2><strong>Further Reference</strong></h2>
+<p>To search for the presence of malicious email messages targeting CVE-2023-23397, network defenders may consider using the script published by Microsoft: <a href="https://aka.ms/CVE-2023-23397ScriptDoc">https://aka.ms/CVE-2023-23397ScriptDoc</a>. </p>
+<p>For the Impacket TTP, network defenders may consider using the following publicly available Impacket YARA detection rule:<br/><a href="https://github.com/Neo23x0/signature-base/blob/master/yara/gen_impacket_tools.yar">https://github.com/Neo23x0/signature-base/blob/master/yara/gen_impacket_tools.yar</a></p>
+<h2><strong>Version History</strong></h2>
+<p>May 2025: Initial publication<br/>April 2026: Correction on two domains, *.accesscam[.]org and *.giize[.]com</p>
+<h2><strong>Works Cited</strong></h2>
+<p>[<a>1</a>] Microsoft. Defending Ukraine: Early Lessons from the Cyber War. 2022. <a href="https://blogs.microsoft.com/on-the-issues/2022/06/22/defending-ukraine-early-lessons-from-the-cyber-war/">https://blogs.microsoft.com/on-the-issues/2022/06/22/defending-ukraine-early-lessons-from-the-cyber-war/</a>  <br/>[<a>2</a>] FBI et al. Russian Cyber Actors Use Compromised Routers to Facilitate Cyber Operations. 2024. <a href="https://media.defense.gov/2024/Feb/27/2003400753/-1/-1/0/CSA-Russian-Actors-Use-Routers-Facilitate-Cyber_Operations.PDF">https://media.defense.gov/2024/Feb/27/2003400753/-1/-1/0/CSA-Russian-Actors-Use-Routers-Facilitate-Cyber_Operations.PDF</a>   <br/>[<a>3</a>] NSA et al. Russian GRU Conducting Global Brute Force Campaign to Compromise Enterprise and Cloud Environments. 2021. <a href="https://media.defense.gov/2021/Jul/01/2002753896/-1/-1/0/CSA_GRU_GLOBAL_BRUTE_FORCE_CAMPAIGN_UOO158036-21.PDF">https://media.defense.gov/2021/Jul/01/2002753896/-1/-1/0/CSA_GRU_GLOBAL_BRUTE_FORCE_CAMPAIGN_UOO158036-21.PDF</a> <br/>[<a>4</a>] ANSSI. Campagnes d'attaques du mode opératoire APT28 depuis 2021. 2023. <a href="https://cert.ssi.gouv.fr/cti/CERTFR-2023-CTI-009/">https://cert.ssi.gouv.fr/cti/CERTFR-2023-CTI-009/</a>  <br/>[<a>5</a>] ANSSI. Targeting and compromise of french entities using the APT28 intrusion set. 2025. <a href="https://cert.ssi.gouv.fr/cti/CERTFR-2025-CTI-007/">https://cert.ssi.gouv.fr/cti/CERTFR-2025-CTI-007/</a>   <br/>[<a>6</a>] Polish Cyber Command. Detecting Malicious Activity Against Microsoft Exchange Servers. 2023. <a href="https://www.wojsko-polskie.pl/woc/articles/aktualnosci-w/detecting-malicious-activity-against-microsoft-exchange-servers/">https://www.wojsko-polskie.pl/woc/articles/aktualnosci-w/detecting-malicious-activity-against-microsoft-exchange-servers/</a> <br/>[<a>7</a>] IBM. Israel-Hamas Conflict Lures to Deliver Headlace Malware. 2023. <a href="https://securityintelligence.com/x-force/itg05-ops-leverage-israel-hamas-conflict-lures-to-deliver-headlace-malware/">https://securityintelligence.com/x-force/itg05-ops-leverage-israel-hamas-conflict-lures-to-deliver-headlace-malware/</a> <br/>[<a>8</a>] CERT-UA. APT28: From Initial Attack to Creating Domain Controller Threats in an Hour. 2023. <a href="https://cert.gov.ua/article/6276894">https://cert.gov.ua/article/6276894</a> <br/>[<a>9</a>] NSA. Embracing a Zero Trust Security Model. 2021. <a href="https://media.defense.gov/2021/Feb/25/2002588479/-1/-1/0/CSI_EMBRACING_ZT_SECURITY_MODEL_UOO115131-21.PDF">https://media.defense.gov/2021/Feb/25/2002588479/-1/-1/0/CSI_EMBRACING_ZT_SECURITY_MODEL_UOO115131-21.PDF</a>  <br/>[<a>10</a>] NSA et al. Keeping PowerShell: Security Measures to Use and Embrace. 2022. <a href="https://media.defense.gov/2022/Jun/22/2003021689/-1/-1/0/CSI_KEEPING_POWERSHELL_SECURITY_MEASURES_TO_USE_AND_EMBRACE_20220622.PDF">https://media.defense.gov/2022/Jun/22/2003021689/-1/-1/0/CSI_KEEPING_POWERSHELL_SECURITY_MEASURES_TO_USE_AND_EMBRACE_20220622.PDF</a> <br/>[<a>11</a>] National Institute of Standards and Technology (NIST). Special Publication 800-63B: Digital Identity Guidelines – Authentication and Lifecycle Management. 2020. <a href="https://pages.nist.gov/800-63-3/sp800-63b.html">https://pages.nist.gov/800-63-3/sp800-63b.html</a> <br/>[<a>12</a>] NSA. Selecting Secure Multi-factor Authentication Solutions. October 16, 2020. <a href="https://media.defense.gov/2024/Jul/31/2003515137/-1/-1/0/MULTIFACTOR_AUTHENTICATION_SOLUTIONS_UOO17091520.PDF">https://media.defense.gov/2024/Jul/31/2003515137/-1/-1/0/MULTIFACTOR_AUTHENTICATION_SOLUTIONS_UOO17091520.PDF</a>  <br/>[<a>13</a>] NSA and CSA. NSA and CISA Red and Blue Teams Share Top Ten Cybersecurity Misconfigurations. 2023. <a href="https://media.defense.gov/2023/Oct/05/2003314578/-1/-1/0/JOINT_CSA_TOP_TEN_MISCONFIGURATIONS_TLP-CLEAR.PDF">https://media.defense.gov/2023/Oct/05/2003314578/-1/-1/0/JOINT_CSA_TOP_TEN_MISCONFIGURATIONS_TLP-CLEAR.PDF</a> </p>
+<p>[<a>14</a>] Department of Justice. Justice Department Conducts Court-Authorized Disruption of Botnet Controlled by the Russian Federation’s Main Intelligence Directorate of the General Staff (GRU). 2024. <a href="https://www.justice.gov/archives/opa/pr/justice-department-conducts-court-authorized-disruption-botnet-controlled-russian">https://www.justice.gov/archives/opa/pr/justice-department-conducts-court-authorized-disruption-botnet-controlled-russian</a>  <br/>[<a>15</a>] Recorded Future. GRU’s BlueDelta Targets Key Networks in Europe with Multi-Phase Espionage Campaigns. 2024. <a href="https://go.recordedfuture.com/hubfs/reports/CTA-RU-2024-0530.pdf">https://go.recordedfuture.com/hubfs/reports/CTA-RU-2024-0530.pdf</a>  <br/> </p>
+<h2><strong>Disclaimer of endorsement</strong></h2>
+<p>The information and opinions contained in this document are provided "as is" and without any warranties or guarantees. Reference herein to any specific commercial products, process, or service by trade name, trademark, manufacturer, or otherwise, does not constitute or imply its endorsement, recommendation, or favoring by the United States Government, and this guidance shall not be used for advertising or product endorsement purposes.</p>
+<h2><strong>Purpose</strong></h2>
+<p>This document was developed in furtherance of the authoring agencies’ cybersecurity missions, including their responsibilities to identify and disseminate threats and to develop and issue cybersecurity specifications and mitigations. This information may be shared broadly to reach all appropriate stakeholders.</p>
+<h2><strong>Contact</strong></h2>
+<p><strong>United States organizations</strong></p>
+<ul>
+<li><strong>National Security Agency (NSA)</strong>
+<ul>
+<li>Cybersecurity Report Feedback: <a href="mailto:CybersecurityReports@nsa.gov">CybersecurityReports@nsa.gov</a></li>
+<li>Defense Industrial Base Inquiries and Cybersecurity Services: <a href="mailto:DIB_Defense@cyber.nsa.gov">DIB_Defense@cyber.nsa.gov</a></li>
+<li>Media Inquiries / Press Desk: NSA Media Relations: 443-634-0721, <a href="mailto:MediaRelations@nsa.gov">MediaRelations@nsa.gov</a></li>
+</ul>
+</li>
+<li><strong>Cybersecurity and Infrastructure Security Agency (CISA) and Federal Bureau of Investigation (FBI)</strong>
+<ul>
+<li>U.S. organizations are encouraged to reporting suspicious or criminal activity related to information in this advisory to CISA via the agency’s <a href="https://myservices.cisa.gov/irf">Incident Reporting System</a>, its 24/7 Operations Center (<a href="mailto:contact@cisa.dhs.gov">contact@cisa.dhs.gov</a> or1-844-Say-CISA [1-844-729-2472]), or your <a href="https://www.fbi.gov/contact-us/field-offices">local FBI field office</a>. When available, please include the following information regarding the incident: date, time, and location of the incident; type of activity; number of people affected; type of equipment user for the activity; the name of the submitting company or organization; and a designated point of contact.</li>
+</ul>
+</li>
+<li><strong>Department of Defense Cyber Crime Center (DC3)</strong>
+<ul>
+<li>Defense Industrial Base Inquiries and Cybersecurity Services: <a href="mailto:DC3.DCISE@us.af.mil">DC3.DCISE@us.af.mil</a></li>
+<li>Media Inquiries / Press Desk: <a href="mailto:DC3.Information@us.af.mil">DC3.Information@us.af.mil</a></li>
+</ul>
+</li>
+</ul>
+<p><strong>United Kingdom organizations</strong></p>
+<ul>
+<li>Report significant cyber security incidents to <a href="https://ncsc.gov.uk/report-an-incident">ncsc.gov.uk/report-an-incident</a> (monitored 24/7)</li>
+</ul>
+<p><strong>Germany organizations</strong></p>
+<ul>
+<li>Bundesnachrichtendienst (BND): Media Relations / Press Desk: +49 30 20 45 36 30, <a href="mailto:pressestelle@bnd.bund.de">pressestelle@bnd.bund.de</a></li>
+<li>BfV Prevention/Economic Protection Unit: +49 30 18792-3322, <a href="mailto:wirtschaftsschutz@bfv.bund.de">wirtschaftsschutz@bfv.bund.de</a></li>
+<li>BSI Service-Center: +49 800 274 1000, <a href="mailto:service-center@bsi.bund.de">service-center@bsi.bund.de</a></li>
+</ul>
+<p><strong>Czech Republic organizations</strong></p>
+<ul>
+<li>Security Information Service (BIS): <a href="mailto:cyber.threats@bis.cz">cyber.threats@bis.cz</a></li>
+<li>National Cyber and Information Security Agency (NÚKIB): <a href="mailto:cert.incident@nukib.gov.cz">cert.incident@nukib.gov.cz</a> </li>
+</ul>
+<p><strong>Poland organizations</strong></p>
+<ul>
+<li>Poland Military Counterintelligence Service (SKW): <a href="mailto:cyber.int@skw.gov.pl">cyber.int@skw.gov.pl</a></li>
+</ul>
+<p><strong>Australian organizations</strong></p>
+<ul>
+<li>Visit <a href="https://www.cyber.gov.au/">cyber.gov.au</a> or call 1300 292 371 (1300 CYBER 1) to report cybersecurity incidents and access alerts and advisories.</li>
+</ul>
+<p><strong>Canadian organizations</strong></p>
+<ul>
+<li>Report incidents by emailing Cyber Centre at<strong> </strong><a href="mailto:contact@cyber.gc.ca">contact@cyber.gc.ca</a><strong>.</strong></li>
+</ul>
+<p><strong>Estonia organizations</strong></p>
+<ul>
+<li>Estonian Foreign Intelligence Service (EFIS): <a href="mailto:info@valisluureamet.ee">info@valisluureamet.ee</a></li>
+<li>Estonian National Cyber Security Centre (NCSC-EE): <a href="mailto:ria@ria.ee">ria@ria.ee</a></li>
+</ul>
+<p><strong>French organizations</strong></p>
+<ul>
+<li>French organizations are encouraged to report suspicious activity or incident related to information found in this advisory by contacting ANSSI/CERT-FR by email at <a href="mailto:cert-fr@ssi.gouv.fr">cert-fr@ssi.gouv.fr</a> or by phone at: 3218 or +33 9 70 83 32 18. </li>
+</ul>
+<h2><a><strong>Appendix A: MITRE ATT&amp;CK tactics and techniques</strong></a></h2>
+<p>See <a href="#Table2"><strong>Table 2</strong></a> through <a href="#Table14"><strong>Table 14</strong></a> for all the threat actor tactics and techniques referenced in this advisory.</p>
+<table>
+<caption><a></a>Table 2: Reconnaissance</caption>
+<thead>
+<tr>
+<th><strong>Tactic/Technique Title</strong></th>
+<th><strong>ID</strong></th>
+<th><strong>Use</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reconnaissance</td>
+<td><a href="https://attack.mitre.org/versions/v17/tactics/TA0043/">TA0043</a></td>
+<td>Conducted reconnaissance on at least one entity involved in the production of ICS components for railway management.</td>
+</tr>
+<tr>
+<td>Gather Victim Identity Information: Email Addresses</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1589/002/">T1589.002</a></td>
+<td>Conducted contact information reconnaissance to identify additional targets in key positions.</td>
+</tr>
+<tr>
+<td>Gather Victim Org Information</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1591/">T1591</a></td>
+<td>Conducted reconnaissance of the cybersecurity department.</td>
+</tr>
+<tr>
+<td>Gather Victim Org Information: Identify Roles</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1591/004/">T1591.004</a></td>
+<td>Conducted reconnaissance of individuals responsible for coordinating transport.</td>
+</tr>
+<tr>
+<td>Gather Victim Org Information: Business Relationships</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1591/002/">T1591.002</a></td>
+<td>Conducted reconnaissance of other companies cooperating with the victim entity.</td>
+</tr>
+<tr>
+<td>Gather Victim Host Information</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1592/">T1592</a></td>
+<td>Attempted to enumerate Real Time Streaming Protocol (RTSP) servers hosting IP cameras.</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<table>
+<caption>Table 3: Resource development</caption>
+<thead>
+<tr>
+<th><strong>Tactic/Technique Title</strong></th>
+<th><strong>ID</strong></th>
+<th><strong>Use</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compromise Accounts: Email Accounts</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1586/002/">T1586.002</a></td>
+<td>Sent phishing emails using compromised accounts.</td>
+</tr>
+<tr>
+<td>Compromise Accounts: Cloud Accounts</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1586/003/">T1586.003</a></td>
+<td>Sent phishing emails using compromised accounts.</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<table>
+<caption>Table 4: Initial Access</caption>
+<thead>
+<tr>
+<th><strong>Tactic/Technique Title</strong></th>
+<th><strong>ID</strong></th>
+<th><strong>Use</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trusted Relationship</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1199/">T1199</a></td>
+<td>Conducted follow-on targeting of additional entities in the transportation sector that had business ties to the primary target, exploiting trust relationships to attempt to gain additional access.</td>
+</tr>
+<tr>
+<td>Phishing</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1566/">T1566</a></td>
+<td>Used spearphishing for credentials and delivering malware to gain initial access to targeted entities.</td>
+</tr>
+<tr>
+<td>Phishing: Spearphishing Attachment</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1566/001/">T1566.001</a></td>
+<td>Sent emails with malicious attachments.</td>
+</tr>
+<tr>
+<td>Phishing: Spearphishing Link</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1566/002/">T1566.002</a></td>
+<td>Used spearphishing with included links to fake login pages. Sent emails with embedded hyperlinks that downloaded a malicious archive.</td>
+</tr>
+<tr>
+<td>Phishing: Spearphishing Voice</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1566/004/">T1566.004</a></td>
+<td>Attempted to use voice phishing to gain access to privileged accounts by impersonating IT staff.</td>
+</tr>
+<tr>
+<td>External Remote Services</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1133/">T1133</a></td>
+<td>Exploited Internet-facing infrastructure, including corporate VPNs, to gain initial access to targeted entities.</td>
+</tr>
+<tr>
+<td>Exploit Public-Facing Application</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1190/">T1190</a></td>
+<td>Exploited public vulnerabilities and SQL injection to gain initial access to targeted entities.</td>
+</tr>
+<tr>
+<td>Content Injection</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1659/">T1659</a></td>
+<td>Leveraged a WinRAR vulnerability allowing for the execution of arbitrary code embedded in an archive.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>Table 5: Execution</caption>
+<thead>
+<tr>
+<th><strong>Tactic/Technique Title</strong></th>
+<th><strong>ID</strong></th>
+<th><strong>Use</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User Execution: Malicious Link</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1204/001/">T1204.001</a></td>
+<td>Used malicious links to hosted shortcuts in spearphishing.</td>
+</tr>
+<tr>
+<td>User Execution: Malicious File</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1204/002/">T1204.002</a></td>
+<td>Delivered malware executables via spearphishing.</td>
+</tr>
+<tr>
+<td>Scheduled Task/Job: Scheduled Task</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1053/005/">T1053.005</a></td>
+<td>Used scheduled tasks to establish persistence.</td>
+</tr>
+<tr>
+<td>Command and Scripting Interpreter</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1059/">T1059</a></td>
+<td>Delivered scripts in spearphishing. Executed arbitrary shell commands.</td>
+</tr>
+<tr>
+<td>Command and Scripting Interpreter: PowerShell</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1059/001/">T1059.001</a></td>
+<td>PowerShell commands were often used to prepare data for exfiltration.</td>
+</tr>
+<tr>
+<td>Command and Scripting Interpreter: Windows Command Shell</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1059/003/">T1059.003</a></td>
+<td>Used BAT script in spearphishing.</td>
+</tr>
+<tr>
+<td>Command and Scripting Interpreter: Visual Basic</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1059/005/">T1059.005</a></td>
+<td>Used VBScript in spearphishing.</td>
+</tr>
+<tr>
+<td>Command and Scripting Interpreter: Python</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1059/006/">T1059.006</a></td>
+<td>Installed python on infected machines to enable the execution of Certipy.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>Table 6: Persistence</caption>
+<thead>
+<tr>
+<th><strong>Tactic/Technique Title</strong></th>
+<th><strong>ID</strong></th>
+<th><strong>Use</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Account Manipulation: <br/>Additional Email Delegate <br/>Permissions</td>
+<td>
+<div>
+<div>
+<p><a href="https://attack.mitre.org/versions/v17/techniques/T1098/002/"><u>T1098.002</u></a> </p>
+</div>
+</div>
+</td>
+<td>Used manipulation of mailbox permissions to establish sustained email collection. </td>
+</tr>
+<tr>
+<td>Modify Authentication Process: <br/>Multi-Factor Authentication</td>
+<td>
+<div>
+<div>
+<p><a href="https://attack.mitre.org/versions/v17/techniques/T1556/006/"><u>T1556.006</u></a> </p>
+</div>
+</div>
+</td>
+<td>Enrolled compromised accounts in MFA mechanisms to increase the trust-level of compromised accounts and enable sustained access. </td>
+</tr>
+<tr>
+<td>Hijack Execution Flow: DLL <br/>Search Order Hijacking </td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1574/001/">T1574.001</a> </td>
+<td>Used DLL search order hijacking to facilitate malware execution. </td>
+</tr>
+<tr>
+<td>Boot or Logon Autostart <br/>Execution: Registry Run Keys / <br/>Startup Folder</td>
+<td>
+<p> </p>
+<p><a href="https://attack.mitre.org/versions/v17/techniques/T1547/001/">T1547.001 </a></p>
+</td>
+<td>Used run keys to establish persistence. </td>
+</tr>
+<tr>
+<td>Boot or Logon Autostart <br/>Execution: Shortcut <br/>Modification</td>
+<td>
+<p><a href="https://attack.mitre.org/versions/v17/techniques/T1547/009/">T1547.009</a> </p>
+<p> </p>
+</td>
+<td>Placed malicious shortcuts in the startup folder to establish persistence. </td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>Table 7: Defense Evasion</caption>
+<thead>
+<tr>
+<th><strong>Tactic/Technique Title</strong></th>
+<th><strong>ID</strong></th>
+<th><strong>Use</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Indicator Removal: Clear <br/>Windows Event Logs</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1070/001/">T1070.001</a> </td>
+<td>Deleted event logs through the wevtutil utility.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>Table 8: Credential access </caption>
+<thead>
+<tr>
+<th><strong>Tactic/Technique Title</strong></th>
+<th><strong>ID</strong></th>
+<th><strong>Use</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<div>
+<div>
+<p>Brute Force </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://attack.mitre.org/versions/v17/techniques/T1110/"><u>T1110</u> </a></p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Sent requests with Base64-encoded credentials for the RTSP server, which included publicly documented default credentials, and likely were generic attempts to brute force access to the devices. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Brute Force: Password Guessing </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://attack.mitre.org/versions/v17/techniques/T1110/001/">T1110.001 </a></p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Used credential guessing to gain initial access to targeted entities. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Brute Force: Password Spraying </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://attack.mitre.org/versions/v17/techniques/T1110/003/">T1110.003</a> </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Used brute force to gain initial access to targeted entities. Conducted a brute force password spray via LDAP. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Multi-Factor Authentication Interception </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://attack.mitre.org/versions/v17/techniques/T1111/">T1111 </a></p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Used multi-stage redirectors to provide MFA relaying capabilities in some campaigns. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Input Capture </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://attack.mitre.org/versions/v17/techniques/T1056/">T1056 </a></p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Used multi-stage redirectors to provide CAPTCHA relaying capabilities in some campaigns. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Forced Authentication </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://attack.mitre.org/versions/v17/techniques/T1187/">T1187</a> </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Used an Outlook NTLM vulnerability to collect NTLM hashes and credentials via specially crafted Outlook calendar appointment invitations. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>OS Credential Dumping: NTDS </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://attack.mitre.org/versions/v17/techniques/T1003/003/">T1003.003 </a></p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Attempted to dump Active Directory NTDS.dit domain databases. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Unsecured Credentials: Group Policy Preferences </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://attack.mitre.org/versions/v17/techniques/T1552/006/">T1552.006</a> </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Retrieved plaintext passwords via Group Policy Preferences using Get-GPPPassword.py. </p>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>Table 9: Discovery</caption>
+<thead>
+<tr>
+<th><strong>Tactic/Technique Title</strong></th>
+<th><strong>ID</strong></th>
+<th><strong>Use</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<p><br/>Account Discovery: Domain Account</p>
+<p> </p>
+</td>
+<td>
+<p> </p>
+<p><a href="https://attack.mitre.org/versions/v17/techniques/T1087/002/">T1087.002</a></p>
+</td>
+<td>
+<p> </p>
+<p>Used a modified ldap-dump.py to enumerate the Windows environment.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>Table 10: Command and Control</caption>
+<thead>
+<tr>
+<th><strong>Tactic/Technique Title</strong></th>
+<th><strong>ID</strong></th>
+<th><strong>Use</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<div>
+<div>
+<p>Hide Infrastructure </p>
+</div>
+</div>
+</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1665/">T1665</a> </td>
+<td>
+<div>
+<div>
+<p>Abused SOHO devices to facilitate covert cyber operations, as well as proxy malicious activity, via devices with geolocation in proximity to the target. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Proxy: External Proxy </p>
+</div>
+</div>
+</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1090/002/">T1090.002</a> </td>
+<td>
+<div>
+<div>
+<p>Actor-controlled servers sent RTSP DESCRIBE requests destined for RTSP servers. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Proxy: Multi-hop Proxy </p>
+</div>
+</div>
+</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1090/003/">T1090.003</a> </td>
+<td>
+<div>
+<div>
+<p>Used Tor and commercial VPNs as part of their anonymization infrastructure </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Encrypted Channel </p>
+</div>
+</div>
+</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1573/">T1573 </a></td>
+<td>
+<div>
+<div>
+<p>Connected to victim infrastructure using encrypted TLS. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Multi-Stage Channels </p>
+</div>
+</div>
+</td>
+<td><a href="https://attack.mitre.org/versions/v17/techniques/T1104/">T1104 </a></td>
+<td>
+<div>
+<div>
+<p>Used multi-stage redirectors for campaigns. </p>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>Table 11: Defense evasion (mobile framework)</caption>
+<thead>
+<tr>
+<th><strong>Tactic/Technique Title</strong></th>
+<th><strong>ID</strong></th>
+<th><strong>Use</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<div>
+<div>
+<p>Execution Guardrails </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://attack.mitre.org/versions/v17/techniques/T1627/">T1627 </a></p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Used multi-stage redirectors to verify browser fingerprints in some campaigns. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Execution Guardrails: Geofencing </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://attack.mitre.org/versions/v17/techniques/T1627/001/">T1627.001 </a></p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Used multi-stage redirectors to verify IP-geolocation in some campaigns. </p>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>Table 12: Lateral movement</caption>
+<thead>
+<tr>
+<th><strong>Tactic/Technique Title</strong></th>
+<th><strong>ID</strong></th>
+<th><strong>Use</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<div>
+<div>
+<p>Lateral Movement </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://attack.mitre.org/versions/v17/tactics/TA0008/">TA0008 </a></p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Used native commands and open source tools, such as Impacket and PsExec, to move laterally within the environment. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Remote Services: Remote Desktop Protocol </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://attack.mitre.org/versions/v17/techniques/T1021/001/">T1021.001</a> </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Moved laterally within the network using RDP. </p>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>Table 13: Collection</caption>
+<thead>
+<tr>
+<th><strong>Tactic/Technique Title</strong></th>
+<th><strong>ID</strong></th>
+<th><strong>Use</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<div>
+<div>
+<p>Email Collection </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://attack.mitre.org/versions/v17/techniques/T1114/">T1114</a> </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Retrieved sensitive data from email servers. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Email Collection: Remote Email Collection </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://attack.mitre.org/versions/v17/techniques/T1114/002/">T1114.002 </a></p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Used server data exchange protocols and APIs such as Exchange Web Services (EWS) and IMAP to exfiltrate data from email servers. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Automated Collection </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://attack.mitre.org/versions/v17/techniques/T1119/">T1119</a> </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Used periodic EWS queries to collect new emails. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Video Capture </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://attack.mitre.org/versions/v17/techniques/T1125/">T1125</a> </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Attempted to gain access to the cameras’ feeds. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Archive Collected Data </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://attack.mitre.org/versions/v17/techniques/T1560/">T1560</a> </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Accessed files were archived in .zip files prior to exfiltration. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Archive Collected Data: Archive via Utility </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://attack.mitre.org/versions/v17/techniques/T1560/001/">T1560.001 </a></p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Prepared zip archives for upload to the actors’ infrastructure. </p>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption><a></a>Table 14: Exfiltration</caption>
+<thead>
+<tr>
+<th><strong>Tactic/Technique Title</strong></th>
+<th><strong>ID</strong></th>
+<th><strong>Use</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<div>
+<div>
+<p>Exfiltration Over Alternative Protocol </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://attack.mitre.org/versions/v17/techniques/T1048/">T1048 </a></p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Attempted to exfiltrate archived data via a previously dropped OpenSSH binary. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Scheduled Transfer </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://attack.mitre.org/versions/v17/techniques/T1029/">T1029</a> </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Used periodic EWS queries to collect new emails sent and received since the last data exfiltration. </p>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<h2><strong>Appendix B: CVEs exploited</strong></h2>
+<table>
+<caption>Table 15: Exploited CVE information</caption>
+<thead>
+<tr>
+<th><strong>CVE </strong></th>
+<th><strong>Vendor/Product </strong></th>
+<th><strong>Details</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<div>
+<div>
+<p><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-38831">CVE-2023-38831 </a></p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>RARLAB WinRAR </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Allows execution of arbitrary code when a user attempts to view a benign file within a ZIP archive. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-23397">CVE-2023-23397</a> </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Microsoft Outlook </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>External actors could send specially crafted emails that cause a connection from the victim to an untrusted location of the actor’s control, leaking the Net-NTLMv2 hash of the victim that the actor could then relay to another service to authenticate as the victim. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-44026">CVE-2021-44026 </a></p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Roundcube Webmail </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Roundcube before 1.3.17 and 1.4.x before 1.4.12 is prone to a potential SQL injection via search or search params. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p><a href="https://nvd.nist.gov/vuln/detail/CVE-2020-35730">CVE-2020-35730 </a></p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Roundcube Webmail </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>An XSS issue was discovered in Roundcube Webmail before 1.2.13, 1.3.x before 1.3.16 and 1.4.x before 1.4.10, where a plaintext email message with JavaScript in a link reference element is mishandled by linkref_addindex in rcube_string_replacer.php. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p><a href="https://nvd.nist.gov/vuln/detail/CVE-2020-12641">CVE-2020-12641 </a></p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Roundcube Webmail </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Roundcube Webmail before 1.4.4 allows arbitrary code execution via shell metacharacters in a configuration setting for im_convert_path or im_identify_path in rcube_image.php. </p>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<h2><strong>Appendix C: MITRE D3FEND Countermeasures</strong></h2>
+<table>
+<caption>Table 16: MITRE D3FEND countermeasures</caption>
+<thead>
+<tr>
+<th><strong>Countermeasure Title </strong></th>
+<th><strong>ID </strong></th>
+<th><strong>Details </strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<div>
+<div>
+<p>Network Isolation </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://d3fend.mitre.org/technique/d3f:NetworkIsolation/">D3-NI</a> </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Employ appropriate network segmentation. Disable Universal Plug and Play (UPnP), Peer-to-Peer (P2P), and Anonymous Visit features on IP cameras and routers. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Access Mediation </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://d3fend.mitre.org/technique/d3f:AccessMediation/">D3-AMED </a></p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Limit access and utilize additional attributes (such as device information, environment, and access path) when making access decisions. Configure access controls carefully to ensure that only well-maintained and well-authenticated accounts have access. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Inbound Traffic Filtering </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://d3fend.mitre.org/technique/d3f:InboundTrafficFiltering/">D3-ITF</a> </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Implement host firewall rules to block connections from other devices on the network, other than from authorized management devices and servers, to prevent lateral movement. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Resource Access Pattern Analysis </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://d3fend.mitre.org/technique/d3f:ResourceAccessPatternAnalysis/">D3-RAPA </a></p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Use automated tools to audit access logs for security concerns and identify anomalous access requests. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Outbound Traffic Filtering </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://d3fend.mitre.org/technique/d3f:OutboundTrafficFiltering/">D3-OTF</a> </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Block NTLM/SMB requests to external infrastructure. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Platform Monitoring </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://d3fend.mitre.org/technique/d3f:PlatformMonitoring/">D3-PM </a></p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Install EDR/logging/cybersecurity solutions onto high value systems with large amounts of sensitive data such as mail servers and domain controllers. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>System File Analysis </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://d3fend.mitre.org/technique/d3f:SystemFileAnalysis/">D3-SFA</a> </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Collect and monitor Windows logs for certain events, especially for events that indicate that a log was cleared unexpectedly. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Application Hardening </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://d3fend.mitre.org/technique/d3f:ApplicationHardening/">D3-AH </a></p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Enable optional security features in Windows to harden endpoints and mitigate initial access techniques. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Application-based Process Isolation </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://d3fend.mitre.org/technique/d3f:Application-basedProcessIsolation/">D3-ABPI </a></p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Enable attack surface reduction rules to prevent executable content from email. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Executable Allowlisting </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://d3fend.mitre.org/technique/d3f:ExecutableAllowlisting/">D3-EAL </a></p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Enable attack surface reduction rules to prevent execution of files from globally writeable directories, such as Downloads or %APPDATA%. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Execution Isolation </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://d3fend.mitre.org/technique/d3f:ExecutionIsolation/">D3-EI </a></p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Unless users are involved in the development of scripts, limit the execution of scripts (such as batch, JavaScript, and PowerShell) to known scripts. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Application Configuration Hardening </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://d3fend.mitre.org/technique/d3f:ApplicationConfigurationHardening/">D3-ACH </a></p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Disable Windows Host Scripting functionality and configure PowerShell to run in Constrained mode. Disable protocols that use weak authentication (e.g., clear-text passwords, or outdated and vulnerable authentication or encryption protocols) or do not support multi-factor authentication. Turn off other ports/services not in use (e.g., FTP, web interface, etc.). </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Process Spawn Analysis </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://d3fend.mitre.org/technique/d3f:ProcessSpawnAnalysis/">D3-PSA </a></p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Use open source SIGMA rules as a baseline for detecting and alerting on suspicious file execution or command parameters. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>URL Reputation Analysis </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://d3fend.mitre.org/technique/d3f:URLReputationAnalysis/">D3-URA</a> </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Use services that provide enhanced browsing services and safe link checking. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Network Access Mediation </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://d3fend.mitre.org/technique/d3f:NetworkAccessMediation/">D3-NAM</a> </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Do not allow incoming traffic, especially logins to systems, from public VPN services. Where possible, logins from public VPNs, including exit nodes in the same country as target systems, should be blocked or, if allowed, alerted on for further investigation. Ensure cameras and other Internet of Things devices are protected by a security appliance, if possible. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>DNS Denylisting </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://d3fend.mitre.org/technique/d3f:DNSDenylisting/">D3-DNSDL </a></p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Do not allow outgoing traffic to hosting and API mocking services frequently used by malicious actors. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Domain Name Reputation Analysis </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://d3fend.mitre.org/technique/d3f:DomainNameReputationAnalysis/">D3-DNRA</a> </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Heuristic detections for web requests to new subdomains may uncover malicious phishing activity. Logging the requests for each sub-domain requested by users on a network, such as in DNS or firewall logs, may enable system administrators to identify new targeting and victims. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Multi-factor Authentication </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://d3fend.mitre.org/technique/d3f:Multi-factorAuthentication/">D3-MFA</a> </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Use MFA with strong factors and require regular re-authentication, especially for management accounts. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Job Function Access Pattern Analysis </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://d3fend.mitre.org/technique/d3f:JobFunctionAccessPatternAnalysis/">D3-JFAPA</a> </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Implement other mitigations for privileged accounts: including limiting the number of admin accounts, considering using hardware MFA tokens, and regularly reviewing all privileged user accounts. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>User Account Permissions </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://d3fend.mitre.org/technique/d3f:UserAccountPermissions/">D3-UAP </a></p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Separate privileged accounts by role and alert on misuse of privileged accounts. Audit user accounts on all devices to ensure they are an accurate reflection of your organization and that they are being used as expected. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Token-based Authentication </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://d3fend.mitre.org/technique/d3f:Token-basedAuthentication/">D3-TBA</a> </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Reduce reliance on passwords; instead, consider using services like single sign-on. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Credential Hardening </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://d3fend.mitre.org/technique/d3f:CredentialHardening/">D3-CH</a> </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Do not store passwords in Group Policy Preferences (GPP). Remove all passwords previously included in GPP and change all passwords on the corresponding accounts. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Authentication Event Threshholding </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://d3fend.mitre.org/technique/d3f:AuthenticationEventThresholding/">D3-ANET </a></p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Use account throttling or account lockout. Throttling progressively increases time delay between successive login attempts. If using account lockout, allow between 5 to 10 attempts before lockout. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Strong Password Policy </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://d3fend.mitre.org/technique/d3f:StrongPasswordPolicy/">D3-SPP</a> </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Use a service to check for compromised passwords before using them. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Credential Rotation </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://d3fend.mitre.org/technique/d3f:CredentialRotation/">D3-CRO</a> </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Change all default credentials. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Encrypted Tunnels </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://d3fend.mitre.org/technique/d3f:EncryptedTunnels/">D3-ET </a></p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Disable protocols that use weak authentication (e.g., clear-text passwords, or outdated and vulnerable authentication or encryption protocols). Use a VPN for remote connections to devices. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Software Update </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://d3fend.mitre.org/technique/d3f:SoftwareUpdate/">D3-SU</a> </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Apply security patches and firmware updates to all devices. Ensure devices are currently supported. Replace devices that are end-of-life. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>Agent Authentication </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://d3fend.mitre.org/technique/d3f:AgentAuthentication/">D3-AA</a> </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Ensure authentication is enabled for remote access to devices. If supported on IP cameras, enable authenticated RTSP access only. </p>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div>
+<div>
+<p>User Behavior Analysis </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p><a href="https://d3fend.mitre.org/technique/d3f:UserBehaviorAnalysis/">D3-UBA</a> </p>
+</div>
+</div>
+</td>
+<td>
+<div>
+<div>
+<p>Review all authentication activity for remote access to make sure it is valid and expected. Investigate any unexpected or unusual activity. </p>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div><p>This product is provided subject to this <a href="/notification">Notification</a> and this <a href="/privacy-policy">Privacy &amp; Use</a> policy.</p></div></div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div>
+<h3>Tags</h3>
+<div>
+<strong>Audience</strong>:
+                                                                                                                                                                                                                                                                                                                                                <a href="/audiences/executives">Executives</a>,
+                                        <a href="/audiences/federal-government">Federal Government</a>,
+                                        <a href="/audiences/industry">Industry</a>
+</div>
+<div>
+<strong>Sector</strong>:
+                                                                                                                                                                                                                                                                                                                                                <a href="/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors/transportation-systems-sector">Transportation Systems Sector</a>
+</div>
+<div>
+<strong>Topics</strong>:
+                                                                                                                                                                                                                                                                                                                                                <a href="/topics/critical-infrastructure-security-and-resilience">Critical Infrastructure Security and Resilience</a>,
+                                        <a href="/topics/cybersecurity-best-practices">Cybersecurity Best Practices</a>
+</div>
+<div>
+<strong>Co-Sealers and Partners</strong>:
+                                                                                                                                                                                                                                                                                                                                                Federal Bureau of Investigation,
+                                        International,
+                                        National Security Agency
+                        </div>
+<div>
+<strong>MITRE ATT&amp;CK TTP</strong>:
+                                                                                                                                                                                                                                                                                                                                                Brute Force (T1110),
+                                        Collection (TA0009),
+                                        Command and Control (TA0011),
+                                        Credential Access (TA0006),
+                                        Defense Evasion (TA0005),
+                                        Discovery (TA0007),
+                                        Execution (TA0002),
+                                        Exfiltration (TA0010),
+                                        Initial Access (TA0001),
+                                        Lateral Movement (TA0008),
+                                        Persistence (TA0003),
+                                        Reconnaissance (TA0043),
+                                        Resource Development (TA0042)
+                        </div>
+<div>
+<strong>Nation-State Actor</strong>:
+                                                                                                                                                                                                                                                                                                                                                Russia
+                        </div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div>
+<div></div>
+<div>
+<div></div>
+<div>
+<h2>Please share your thoughts</h2>
+<p>We recently updated our anonymous <a href="https://cisasurvey.gov1.qualtrics.com/jfe/form/SV_9n4TtB8uttUPaM6?product=https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-141a">product survey</a>; we welcome your feedback.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div>
+<h2><span>Related Advisories</span></h2>
+</div>
+<div>
+<article>
+<div>
+<div>
+<div>
+<div><time>Oct 20, 2026</time>
+</div>
+<div>Cybersecurity Advisory | AA26-293A</div>
+</div>
+<h3>
+<a href="/news-events/cybersecurity-advisories/aa26-293a">
+<span>#StopRansomware: SafePay Ransomware</span>
+</a> </h3>
+</div>
+</div>
+</article>
+<article>
+<div>
+<div>
+<div>
+<div><time>Oct 08, 2026</time>
+</div>
+<div>Cybersecurity Advisory | AA26-281A</div>
+</div>
+<h3>
+<a href="/news-events/cybersecurity-advisories/aa26-281a">
+<span>Chinese Government-linked Cyber Threat Actors Combine Automated and Hands-on Hacking Tools to Steal Sensitive Data </span>
+</a> </h3>
+</div>
+</div>
+</article>
+<article>
+<div>
+<div>
+<div>
+<div><time>Sep 08, 2026</time>
+</div>
+<div>Cybersecurity Advisory | AA26-251A</div>
+</div>
+<h3>
+<a href="/news-events/cybersecurity-advisories/aa26-251a">
+<span>China-Based Artificial Intelligence Companies Conducting Industrial-Scale Distillation Campaigns Against U.S. AI Companies</span>
+</a> </h3>
+</div>
+</div>
+</article>
+<article>
+<div>
+<div>
+<div>
+<div><time>Aug 25, 2026</time>
+</div>
+<div>Cybersecurity Advisory | AA26-237A</div>
+</div>
+<h3>
+<a href="/news-events/cybersecurity-advisories/aa26-237a">
+<span>A Tale of Two SOCs: Insights From Two Red Team Assessments</span>
+</a> </h3>
+</div>
+</div>
+</article>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+
+
+<div>
+<div>
+<div>
+<div><!--BEGIN QUALTRICS WEBSITE FEEDBACK SNIPPET--><div><!--DO NOT REMOVE-CONTENTS PLACED HERE--></div><!--END WEBSITE FEEDBACK SNIPPET--></div></div>
+</div>
+</div>
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+</main>
+</body>
+</html>

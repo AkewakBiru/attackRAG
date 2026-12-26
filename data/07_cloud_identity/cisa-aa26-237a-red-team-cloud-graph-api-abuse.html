@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>A Tale of Two SOCs: Insights From Two Red Team Assessments | CISA</title>
+</head>
+<body>
+<main>
+
+<div>
+<a href="#main">Skip to main content</a>
+</div>
+
+<div>
+<div>
+
+<div></div>
+
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div><a href="/"><img/><img/></a></div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div><a href="/"><img/></a></div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<p>Search</p>
+</div>
+<div>
+
+<div> </div>
+</div>
+</div>
+<button>Menu</button>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div><p><center><img/></center></p></div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div>
+<div>
+<div>
+
+<div>
+<div>
+<div>
+<span>Share:</span>
+<div><link/></div>
+<div>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-237a&amp;title=A%20Tale%20of%20Two%20SOCs%3A%20Insights%20From%20Two%20Red%20Team%20Assessments">
+
+<span>
+    Opens in a new window
+  </span>
+</a>
+<a href="https://twitter.com/intent/tweet?text=A%20Tale%20of%20Two%20SOCs%3A%20Insights%20From%20Two%20Red%20Team%20Assessments+https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-237a">
+
+<span>
+    Opens in a new window
+  </span>
+</a>
+<a href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-237a">
+
+<span>
+    Opens in a new window
+  </span>
+</a>
+<a href="mailto:?subject=A%20Tale%20of%20Two%20SOCs%3A%20Insights%20From%20Two%20Red%20Team%20Assessments&amp;body=https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-237a">
+
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<main>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div>Cybersecurity Advisory</div>
+<h1>
+<span>A Tale of Two SOCs: Insights From Two Red Team Assessments</span>
+</h1>
+<div>
+<div>
+<div>Release Date</div><div><time>August 25, 2026</time></div></div>
+<div>
+<div>Alert Code</div><div>AA26-237A</div></div>
+</div>
+<div>
+<div>
+								Related topics:
+							</div>
+<div>
+<a href="/topics/cybersecurity-best-practices">Cybersecurity Best Practices</a>
+										,
+																																																							<a href="/topics/critical-infrastructure-security-and-resilience">Critical Infrastructure Security and Resilience</a>
+										,
+																																																							<a href="/topics/cyber-threats-and-response">Cyber Threats and Response</a>
+</div>
+</div>
+</div>
+<div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div>
+<h2><strong>Advisory at a Glance</strong></h2>
+<table>
+<tbody>
+<tr>
+<th>Title</th>
+<td>A Tale of Two SOCs: Insights From Two Red Team Assessments</td>
+</tr>
+<tr>
+<th>Original Publication </th>
+<td><strong>August 25, 2026</strong></td>
+</tr>
+<tr>
+<th>Executive Summary</th>
+<td>
+<p>The Cybersecurity and Infrastructure Security Agency (CISA) conducted simultaneous red team assessments at two organizations and observed different defensive outcomes. In both environments, the red team achieved full domain compromise and accessed sensitive business systems (SBSs) and cloud resources. Organization A failed to detect or contain the activity, but Organization B rapidly identified initial compromise attempts, isolated affected systems, and forced the red team into an assume breach model.</p>
+<p>This advisory details the red team’s activity and organizations’ defensive actions, offering lessons learned and mitigations to help critical infrastructure organizations strengthen detection, response, and protections in IT, cloud, and operational technology (OT) environments.</p>
+</td>
+</tr>
+<tr>
+<th>Lessons Learned</th>
+<td>
+<ul>
+<li><strong>Untuned detection tools lead to missed threats</strong>. Without well-defined baselines and alert filtering, false positives and routine alerts overwhelm network defenders.</li>
+<li><strong>Organizational silos and bureaucratic hurdles prevent effective incident response</strong>. Detection tools are only as effective as the people, processes, and procedures supporting them; fragmented communication, unclear responsibilities, and limited defender authority hinder effective incident response.</li>
+<li><strong>Cloud environments are often an underestimated risk</strong>. Organizations often lack security controls for cloud environments and processes for responding to a cloud compromise.</li>
+</ul>
+</td>
+</tr>
+<tr>
+<th>Key Actions</th>
+<td>
+<ul>
+<li><strong>Establish and continuously maintain a baseline and reduce alert noise</strong> by fine tuning.</li>
+<li><strong>Break down silos and empower network defenders</strong>.</li>
+<li><strong>Implement Conditional Access policies for workload identities</strong> and monitor for excessive or unused permissions.</li>
+<li><strong>Establish and regularly review comprehensive procedures for detecting, remediating, and revoking access/refresh tokens</strong> in the event of a cloud compromise.</li>
+</ul>
+</td>
+</tr>
+<tr>
+<th>Intended Audience</th>
+<td>
+<p><strong>Organizations:</strong> Federal Civilian Executive Branch agencies; state, local, tribal, and territorial governments; critical infrastructure.</p>
+<p><strong>Roles:</strong> <a href="https://niccs.cisa.gov/tools/nice-framework/work-role/systems-administration">System administrators</a>, <a href="https://niccs.cisa.gov/tools/nice-framework/work-role/incident-response">incident responders</a>, <a href="https://niccs.cisa.gov/tools/nice-framework/work-role/defensive-cybersecurity">defensive cybersecurity analysts</a>, <a href="https://niccs.cisa.gov/tools/nice-framework/work-role/vulnerability-analysis">vulnerability analysts</a>, <a href="https://niccs.cisa.gov/tools/nice-framework/work-role/network-operations">network operators</a>, <a href="https://niccs.cisa.gov/tools/nice-framework/work-role/systems-security-management">security systems managers</a>, and all network defenders.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2><strong>Introduction</strong></h2>
+<p>The Cybersecurity and Infrastructure Security Agency’s (CISA’s) red team simulates real‑world malicious cyber operations to assess an organization’s ability to detect, investigate, and respond to malicious cyber activity. Emulating cyber threat actor tradecraft, the red team attempts to gain and maintain persistent access to an organization’s network and sensitive business systems (SBSs) while avoiding detection.</p>
+<p>CISA conducted two simultaneous red team assessments using similar tradecraft but observed different defensive responses. In one organization (Organization A), the team gained initial access to multiple workstations, gained elevated privileges over the domain, and moved laterally to SBSs and cloud resources undetected. In the second organization (Organization B), network defenders quickly detected the initial compromise and quarantined the affected systems.</p>
+<p>Because Organization B detected the initial compromise, the red team moved to an assume breach model, where Organization B trusted agents (TAs) provided access to a host that replicated the level of access the red team would have had if defenders had not detected their activity. From there, the red team escalated privileges and moved laterally to SBSs, cloud resources, and a bastion host in the OT demilitarized zone (DMZ), where defenders again detected activity and isolated the system.</p>
+<p>In coordination with the assessed organizations, CISA is releasing this Cybersecurity Advisory to describe the red team’s activity and the organization’s defensive responses and to share lessons learned that critical infrastructure organizations can use to strengthen their IT, cloud, and OT cybersecurity posture.</p>
+<p>CISA encourages critical infrastructure organizations to implement the recommendations in the <a href="#Mitigations"><strong>Mitigations</strong></a><strong> </strong>section of this advisory to reduce the likelihood and impact of malicious cyber incidents.</p>
+<p>Download the PDF version of this report:</p>
+<div>
+<div>
+<a href="/sites/default/files/2026-08/aa26-237a-tale-of-two-SOCs-insights-two-red-team-assessments-508c.pdf">A Tale of Two SOCs: Insights From Two Red Team Assessments</a>
+<span>(PDF,       937.09 KB
+  )</span>
+</div>
+</div>
+<h2><strong>Technical Details</strong></h2>
+<p><strong>Note:</strong> This advisory uses the <a href="https://attack.mitre.org/versions/v19/matrices/enterprise/">MITRE ATT&amp;CK<sup>®</sup> Matrix for Enterprise</a> framework, version 19. See the <a href="#MITRE"><strong>MITRE ATT&amp;CK Tactics and Techniques</strong></a> section of this advisory for a table of the red team’s activity mapped to MITRE ATT&amp;CK tactics and techniques.</p>
+<h3><strong>Overview</strong></h3>
+<p>CISA is authorized—upon request—to provide analyses, expertise, and other technical assistance to critical infrastructure owners and operators and to provide operational and timely technical assistance to federal and non-federal entities, with respect to cybersecurity risks (see generally 6 U.S.C. §§ 652[c][5], 659[c][6]). CISA conducted two concurrent red team assessments: one at a <a href="/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors/government-services-facilities-sector">Government Services and Facilities Sector</a> organization (Organization A), and one at a <a href="/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors/water-and-wastewater-sector">Water and Wastewater Systems Sector</a> organization (Organization B).</p>
+<p>During CISA’s red team assessments, the red team simulates malicious cyber operations to assess an organization’s threat detection and response capabilities. The red team attempts to gain and maintain persistent access to an organization’s enterprise network, avoid detection, evade defenses, and access SBSs (applications, data stores, or infrastructure components where compromise would materially impact the organization's operations, finances, or customer data) selected by the organization. For the assessments described in this advisory, the team also attempted to gain access to cloud resources and to demonstrate their ability to access Organization B’s OT systems without actually doing so.</p>
+<h3><strong>Organization A</strong></h3>
+<h4><strong>Red Team Cyber Threat Activity</strong></h4>
+<h5><em><strong>Initial Access and Active Directory Discovery</strong></em></h5>
+<p>During reconnaissance, CISA’s red team identified a web application with default credentials [<a href="https://attack.mitre.org/versions/v19/techniques/T1589/001/">T1589.001</a>] for multiple built-in user accounts that allowed the team to send emails from an internal email address. The team used the internal email address to send phishing emails [<a href="https://attack.mitre.org/versions/v19/techniques/T1566/">T1566</a>] and gained initial access to four workstations.</p>
+<p>From the workstations, the red team leveraged a modified BloodHound<a href="#Note1"><sup>1</sup></a> collector, customized to avoid static endpoint detection and response (EDR) signatures, to query and scrape Active Directory (AD) information. This information included AD users [<a href="https://attack.mitre.org/versions/v19/techniques/T1087/002/">T1087.002</a>], computers [<a href="https://attack.mitre.org/versions/v19/techniques/T1018/">T1018</a>], groups [<a href="https://attack.mitre.org/versions/v19/techniques/T1069/002">T1069.002</a>], access control lists, organizational units, and group policy objects (GPOs) [<a href="https://attack.mitre.org/versions/v19/techniques/T1615/">T1615</a>]. The team found that one compromised workstation had the default Machine Account Quota (MAQ) of 10, allowing unprivileged users to add up to 10 computer accounts to the domain.</p>
+<p>The red team also queried the organization’s Active Directory Certificate Service (ADCS) certificate templates. Misconfigured ADCS templates are common and can allow low-privileged accounts to request a certificate on behalf of other users and computers, including highly privileged accounts. The team identified multiple templates with an ESC1 misconfiguration, which allows any user to request certificates for all users and computer accounts (see scenario ESC1 in SpecterOp’s <a href="https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf">Certified Pre-Owned: Abusing Active Directory Certificate Services</a>). The red team exploited the misconfigured MAQ to create a machine account [<a href="https://attack.mitre.org/versions/v19/techniques/T1136/002/">T1136.002</a>] and then exploited a misconfigured ADCS template to request a certificate for the newly created machine account [<a href="https://attack.mitre.org/versions/v19/techniques/T1649/">T1649</a>]. They could then obtain certificates for any user account, providing means for lateral movement.</p>
+<h5><em><strong>Post Exploitation: Privilege Escalation and Lateral Movement</strong></em></h5>
+<h6>Sensitive Business Systems</h6>
+<p>After the red team gained elevated privileges over the domain, they began post-exploitation activities and attempted to access SBSs. To access the SBSs, the team needed to identify their network location and security controls.</p>
+<p>The team’s plan to achieve SBS access included the following steps:</p>
+<ol>
+<li>Use previously acquired AD data to identify users and groups related to the SBS.</li>
+<li>Query system center configuration manager (SCCM) servers to enumerate user-device relationships and identify the workstations assigned to each user [<a href="https://attack.mitre.org/versions/v19/techniques/T1033/">T1033</a>].</li>
+<li>Move laterally from the SCCM server to the target users’ workstations.</li>
+<li>Find credential material on the target user’s workstation to access the SBS.</li>
+<li>Verify administrative access to the SBS would allow compromise of the availability, integrity, and/or confidentiality of the system and its data.</li>
+</ol>
+<p>For each SBS, the red team used similar discovery and initial access techniques but unique credential retrieval methods. For SBS 1, a database, the team located cleartext credentials on an administrative user’s workstation providing access to the system [<a href="https://attack.mitre.org/versions/v19/techniques/T1552/">T1552</a>]. For SBS 2, also a database, the red team searched the targeted user’s workstations for <code>connections.json</code> and <code>product-preferences.xml</code> files for a Structured Query Language (SQL) developer tool. The team decrypted these files to obtain the cleartext password to the database [<a href="https://attack.mitre.org/versions/v19/techniques/T1552/001/">T1552.001</a>]. For SBS 3, an automated processing system, the red team acquired long-lived static Amazon Web Service (AWS) identity and access management (IAM) user credentials saved in configuration files in targeted users’ home directories. These credentials do not expire because the organization had not configured credential expiration or rotation.</p>
+<p>For SBS 2 and 3, the red team expanded access beyond users’ physical workstations to include their virtual desktops, which limited their access to the active, interactive sessions held by users. While virtual workstations add security controls, such as segmenting networks of sensitive systems to only allow virtual hosts, they are generally synchronized with a root drive of the distributed file system (DFS). The red team compromised the root DFS drive, granting them access to local files of all users’ virtual desktops, regardless of the existence of an active session. This allowed the team to quickly search for cloud configuration files containing credentials and database connection files for thousands of users.</p>
+<p>The red team obtained administrative access to all targeted SBSs without defensive intervention by proxying tools [<a href="https://attack.mitre.org/versions/v19/techniques/T1090/001/">T1090.001</a>] through compromised workstations and using the collected credentials.</p>
+<h6>Microsoft Entra Systems</h6>
+<p>After compromising the target SBSs, the red team attempted to compromise Organization A’s Microsoft cloud environment by compromising Organization A’s Microsoft Entra ID (formerly Azure AD) through applications. The team targeted Entra ID applications with Application permissions, which allow applications to access data without user consent (compared to Delegated permissions, which allow applications to access data with user consent). By compromising an application that had elevated Application permissions, the red team would gain the same permissions as the application because these applications operate outside the scope of traditional conditional access policies (CAPs) that provide controls for user access and activity.</p>
+<p><strong>Note:</strong> Microsoft’s <a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/workload-identity">Conditional Access for workload identities</a> extends traditional CAPs to service principals (SPs) used by applications and governs Application permissions by allowing organizations to broadly apply access policies to applications. Implementing Conditional Access for workload identities would have protected against red team exploiting use of Application permissions; however, the red team never observed an organization using Conditional Access for workload identities.</p>
+<p>The team compromised applications and used their permissions by:</p>
+<ol>
+<li>Enumerating the organization’s cloud resources using the publicly available tools, including AzureHound<a href="#Note2"><sup>2</sup></a> and ROADrecon,<a href="#Note3"><sup>3</sup></a> to gather information about applications, their permissions, and their owners [<a href="https://attack.mitre.org/versions/v19/techniques/T1526/">T1526</a>] [<a href="https://attack.mitre.org/versions/v19/techniques/T1588/002/">T1588.002</a>].</li>
+<li>Identifying applications with elevated permissions to the Microsoft Graph Resource application programming interface (API), including the following:<br/>
+<ol>
+<li><code>Mail.Read</code> – Read Outlook emails.</li>
+<li><code>Mail.ReadWrite</code> – Read and write Outlook emails.</li>
+<li><code>Chat.Read.All</code> – Access Teams messages.</li>
+<li><code>Files.Read.All</code> – Access OneDrive.</li>
+<li><code>Application.ReadWrite.All</code> – Add Client Secrets to any application or SP.</li>
+<li><code>AppRoleAssignment.ReadWrite.All</code> – Lets an SP grant itself powerful Graph application permissions such as <code>Chat.Read.All</code> or <code>RoleManagement.ReadWrite.Directory</code>.</li>
+</ol>
+</li>
+<li>Identifying the owner of an application with <code>Mail.ReadWrite</code> permissions.</li>
+<li>Moving laterally to the owner’s machine.</li>
+<li>Obtaining access to the user’s primary refresh token (PRT).<br/>
+<ol>
+<li>A PRT is a secure artifact specifically issued to Microsoft first-party token brokers to enable single sign-on (SSO) across the applications used on those devices. For more information about PRT, see Microsoft’s <a href="https://learn.microsoft.com/en-us/entra/identity/devices/concept-primary-refresh-token?tabs=windows-prt-issued%2Cbrowser-behavior-windows%2Cwindows-prt-used%2Cwindows-prt-renewal%2Cwindows-prt-protection%2Cwindows-apptokens%2Cwindows-browsercookies%2Cwindows-mfa">Understanding Primary Refresh Token (PRT) in Microsoft Entra ID</a>.</li>
+</ol>
+</li>
+<li>Using the PRT to request access and refresh tokens for the targeted application’s owner.<br/>
+<ol>
+<li><strong>Access tokens</strong> are short-lived tokens issued by Entra ID that grant a client permission to access specific resources or APIs on behalf of a user.</li>
+<li><strong>Refresh tokens</strong> are longer-lived tokens issued by Entra ID that allow a client to silently request new access tokens without requiring the user to sign in again.</li>
+</ol>
+</li>
+<li>Using the access token to add a new client secret to the target application.<br/>
+<ol>
+<li>A <strong>client secret</strong> is a confidential string used by the application to authenticate itself to Entra ID during token requests.</li>
+</ol>
+</li>
+<li>Using the new client secret to request a new access token for the target application.</li>
+<li>Impersonating the application by using the access token [<a href="https://attack.mitre.org/versions/v19/techniques/T1550/001/">T1550.001</a>] to retrieve and review target emails [<a href="https://attack.mitre.org/versions/v19/techniques/T1114/">T1114</a>] via the Microsoft Graph API.</li>
+</ol>
+<p>This allowed the red team to review security operations center (SOC) staff emails to see if SOC staff were aware of the compromise.</p>
+<h4><strong>Organization A’s Response</strong></h4>
+<p>The organization did not respond effectively to red team activity. The red team observed this during their engagement by accessing SOC personnel emails and moving laterally to SOC workstations where they captured screenshots [<a href="https://attack.mitre.org/versions/v19/techniques/T1113/">T1113</a>], used keyloggers [<a href="https://attack.mitre.org/versions/v19/techniques/T1056/001/">T1056.001</a>], and retrieved Microsoft Teams messages [<a href="https://attack.mitre.org/versions/v19/techniques/T1213/005/">T1213.005</a>].</p>
+<p>The red team observed that the SOC received medium- and low-severity EDR alerts related to the red team activity but did not respond to them. Thousands of false positive alerts corresponding to normal business operations, many with a higher severity, obscured the alerts triggered by red team activity.</p>
+<p>Organizational silos further hindered detection and response. The organization had multiple SOCs and multiple EDR solutions. Staff did not communicate with staff from other SOCs or have visibility on their detection tools. SOC staff and system owners also did not communicate with each other.</p>
+<p>This led to SOC staff not actioning alerts from red team activity. For example, red team members noted chat exchanges regarding an SCCM in which defenders tried and failed to identify the system owner, its function, and its typical use. The SOC team eventually flagged the alert as a false positive.</p>
+<p>The red team believes this was because the SOC staff lacked standard operating procedures for escalating alerts and had limited personnel authority.</p>
+<h3><strong>Organization B</strong></h3>
+<h4><strong>Red Team Cyber Threat Activity</strong></h4>
+<h5><em><strong>Initial Access</strong></em></h5>
+<p>The CISA red team gained initial access to Organization B’s environment through a spearphishing campaign. The team gathered email addresses from public websites [<a href="https://attack.mitre.org/versions/v19/techniques/T1589/002/">T1589.002</a>] and sent phishing emails that eventually led to three users clicking [<a href="https://attack.mitre.org/versions/v19/techniques/T1204/">T1204</a>] on a malicious link, giving the red team access to three workstations.</p>
+<p>Each payload execution generated a medium-severity alert: “An executable file loaded an unexpected DLL file.” SOC staff triaged these alerts and manually isolated all three workstations within 10, 2, and 20 minutes. This effectively terminated the team’s command and control (C2) communications with the workstations. Before staff isolated one workstation, the red team enumerated Organization B’s domain’s AD structure by executing various Lightweight Directory Access Protocol (LDAP) queries through the callback. The data gathered included all users, groups, computers, domains, GPO, and subsequent relationships for the entire domain.</p>
+<p>Because the defenders removed their initial foothold, the red team switched to an assume breach model. Organization B’s TAs (organization IT staff who knew of the assessment and were in contact with the red team) executed a red-team-provided payload on a designated internal host. This host was associated with a standard user account with no administrative privileges, replicating the same level of access the red team would have maintained if Organization B’s defenders had not detected them.</p>
+<h5><em><strong>Domain Compromise</strong></em></h5>
+<p>With persistent access to the internal network, the red team searched for ways to escalate their privileges over the domain to facilitate lateral movement and access SBSs. The red team used the assume breach account to query the MAQ attribute of Organization B’s domain and discovered that all domain users were able to add accounts to the domain.</p>
+<p>The red team created a new machine account with a hostname designed to resemble a legitimate host. The creation of the machine account provided the red team with a domain account and a password that they controlled. This allowed them to execute standalone tools from a red-team-controlled Linux workstation. The tool’s traffic was proxied through the assume breach host, circumventing restrictions imposed by host-based EDR.</p>
+<p>The red team did not identify any escalation paths from the AD data; however, enumeration of SCCM distribution points led to the discovery of an XML file with cleartext credentials for a domain service account. AD data showed that the newly acquired service account had outbound object control over almost 1,000 accounts within the domain due to its group membership. Most notably, the service account had <code>AllExtendedRights</code> permission over a domain controller, which enabled the team to conduct a resource-based constrained delegation attack, granting them DCSync privileges [<a href="https://attack.mitre.org/versions/v19/techniques/T1003/006/">T1003.006</a>] and the ability to obtain AD account credentials. The team used these credentials throughout the remainder of their assessment to access servers and workstations. One of the first accounts the red team DCSynced was the <code>krbtgt</code> account, which a malicious cyber actor could use to forge Golden Tickets that allow for impersonation of any user in Organization B’s domain.</p>
+<h5><em><strong>Post Exploitation</strong></em></h5>
+<h6>Sensitive Business Systems</h6>
+<p>The TAs provided the names of two SBSs, one of which the red team successfully compromised. To do this, the team reviewed previously collected BloodHound data and identified a user account with access to an SBS web server that allowed Kerberos authentication. Because the red team had already compromised the on-premises (on-prem) AD environment, they could impersonate this user to access the server.</p>
+<p>The team:</p>
+<ol>
+<li>Used DCSync to acquire the user’s AES256 password hash.</li>
+<li>Used the password hash to request a Kerberos ticket-granting ticket (TGT) for the user.</li>
+<li>Used the TGT to request a Kerberos service ticket [<a href="https://attack.mitre.org/versions/v19/techniques/T1558/">T1558</a>] for the web server’s service principal name (SPN).</li>
+</ol>
+<p>After requesting the Kerberos service ticket, the red team imported it into a Windows virtual machine (VM) on their infrastructure. The red team configured their VM to proxy any traffic to Organization B’s network through a SOCKS proxy that tunneled traffic through a compromised host.</p>
+<h6>Operational Technology Network</h6>
+<p>The red team wanted to gain visibility of the OT network and identify OT network subnets. To do this, they first identified an IT workstation with Remote Desktop Protocol (RDP) files, including a file named <code>ics-[redacted]-org</code>, signifying that the user likely had remote access to the OT network. The red team identified that the workstation had remote access to a bastion host. A bastion host—sometimes referred to as a jump box or jump server—is a specialized, highly secured system (often a server or dedicated workstation) that serves as the sole access point between a network segment (such as an internal IT network) and a protected internal network (like an OT environment).</p>
+<p>The red team gained access to this bastion host using File Transfer Protocol (FTP) credentials to log in over Secure Shell (SSH) [<a href="https://attack.mitre.org/versions/v19/techniques/T1021/004/">T1021.004</a>]. At this point, they had visibility over the OT network.</p>
+<p>They attempted to gain a C2 session on the server by dropping several payload files on the host and executing them. However, the callback never reached red team infrastructure because the host blocked outbound internet connections. The payload execution triggered an alert that led SOC staff to quarantine the host.</p>
+<h6>Microsoft Entra Systems</h6>
+<p>The red team attempted to access Organization B’s cloud-based Entra ID infrastructure to find a way to move from on-prem AD to the cloud. Organization B had a hybrid environment, and user credentials automatically synchronized between on-prem AD and cloud Entra ID. Given this, the red team looked for the on-prem server responsible for synchronization.</p>
+<p>Entra ID Connect (formerly Azure AD Connect) sets up an on-prem account with the prefix <code>MSOL_</code> to synchronize credentials with Entra ID. The red team used the open source tool ADConnectDump<a href="#Note4"><sup>4</sup></a><sup> </sup> to obtain cleartext credentials for the on-prem Microsoft Online (MSOL) account and the Entra ID account <code>Sync_[redacted]</code> [<a href="https://attack.mitre.org/versions/v19/techniques/T1003">T1003</a>]. With cleartext credentials for <code>Sync_[redacted]</code>, the red team logged into the Azure portal. <code>Sync_[redacted]</code> was not intended for interactive logins and, in this case, did not have multifactor authentication (MFA) enabled. However, the red team used this account to obtain access tokens for use with AzureHound and ROADrecon to gather Entra ID data for Organization B’s tenant.</p>
+<p><strong>Note:</strong> The red team obtained cleartext MSOL credentials and logged into the Azure portal because MSOL accounts used to have a large number of permissions; Microsoft has since removed these permissions. See Microsoft’s <a href="https://techcommunity.microsoft.com/blog/microsoft-entra-blog/action-required-msonline-and-azuread-powershell-retirement---2025-info-and-resou/4364991">Action required: MSOnline and AzureAD PowerShell retirement - 2025 info and resources</a> and <a href="https://techcommunity.microsoft.com/blog/microsoft-entra-blog/important-update-deprecation-of-azure-ad-powershell-and-msonline-powershell-modu/4094536">Important update: Deprecation of Azure AD PowerShell and MSOnline PowerShell modules</a> for more information.</p>
+<p>The interactive login from <code>Sync_[redacted]</code> triggered an automated alert from Microsoft, which sent the information to Organization B’s SOC staff, who then blocked the suspicious activity.</p>
+<p>The red team identified a computer account containing <code>AZURESSO</code> in its name, located in the on-prem AD environment. This account is part of the Seamless SSO implementation and allows users to use Kerberos tickets as the first step in authenticating to Entra ID. To abuse Seamless SSO, the red team acquired encrypted credentials of a target user via DCSync and then used the Rubeus “asktgs” module to request service tickets used for SSO. The red team imported the service tickets to their workstation and proxied their traffic through Organization B’s network using a SOCKS proxy. This allowed them to browse to https://portal[.]azure[.]com, while using legitimate Kerberos tickets, and the traffic appeared to originate from a trusted IP address.</p>
+<p>This approach allowed the red team to gain access to Entra ID as any user synced to AD without the user’s cleartext password. However, they could only use Kerberos tickets for the first phase of the sign-in process. If a user was set up to use MFA, then Entra ID would prompt the red team for a second factor during the sign-in process. Therefore, the red team was only able to log into any Entra ID account that did not have MFA enabled, which seemed limited to service accounts. They reviewed the previously obtained Entra ID data and looked for applications that had excessive permissions and were accessible to AD-synced service accounts.</p>
+<p>The red team identified an application that had permission to read, write, and send emails for all users within Organization B’s tenant. The application was owned by an AD-Synced account that was disabled in AD. Using a compromised host in the on-prem environment, they re-enabled this account, DCSynced its credentials, and used the AES256 hash to request Kerberos tickets. The red team used the tickets to authenticate to Entra ID and were then able to add a client secret to the application. This gave them the ability to retrieve the emails of every user within Organization B’s environment from the public internet.</p>
+<h4><strong>Organization B’s Response</strong></h4>
+<p>Organization B quickly triaged and responded to alerts after the red team gained initial access, effectively terminating the team’s C2 communications with the workstations and leading the red team to move to an assume breach model. These actions demonstrated a mature, proactive security posture and helped prevent wider compromise.</p>
+<p>When the red team gained access to a bastion host in the OT DMZ, Organization B had defensive controls that blocked outbound connections to red team infrastructure, and SOC staff quickly triaged and responded to an alert by isolating the host.</p>
+<p>When the red team logged into the organization’s Azure portal via a compromised account, it triggered an automated alert from Microsoft, which led the staff to block the suspicious account. In addition, Organization B had custom detections Entra ID Risky User Alerts for “Unfamiliar sign-in properties” and “Suspicious API traffic” that alerted to the AzureHound user agent and to accounts exceeding predefined request thresholds to the Microsoft Graph API.</p>
+<p>See <a href="#Table1"><strong>Table 1</strong></a> for Organization B’s defensive measures and associated response.</p>
+<table>
+<caption><a><em><strong>Table 1</strong></em></a><em><strong>. Red Team Activity and Organization B SOC Response</strong></em></caption>
+<thead>
+<tr>
+<th>Red Team Activity</th>
+<th>Defensive Measure</th>
+<th>SOC Response</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C2 payload executed on a workstation.</td>
+<td>Payload execution generated a medium-severity alert.</td>
+<td>Staff quarantined workstation; staff analyzed and reimaged before putting workstation back online.</td>
+<td>Red team lost access to a workstation.</td>
+</tr>
+<tr>
+<td>C2 payload executed on a second workstation.</td>
+<td>Payload execution generated a medium-severity alert.</td>
+<td>Staff quarantined workstation; staff analyzed and reimaged before putting workstation back online.</td>
+<td>Red team lost access to a workstation.</td>
+</tr>
+<tr>
+<td>C2 payload executed on a third workstation.</td>
+<td>Payload execution generated a medium-severity alert.</td>
+<td>Staff quarantined workstation; staff analyzed and reimaged before putting workstation back online.</td>
+<td>Red team lost access to a workstation.</td>
+</tr>
+<tr>
+<td>C2 payload executed on bastion host in the OT DMZ.</td>
+<td>Payload execution generated alerts.</td>
+<td>Staff quarantined the host.</td>
+<td>Red team lost access to the host.</td>
+</tr>
+<tr>
+<td>Used compromised Entra ID account to log into Azure.</td>
+<td>Automated alert from Microsoft.</td>
+<td>Staff blocked the account.</td>
+<td>Red team compromised a different account and accessed Entra ID by abusing Seamless SSO.</td>
+</tr>
+</tbody>
+</table>
+<p>Despite these strengths, Organization B had areas for improvement. The red team was eventually able to access Entra ID through a computer account that was part of the organization’s Seamless SSO implementation. The account did not have MFA and had overly permissive application permissions, indicating the need for more mature cloud security processes.</p>
+<p>Additionally, Organization B had excessive permissions and misconfigurations in AD and service accounts, which the red team leveraged for privilege escalation. This highlights the importance of regular audits and strict enforcement of least privilege principles. Organization B could improve credential hygiene, as the red team found credentials for OT systems stored in plaintext on jump servers. Finally, while segmentation and egress controls were effective, ongoing review and tightening of IT/OT connectivity and access architectures would reduce opportunities for lateral movement.</p>
+<h2><a><strong>Lessons Learned</strong></a></h2>
+<p>The red team identified lessons learned based on each organization’s response. Organization A and Organization B contrasted significantly in their ability to quickly identify and respond to red team activity. However, similar gaps in both organizations contributed to the red team’s compromise of their cloud systems.</p>
+<h3><strong>Untuned Detection Tools Lead to Missed Threats</strong></h3>
+<p>Organization A did not tune their detection tools to reduce alert noise, leading to an unmanageable level of alerts for SOC staff to review and action. The same red team activity that triggered alerts and action for Organization B led to no response for Organization A because SOC staff did not identify the activity as potentially malicious amid the overwhelming volume of alerts. Organization B had an established baseline and a fine-tuned alert system, allowing defenders to effectively filter out routine business activity and false positives. As a result, anomalies stood out, enabling the SOC staff to quickly detect and respond to red team activity.</p>
+<p>Without well-defined baselines and alert filtering, false positives and routine alerts overwhelm defenders, obscuring real threats. Organizations that tune alerts to highlight anomalies and filter out normal business activity enable defenders to focus on genuine incidents and respond rapidly.</p>
+<h3><strong>Organizational Silos and Bureaucratic Hurdles Prevent Effective Incident Response</strong></h3>
+<p>In Organization A, lack of communication and visibility created by organizational silos (among multiple SOCs and between SOC staff and system owners) hindered effective incident response, resulting in missed opportunities for identification of a major breach.</p>
+<p>Bureaucratic barriers arose because SOC staff managed systems without understanding their authorities as responsibilities and authorities varied across network segments. They had no escalation procedures and so defaulted to a “wait and see” approach.</p>
+<p>In contrast, Organization B empowered its defenders to act decisively. Staff quickly triaged alerts, investigated root causes, identified misconfigurations, and coordinated remediation with engineering.</p>
+<p>Detection tools are only as effective as the people, processes, and procedures supporting them. SOC staff should not operate in silos and should have clear authority unhindered by bureaucracy to effectively contain and resolve incidents.</p>
+<h3><strong>Organizations Underestimate Risks in Cloud Environments</strong></h3>
+<p>Both organizations underestimated the risks associated with cloud environments. They granted excessive permissions to cloud applications, allowing the red team to access cloud systems. They also lacked fully mature, defined processes for detecting and remediating compromise of cloud environments, allowing the red team to maintain access to cloud resources.</p>
+<h4><strong>Use of Long-Lived User Identity and Access Management Credentials</strong></h4>
+<p>Organization A used long-lived static IAM user credentials that were set to never expire. If a malicious actor obtains them, they will have all the user permissions, potentially enabling persistent, unrestricted access to the cloud environment.</p>
+<h4><strong>Excessive Permissions</strong></h4>
+<p>Both organizations lacked Conditional Access for workload identities. This feature extends Conditional Access beyond user accounts, covering non-human identities, such as applications. It allows organizations to broadly apply access policies to applications that control how and when the application is used to access resources. Instead, both organizations used broad application permissions for most apps, which the team was able to exploit for access to the environment. In both organizations, the team was able to exploit excessive permissions to read emails.</p>
+<h4><strong>Lack of Mature Remediation Processes for Tokens</strong></h4>
+<p>Both organizations lacked processes for revoking compromised access/refresh tokens. Without a well-defined, efficient process for remediating and revoking access/refresh tokens following a cloud compromise, malicious cyber actors evicted from on-prem environments may still leverage cloud access to regain entry. Organizations should establish mature procedures to detect and remediate compromises of cloud environments to prevent malicious cyber actors from reestablishing access.</p>
+<h2><a><strong>Issues</strong></a></h2>
+<p>The red team identified the following issues that contributed to their ability to maintain persistent access to Organization A and/or B and escalate privileges or move laterally:</p>
+<ul>
+<li><strong>Misconfigured ADCS templates</strong>.<br/>
+<ul>
+<li>In Organization A, the red team identified and exploited a certificate template with common template misconfiguration known as ESC1, an overly permissive certificate template where the <code>CT_FLAG_ENROLLEE_SUPPLIES_SUBJECT</code> flag is enabled and low-privileged users can request certificates. This allows malicious actors to impersonate users. See SpecterOp’s <a href="https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf">Certified Pre-Owned: Abusing Active Directory Certificate Services</a> for information about the ESC1 misconfiguration.</li>
+</ul>
+</li>
+<li><strong>Workstations where MAQ was misconfigured</strong>.<br/>
+<ul>
+<li>In Organization A, the team gained access to a workstation where the MAQ was set to the default value of 10. This meant that unprivileged users could add up to 10 computer accounts to the domain.</li>
+<li>In Organization B, the MAQ was set to 1,000 for all domain users, allowing any user to create a large number of machine accounts.</li>
+</ul>
+</li>
+<li><strong>Service accounts with excessive permissions</strong>.<br/>
+<ul>
+<li>In Organization B, the red team identified a domain service account with <code>AllExtendedRights</code> permission over a domain controller. <code>AllExtendedRights</code> enables malicious cyber actors to perform DCsync attacks and potentially impersonate any account in the domain, leading to full domain compromise.</li>
+</ul>
+</li>
+<li><strong>Cleartext credentials.</strong><br/>
+<ul>
+<li>In Organization A, the red team found and used cleartext credentials to obtain administrative access to SBSs.</li>
+<li>In Organization B, the red team identified a cleartext password in an XML file for a domain service account.</li>
+</ul>
+</li>
+<li><strong>Endpoint management systems that lacked additional security controls</strong>.<br/>
+<ul>
+<li>In Organization A, the red team moved laterally from the SCCM server to users’ workstations. SCCM and other endpoint configuration managers (e.g., Jamf, BigFix) have broad administrative reach and are Tier 0 assets. If compromised, Tier 0 assets provide malicious actors with powerful escalation paths and control over the enterprise.</li>
+</ul>
+</li>
+</ul>
+<p>The red team identified an additional issue that was not exploited during the assessment but could be exploited by malicious cyber actors:</p>
+<ul>
+<li><strong>AD misconfigurations and user accounts with excessive permissions.</strong><br/>
+<ul>
+<li>In Organization B, the red team discovered that standard user accounts were improperly assigned to privileged administrative groups within the AD.</li>
+</ul>
+</li>
+</ul>
+<h2><a><strong>MITRE </strong></a><strong>ATT&amp;CK Tactics and Techniques</strong></h2>
+<p>See <a href="#Table2"><strong>Table 2</strong></a> to <a href="#Table11"><strong>Table 11</strong></a> for all referenced threat actor tactics and techniques in this advisory.  For assistance with mapping malicious cyber activity to the MITRE ATT&amp;CK framework, see CISA and MITRE ATT&amp;CK’s <a href="/news-events/news/best-practices-mitre-attckr-mapping">Best Practices for MITRE ATT&amp;CK Mapping</a> and CISA’s <a href="https://github.com/cisagov/Decider/">Decider Tool</a>.</p>
+<table>
+<caption><a><em><strong>Table 2</strong></em></a><em><strong>. Reconnaissance</strong></em></caption>
+<thead>
+<tr>
+<th>Technique Title</th>
+<th>ID</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gather Victim Identity Information: Credentials</td>
+<td><a href="https://attack.mitre.org/versions/v19/techniques/T1589/001/">T1589.001</a></td>
+<td>The red team performed reconnaissance and identified a web application with default credentials.</td>
+</tr>
+<tr>
+<td>Gather Victim Identity Information: Email Addresses</td>
+<td><a href="https://attack.mitre.org/versions/v19/techniques/T1589/002/">T1589.002</a></td>
+<td>The red team performed reconnaissance and gathered employee email addresses from public websites.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption><em><strong>Table 3. Resource Development</strong></em></caption>
+<thead>
+<tr>
+<th>Technique Title</th>
+<th>ID</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Obtain Capabilities: Tool</td>
+<td><a href="https://attack.mitre.org/versions/v19/techniques/T1588/002/">T1588.002</a></td>
+<td>The red team used publicly available tools, including AzureHound and ROADrecon.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption><em><strong>Table 4. Initial Access</strong></em></caption>
+<thead>
+<tr>
+<th>Technique Title</th>
+<th>ID</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phishing</td>
+<td><a href="https://attack.mitre.org/versions/v19/techniques/T1566/">T1566</a></td>
+<td>
+<p>The red team gained initial access to four Organization A workstations by sending phishing emails from an internal email address.</p>
+<p>The red team gained initial access to three Organization B workstations via spearphishing emails that eventually led users to click on a malicious payload.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption><em><strong>Table 5. Execution</strong></em></caption>
+<thead>
+<tr>
+<th>Technique Title</th>
+<th>ID</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User Execution</td>
+<td><a href="https://attack.mitre.org/versions/v19/techniques/T1204/">T1204</a></td>
+<td>The red team’s spearphishing emails eventually led to users clicking on a malicious payload.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption><em><strong>Table 6. Persistence</strong></em></caption>
+<thead>
+<tr>
+<th>Technique Title</th>
+<th>ID</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create Account: Domain Account</td>
+<td><a href="https://attack.mitre.org/versions/v19/techniques/T1136/002/">T1136.002</a></td>
+<td>The red team exploited misconfigured MAQs to create machine accounts on a workstation.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption><em><strong>Table 7. Credential Access</strong></em></caption>
+<thead>
+<tr>
+<th>Technique Title</th>
+<th>ID</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unsecured Credentials</td>
+<td><a href="https://attack.mitre.org/versions/v19/techniques/T1552/">T1552</a></td>
+<td>
+<p>The red team located cleartext credentials on an administrative user’s workstation.</p>
+<p>The red team used the open source tool ADConnectDump to obtain cleartext credentials for cloud accounts.</p>
+</td>
+</tr>
+<tr>
+<td>Unsecured Credentials: Credentials In Files</td>
+<td><a href="https://attack.mitre.org/versions/v19/techniques/T1552/001/">T1552.001</a></td>
+<td>
+<p>The red team searched a targeted user’s workstations for <code>connections.json</code> and <code>product-preferences.xml</code> files for a SQL Developer tool. They then decrypted these files to obtain cleartext password to the database.</p>
+<p>The red team acquired long-lived static AWS IAM user credentials in configuration files in users’ home directories.</p>
+</td>
+</tr>
+<tr>
+<td>OS Credential Dumping</td>
+<td><a href="https://attack.mitre.org/versions/v19/techniques/T1003/">T1003</a></td>
+<td>The red team obtained cleartext credentials for an on-prem MSOL account and Entra account.</td>
+</tr>
+<tr>
+<td>OS Credential Dumping: DCSync</td>
+<td><a href="https://attack.mitre.org/versions/v19/techniques/T1003/006/">T1003.006</a></td>
+<td>The red team used DCSync to obtain AD account credentials.</td>
+</tr>
+<tr>
+<td>Steal or Forge Authentication Certificates</td>
+<td><a href="https://attack.mitre.org/versions/v19/techniques/T1649/">T1649</a></td>
+<td>The red team could obtain certificates for any Organization A user account. This provided the means for lateral movement.</td>
+</tr>
+<tr>
+<td>Steal or Forge Kerberos Tickets</td>
+<td><a href="https://attack.mitre.org/versions/v19/techniques/T1558/">T1558</a></td>
+<td>
+<p>The red team used a Kerberos TGT to request a Kerberos service ticket for a web server’s SPN.</p>
+<p>The red team used the Rubeus “asktgs” module to request service tickets used for SSO.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption><em><strong>Table 8. Discovery</strong></em></caption>
+<thead>
+<tr>
+<th>Technique Title</th>
+<th>ID</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Account Discovery: Domain Account</td>
+<td><a href="https://attack.mitre.org/versions/v19/techniques/T1087/002/">T1087.002</a></td>
+<td>The red team used a BloodHound collector to query and scrape AD information, including AD users.</td>
+</tr>
+<tr>
+<td>Remote System Discovery</td>
+<td><a href="https://attack.mitre.org/versions/v19/techniques/T1018/">T1018</a></td>
+<td>The red team used a BloodHound collector to query and scrape AD information, including computers.</td>
+</tr>
+<tr>
+<td>Permission Groups Discovery: Domain Groups</td>
+<td><a href="https://attack.mitre.org/versions/v19/techniques/T1069/002">T1069.002</a></td>
+<td>The red team used a BloodHound collector to query and scrape AD information, including groups.</td>
+</tr>
+<tr>
+<td>Group Policy Discovery</td>
+<td><a href="https://attack.mitre.org/versions/v19/techniques/T1615/">T1615</a></td>
+<td>The red team used a BloodHound collector to query and scrape AD information, including GPOs.</td>
+</tr>
+<tr>
+<td>System Owner/User Discovery</td>
+<td><a href="https://attack.mitre.org/versions/v19/techniques/T1033/">T1033</a></td>
+<td>The red team queried SCCM servers to enumerate user-device relationships and identify the workstations assigned to users.</td>
+</tr>
+<tr>
+<td>Cloud Service Discovery</td>
+<td><a href="https://attack.mitre.org/versions/v19/techniques/T1526/">T1526</a></td>
+<td>The red team used publicly available tools to obtain a list of Entra applications, their permissions, and their owners.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption><em><strong>Table 9. Lateral Movement</strong></em></caption>
+<thead>
+<tr>
+<th>Technique Title</th>
+<th>ID</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Use Alternate Authentication Material: Application Access Token</td>
+<td><a href="https://attack.mitre.org/versions/v19/techniques/T1550/001/">T1550.001</a></td>
+<td>The red team used an application access token to access and review cloud emails.</td>
+</tr>
+<tr>
+<td>Remote Services: SSH</td>
+<td><a href="https://attack.mitre.org/versions/v19/techniques/T1021/004/">T1021.004</a></td>
+<td>The red team used FTP credentials to log into a bastion host over SSH.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption><em><strong>Table 10. Collection</strong></em></caption>
+<thead>
+<tr>
+<th>Technique Title</th>
+<th>ID</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Email Collection</td>
+<td><a href="https://attack.mitre.org/versions/v19/techniques/T1114/">T1114</a></td>
+<td>
+<p>The red team reviewed Organization A SOC staff cloud emails to see if SOC staff were aware of the compromise.</p>
+<p>The red team had the ability to retrieve the emails of every user within Organization B’s environment from the public internet.</p>
+</td>
+</tr>
+<tr>
+<td>Screen Capture</td>
+<td><a href="https://attack.mitre.org/versions/v19/techniques/T1113/">T1113</a></td>
+<td>The red team took screenshots of SOC staff workstations.</td>
+</tr>
+<tr>
+<td>Input Capture: Keylogging</td>
+<td><a href="https://attack.mitre.org/versions/v19/techniques/T1056/001/">T1056.001</a></td>
+<td>The red team used keyloggers on SOC staff workstations.</td>
+</tr>
+<tr>
+<td>Data from Information Repositories: Messaging Applications</td>
+<td><a href="https://attack.mitre.org/versions/v19/techniques/T1213/005/">T1213.005</a></td>
+<td>The red team pulled Microsoft Teams messages from SOC staff workstations.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption><a><em><strong>Table 11</strong></em></a><em><strong>. Command and Control</strong></em></caption>
+<thead>
+<tr>
+<th>Technique Title</th>
+<th>ID</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proxy: Internal Proxy</td>
+<td><a href="https://attack.mitre.org/versions/v19/techniques/T1090/001/">T1090.001</a></td>
+<td>The red team proxied through compromised workstations.</td>
+</tr>
+</tbody>
+</table>
+<h2><a><strong>Mitigations</strong></a></h2>
+<p>CISA recommends that organizations implement the mitigations below to strengthen their cybersecurity posture based on the <a href="#Lessons"><strong>Lessons Learned</strong></a> and identified <a href="#Issues"><strong>Issues</strong></a>. These mitigations align with the <a href="/cpg">Cross-Sector Cybersecurity Performance Goals (CPGs)</a> developed by CISA and the National Institute of Standards and Technology (NIST). The CPGs provide a minimum set of practices and protections that CISA and NIST recommend all organizations implement. CISA and NIST based the CPGs on existing cybersecurity frameworks and guidance to protect against the most common and impactful threats, tactics, techniques, and procedures. Visit CISA’s <a href="/cpg">CPGs webpage</a> for more information on the CPGs, including additional recommended baseline protections.</p>
+<h3><strong>Establish Baselines and Improve Monitoring</strong></h3>
+<ul>
+<li><strong>Establish and continuously maintain a baseline of installed tools and software, account behavior, and network traffic</strong>.</li>
+<li><strong>Reduce alert noise</strong> by refining monitoring tools and alerting mechanisms to differentiate between typical administrative actions and potential threat behavior.<br/>
+<ul>
+<li>For information on establishing a baseline and reducing alert noise, see CISA’s joint Guidance <a href="/resources-tools/resources/identifying-and-mitigating-living-land-techniques">Identifying and Mitigating Living Off the Land Techniques</a>.</li>
+</ul>
+</li>
+</ul>
+<h3><strong>Eliminate Silos and Bureaucratic Hurdles</strong></h3>
+<ul>
+<li><strong>Break down silos</strong> by encouraging regular communication and collaboration between IT, security, and business units.<br/>
+<ul>
+<li>Consider using joint exercises, shared tools, and creating cross-functional teams.</li>
+<li>Integrate detection with incident response workflows to enable rapid containment and remediation.</li>
+</ul>
+</li>
+<li><strong>Empower network defenders</strong>.<br/>
+<ul>
+<li>Develop and communicate policies [<a href="/cybersecurity-performance-goals-2-0-cpg-2-0#EstablishCybersecurityResponsibilities1A">CPG 1.A</a>, <a href="/cybersecurity-performance-goals-2-0-cpg-2-0#ManageCybersecurityOversight1B">CPG 1.B</a>] that support rapid, coordinated response and clarify when defenders can act independently versus when escalation is required.<br/>
+<ul>
+<li>Define clear roles and responsibilities so defenders know their authorities and escalation paths (if needed) during incidents.</li>
+<li>Grant defenders the authority to take necessary actions (e.g., isolating systems, blocking traffic) without excessive approvals.</li>
+</ul>
+</li>
+<li>Conduct training and simulated incident response exercises to reinforce roles, improve coordination, and identify gaps in authorities or communication [<a href="/cybersecurity-performance-goals-2-0-cpg-2-0#IncidentPlanningandPreparedness6A">CPG 6.A</a>].</li>
+</ul>
+</li>
+</ul>
+<h3><strong>Enhance Cloud Security Controls</strong></h3>
+<p><strong>Note:</strong> While both organizations used Microsoft Entra ID and Organization B also used AWS, many of the techniques used by the red team are applicable across identity providers and cloud environments and not necessarily unique to Microsoft and AWS. CISA encourages all organizations using cloud environments to implement the recommendations below.</p>
+<ul>
+<li><strong>Secure and monitor access/refresh tokens and establish and regularly review comprehensive procedures for detecting, remediating, and revoking access/refresh tokens</strong> in the event of a cloud compromise.<br/>
+<ul>
+<li>Implement automated token revocation and access reviews and conduct periodic incident response exercises to validate the effectiveness of these processes.</li>
+<li>Restrict access based on trusted network locations, device compliance, and risk signals (such as unusual activity or sign-in patterns).</li>
+<li>Monitor sign-in logs and policy evaluation results for workload identities to detect suspicious activity.</li>
+<li>Regularly check application permissions; make a risk-informed decision to identify and remove any that are not necessary, so each application only has the access it needs to function.</li>
+<li>Regularly audit SP credentials and rotate secrets or certificates to reduce exposure.</li>
+</ul>
+</li>
+<li><strong>Identify and disable legacy accounts.</strong></li>
+<li><strong>Enable phishing-resistant MFA </strong>for all user, administrative, and privileged accounts in cloud platforms [<a href="/cybersecurity-performance-goals-2-0-cpg-2-0#ImplementMultifactorAuthentication3F">CPG 3.F</a>].</li>
+<li><strong>Protect keys and secrets by storing them securely </strong>and enforcing mandatory rotation schedules; apply cryptographic boundary controls to internal and third-party credentials.</li>
+<li><strong>Set up automated alerts for suspicious cloud application activity</strong>, such as abnormal API calls, and credential activity, such as login attempts from unusual locations.</li>
+<li><strong>Leverage user and entity behavior analytics</strong> to analyze and correlate activities across multiple data sources and identify unusual credential or token usage.</li>
+<li><strong>Continuously audit authentication and access logs</strong> for signs of replay or unauthorized access.</li>
+<li><strong>Implement just-in-time (JIT) access</strong> for privileged accounts, replacing standing administrative rights with temporary, time-bound privilege elevations.</li>
+</ul>
+<p>For organizations using Entra ID:</p>
+<ul>
+<li>Monitor and control who has access to application identities.<br/>
+<ul>
+<li><strong>Implement CAPs for workload identities</strong> and monitor for excessive or unused permissions.</li>
+<li><strong>Use Microsoft’s app governance to detect and manage risky SPs</strong>, which are special accounts used by applications and services. See Microsoft’s <a href="https://learn.microsoft.com/en-us/defender-cloud-apps/app-governance-visibility-insights-overview">OAuth app visibility and insights with app governance - Microsoft Defender for Cloud Apps</a> for more information.</li>
+</ul>
+</li>
+<li><strong>Integrate Entra ID tenant monitoring with on-prem security operations</strong> to promptly identify suspicious activity.</li>
+<li><strong>Regularly review and restrict application permissions</strong> (e.g., <code>Mail.Read</code>, <code>Files.Read.All</code>).<br/>
+<ul>
+<li>For guidance, see CISA’s <a href="/resources-tools/services/secure-cloud-business-applications-scuba-project">Secure Cloud Business Applications (SCuBA) Project</a>, which provides secure configuration baselines for Microsoft 365 (M365), including Microsoft Entra ID.</li>
+<li>Use CISA’s <a href="https://github.com/cisagov/ScubaGear">ScubaGear</a>, a no-cost assessment tool that verifies M365 tenant configuration alignment to the policies described in SCuBA’s secure configuration baselines.</li>
+</ul>
+</li>
+<li><strong>Use certificate-based authentication certificates for application authentication</strong> instead of client secrets, when possible. See Microsoft’s <a href="https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-certificate-based-authentication">Set Up Microsoft Entra CBA - Microsoft Entra ID</a>.</li>
+<li><strong>Review newly created secrets and/or certificates</strong> on existing applications.</li>
+<li><strong>Limit secret lifetimes to a reasonable lifetime</strong>.</li>
+</ul>
+<p>In AWS environments:</p>
+<ul>
+<li><strong>Mitigate the risks of long-lived IAM user credentials.</strong><br/>
+<ul>
+<li>Identify and audit all existing access keys and disable/delete unused or unnecessary keys.</li>
+</ul>
+</li>
+<li><strong>Require human users to use temporary AWS credentials through SSO.</strong><br/>
+<ul>
+<li>Users will assume an IAM role for AWS access and receive temporary credentials that expire within an hour.</li>
+<li>For more information on accessing AWS using temporary credentials, see Amazon’s documentation <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html">Security best practices in IAM</a> and <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_identity-management.html">Compare IAM identities and credentials</a>.</li>
+</ul>
+</li>
+<li><strong>Regularly review the environment to verify no long-lived credentials remain.</strong></li>
+</ul>
+<h3><strong>Secure Active Directory and Manage Credentials</strong></h3>
+<ul>
+<li><strong>Apply secure configurations to ADCS implementations.</strong><br/>
+<ul>
+<li>Disable the <code>CT_FLAG_ENROLLEE_SUPPLIES_SUBJECT</code> flag from templates to prevent users from supplying and editing sensitive security settings within these templates.</li>
+<li>Restrict accounts that can enroll in all certificate templates to only those necessary, especially templates with the <code>CT_FLAG_ENROLLEE_SUPPLIES_SUBJECT</code> flag.</li>
+<li>Remove <code>FullControl</code>, <code>WriteDacl</code>, and <code>Write</code> property permissions from low-privileged groups, such as domain users, to certificate template objects, where such permissions are not needed.</li>
+<li>Enforce manager approval for requested certificates.</li>
+<li>Apply additional guidance from CISA’s joint Guidance <a href="/resources-tools/resources/detecting-and-mitigating-active-directory-compromises">Detecting and Mitigating Active Directory Compromises</a> (see Mitigating AD CS compromise, pages 15–16).</li>
+</ul>
+</li>
+<li><strong>Configure the MAQ to zero unless there is a specific operational need for non-administrative users to create computer accounts</strong>; this prevents standard user accounts from creating new machine accounts, reducing opportunities for malicious cyber actors to abuse this privilege.<br/>
+<ul>
+<li>If some standard user accounts need to create computer accounts, set MAQ to the lowest possible value and restrict this capability to only users or groups with a business justification.</li>
+</ul>
+</li>
+<li><strong>Improve credential hygiene</strong>.<br/>
+<ul>
+<li>Scan network shares and workstations for plaintext credentials and remove any found.</li>
+<li>Train staff on secure password storage practices and enforce policies prohibiting plaintext password storage.</li>
+<li>Use encrypted password vaults for storing credentials and limit access to only those who require it.</li>
+<li>Periodically audit credential stores and access logs for signs of misuse.</li>
+</ul>
+</li>
+<li><strong>Periodically audit AD permissions </strong>for misconfigurations and excessively privileged groups and accounts.<br/>
+<ul>
+<li>Implement the principle of least privilege [<a href="/cybersecurity-performance-goals-2-0-cpg-2-0#ImplementthePrinciplesofLeastPrivilege3H">CPG 3.H</a>].</li>
+<li>Grant standard user rights for standard user tasks such as email, web browsing, and using line-of-business applications.</li>
+<li>Periodically audit standard user accounts and minimize privileged access.</li>
+<li>Periodically audit AD permissions to verify that standard user accounts do not have excessive permissions and have not been added to admin groups.</li>
+<li>Evaluate which administrative groups should administer specific servers and workstations.</li>
+<li>Separate administrator accounts from standard user accounts [<a href="/cybersecurity-performance-goals-2-0-cpg-2-0#AdministratorsMaintainSeparateUserandPrivilegedAccounts3G">CPG 3.G</a>].<br/>
+<ul>
+<li>Use designated workstations for administrators and standard users and prevent administrators from using admin workstations for non-admin purposes; this would reduce impact of credential theft from a user workstation.</li>
+<li>Use designated administrative accounts exclusively for admin purposes.</li>
+<li>If a standard user account needs administrative rights over their workstation, use a separate account that does not have administrative access to other hosts, such as servers.</li>
+</ul>
+</li>
+<li>Consider using a privileged access management (PAM) solution to manage access to privileged accounts and resources.<br/>
+<ul>
+<li>PAM solutions can log and alert usage to detect unusual activity, which could have alerted the assessed organizations when the red team accessed resources with admin accounts.</li>
+<li><strong>Note:</strong> Treat password vaults associated with PAM solutions as high value assets (HVAs) with additional restrictions and monitoring.</li>
+</ul>
+</li>
+<li>Configure time-based access for accounts set at the admin level and higher.<br/>
+<ul>
+<li>The just-in-time access method provisions privileged access when needed and can support enforcement of the principle of least privilege, as well as the zero trust model. A network-wide policy automatically disables administrator accounts at the AD level when the account is not needed. When standard user accounts need administrative access, they submit their requests through an automated process that enables access to a system, but only for a set timeframe to support task completion.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h3><strong>Secure Endpoint Configuration Managers</strong></h3>
+<ul>
+<li>Treat endpoint management systems (such as SCCM) as HVAs with additional restrictions and monitoring because they provide elevated access to thousands of hosts.</li>
+</ul>
+<h3><strong>Segment Operational Technology Networks</strong></h3>
+<ul>
+<li>Implement strict firewall rules and access controls between IT and OT environments [<a href="/cybersecurity-performance-goals-2-0-cpg-2-0#ImplementLogicalPhysicalNetworkSegmentation3I">CPG 3.I</a>].</li>
+<li>Limit jump server access to OT networks and require MFA for all connections.</li>
+<li>Regularly review OT network architecture and access paths to minimize unnecessary connectivity.</li>
+<li>Monitor OT network traffic for signs of lateral movement or unauthorized access.</li>
+<li>Implement change management solutions to track and restrict modifications to OT components.</li>
+</ul>
+<h2><strong>Validate Security Controls</strong></h2>
+<p>In addition to applying mitigations, CISA recommends exercising, testing, and validating your organization's security program against the threat behaviors mapped to the MITRE ATT&amp;CK Matrix for Enterprise framework in this advisory. CISA recommends testing your existing security controls inventory to assess how they perform against the ATT&amp;CK techniques described in this advisory.</p>
+<p>To get started:</p>
+<ol>
+<li>Select an ATT&amp;CK technique described in this advisory (see <a href="#Table2"><strong>Table 2</strong></a> to <a href="#Table11"><strong>Table 11</strong></a>).</li>
+<li>Align your security technologies against the technique.</li>
+<li>Test your technologies against the technique.</li>
+<li>Analyze your detection and prevention technologies’ performance.</li>
+<li>Repeat the process for all security technologies to obtain a set of comprehensive performance data.</li>
+<li>Tune your security program, including people, processes, and technologies, based on the data generated by this process.</li>
+</ol>
+<p>CISA recommends continually testing your security program, at scale, in a production environment to ensure optimal performance against the MITRE ATT&amp;CK techniques identified in this advisory.</p>
+<h2><strong>Resources</strong></h2>
+<ul>
+<li>Microsoft: <a href="https://learn.microsoft.com/en-us/entra/identity/devices/concept-primary-refresh-token?tabs=windows-prt-issued%2Cbrowser-behavior-windows%2Cwindows-prt-used%2Cwindows-prt-renewal%2Cwindows-prt-protection%2Cwindows-apptokens%2Cwindows-browsercookies%2Cwindows-mfa">Understanding primary refresh token (PRT)</a></li>
+<li>SpecterOps: <a href="https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf">Certified pre-owned: Abusing Active Directory Certificate Services</a></li>
+</ul>
+<h2><strong>Contact Information</strong></h2>
+<p>Organizations are encouraged to report suspicious or criminal activity related to information in this advisory to CISA via CISA’s 24/7 Operations Center at <a href="mailto:contact@cisa.dhs.gov">contact@cisa.dhs.gov</a> or 1-844-Say-CISA (1-844-729-2472). When available, please include the following information regarding the incident:</p>
+<ul>
+<li>Date, time, and location of the incident;</li>
+<li>Type of activity;</li>
+<li>Number of people affected;</li>
+<li>Type of equipment used for the activity; and</li>
+<li>Name of the submitting company or organization, and a designated point of contact.</li>
+</ul>
+<h2><strong>Disclaimer</strong></h2>
+<p>The information in this report is being provided “as is” for informational purposes only. CISA does not endorse any commercial entity, product, company, or service, including any entities, products, or services linked within this document. Any reference to specific commercial entities, products, processes, or services by service mark, trademark, manufacturer, or otherwise, does not constitute or imply endorsement, recommendation, or favoring by CISA.</p>
+<h2><strong>Version History</strong></h2>
+<p><strong>August 25, 2026</strong>: Initial version.</p>
+<h2><strong>Notes</strong></h2>
+<p><a><sup>1</sup></a> “SpecterOps / Bloodhound,” GitHub, last modified July 15, 2026, <a href="https://github.com/SpecterOps/BloodHound">https://github.com/SpecterOps/BloodHound</a>.</p>
+<p><a><sup>2</sup></a> “SpecterOps / AzureHound,” GitHub, last modified June 4, 2026, <a href="https://github.com/SpecterOps/AzureHound">https://github.com/SpecterOps/AzureHound</a>.</p>
+<p><a><sup>3</sup></a> “ROADrecon,” GitHub, <a href="https://github.com/dirkjanm/ROADtools/tree/master/roadrecon">https://github.com/dirkjanm/ROADtools/tree/master/roadrecon</a>.</p>
+<p><a><sup>4</sup></a> “dirkjanm/adconnectdumb,” GitHub, last modified August 25, 2026, <a href="https://github.com/dirkjanm/adconnectdump">https://github.com/dirkjanm/adconnectdump</a>.</p>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div><p>This product is provided subject to this <a href="/notification">Notification</a> and this <a href="/privacy-policy">Privacy &amp; Use</a> policy.</p></div></div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div>
+<h3>Tags</h3>
+<div>
+<strong>Audience</strong>:
+                                                                                                                                                                                                                                                                                                                                                <a href="/audiences/federal-government">Federal Government</a>,
+                                        <a href="/audiences/industry">Industry</a>,
+                                        <a href="/audiences/state-local-tribal-and-territorial-government">State, Local, Tribal, and Territorial Government</a>
+</div>
+<div>
+<strong>Sector</strong>:
+                                                                                                                                                                                                                                                                                                                                                <a href="/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors/government-services-facilities-sector">Government Services and Facilities Sector</a>,
+                                        <a href="/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors/water-and-wastewater-sector">Water and Wastewater Systems</a>
+</div>
+<div>
+<strong>Topics</strong>:
+                                                                                                                                                                                                                                                                                                                                                <a href="/topics/critical-infrastructure-security-and-resilience">Critical Infrastructure Security and Resilience</a>,
+                                        <a href="/topics/cyber-threats-and-response">Cyber Threats and Response</a>,
+                                        <a href="/topics/cybersecurity-best-practices">Cybersecurity Best Practices</a>,
+                                        <a href="/topics/cyber-threats-and-response/malware-phishing-and-ransomware">Malware, Phishing, and Ransomware</a>,
+                                        <a href="/topics/cybersecurity-best-practices/organizations-and-cyber-safety">Organizations and Cyber Safety</a>,
+                                        <a href="/topics/cyber-threats-and-advisories/securing-networks">Securing Networks</a>
+</div>
+<div>
+<strong>MITRE ATT&amp;CK TTP</strong>:
+                                                                                                                                                                                                                                                                                                                                                Collection (TA0009),
+                                        Command and Control (TA0011),
+                                        Credential Access (TA0006),
+                                        Discovery (TA0007),
+                                        Execution (TA0002),
+                                        Initial Access (TA0001),
+                                        Lateral Movement (TA0008),
+                                        Persistence (TA0003),
+                                        Reconnaissance (TA0043),
+                                        Resource Development (TA0042)
+                        </div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div>
+<div></div>
+<div>
+<div></div>
+<div>
+<h2>Please share your thoughts</h2>
+<p>We recently updated our anonymous <a href="https://cisasurvey.gov1.qualtrics.com/jfe/form/SV_9n4TtB8uttUPaM6?product=https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-237a">product survey</a>; we welcome your feedback.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<div>
+<div>
+<h2><span>Related Advisories</span></h2>
+</div>
+<div>
+<article>
+<div>
+<div>
+<div>
+<div><time>Oct 20, 2026</time>
+</div>
+<div>Cybersecurity Advisory | AA26-293A</div>
+</div>
+<h3>
+<a href="/news-events/cybersecurity-advisories/aa26-293a">
+<span>#StopRansomware: SafePay Ransomware</span>
+</a> </h3>
+</div>
+</div>
+</article>
+<article>
+<div>
+<div>
+<div>
+<div><time>Oct 08, 2026</time>
+</div>
+<div>Cybersecurity Advisory | AA26-281A</div>
+</div>
+<h3>
+<a href="/news-events/cybersecurity-advisories/aa26-281a">
+<span>Chinese Government-linked Cyber Threat Actors Combine Automated and Hands-on Hacking Tools to Steal Sensitive Data </span>
+</a> </h3>
+</div>
+</div>
+</article>
+<article>
+<div>
+<div>
+<div>
+<div><time>Sep 08, 2026</time>
+</div>
+<div>Cybersecurity Advisory | AA26-251A</div>
+</div>
+<h3>
+<a href="/news-events/cybersecurity-advisories/aa26-251a">
+<span>China-Based Artificial Intelligence Companies Conducting Industrial-Scale Distillation Campaigns Against U.S. AI Companies</span>
+</a> </h3>
+</div>
+</div>
+</article>
+<article>
+<div>
+<div>
+<div>
+<div><time>Aug 19, 2026</time>
+</div>
+<div>Cybersecurity Advisory | AA26-231A</div>
+</div>
+<h3>
+<a href="/news-events/cybersecurity-advisories/aa26-231a">
+<span>Defending Against an Active Threat to Siemens S7 Series PLCs</span>
+</a> </h3>
+</div>
+</div>
+</article>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+
+
+<div>
+<div>
+<div>
+<div><!--BEGIN QUALTRICS WEBSITE FEEDBACK SNIPPET--><div><!--DO NOT REMOVE-CONTENTS PLACED HERE--></div><!--END WEBSITE FEEDBACK SNIPPET--></div></div>
+</div>
+</div>
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+</main>
+</body>
+</html>
