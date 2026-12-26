@@ -12,3 +12,6 @@ sentence-transformers
 
 # Testing
 pytest
+
+# Optional interactive dev/demo UI
+streamlit

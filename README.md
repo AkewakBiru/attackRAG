@@ -155,6 +155,16 @@ PYTHONPATH=. uv run python scripts/benchmark_retrieval.py \
 
 See `docs/module2_benchmarks.md` for full benchmark tables comparing `nomic-embed-text` vs. `BAAI/bge-small-en-v1.5` and `Flat` vs. `HNSW` vs. `IVF-Flat` vs. `IVF-PQ`.
 
+### Optional interactive Streamlit UI
+
+To process chunks, rebuild FAISS indexes, compare all 4 retrieval modes side by side, and inspect benchmark tables in the browser instead of typing CLI flags:
+
+```bash
+PYTHONPATH=. uv run streamlit run scripts/explorer_ui.py
+```
+
+(This is an optional local explorer and does not replace Member 4's required `main.py` CLI.)
+
 ---
 
 ## Python API for Members 3 and 4
