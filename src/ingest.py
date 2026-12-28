@@ -584,42 +584,165 @@ def parse_html(file_path: Path, category: str, chunk_size: int, overlap: int) ->
     return final
 
 
-# Main Ingestion Pipeline
-def ingest_directory(data_dir: str = "data", output_path: str = "res/processed_chunks.json") -> List[Dict[str, Any]]:
-    """Walks data_dir, infers attack category from subfolder name, and saves normalized chunks."""
-    all_chunks: List[Dict[str, Any]] = []
+# reads data by walking through the `data_dir` and writes the result of chunking in a jsonl format
+def ingest_directory(data_dir, output_path, chunk_size, overlap):
     root = Path(data_dir)
-
+    output = Path(output_path)
+    count = 0
     if not root.exists():
         raise FileNotFoundError(f"Data directory '{data_dir}' does not exist.")
 
-    for file_path in sorted(root.rglob("*")):
-        if not file_path.is_file():
-            continue
-        # Infer attack category from immediate parent folder name (e.g., data/02_ransomware/report.pdf)
-        category = file_path.parent.name if file_path.parent != root else "general"
-        ext = file_path.suffix.lower()
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with output.open("w", encoding="utf-8") as f:
+        for file_path in sorted(root.rglob("*")):
+            if not file_path.is_file():
+                continue
 
-        try:
-            if ext == ".pdf":
-                all_chunks.extend(parse_pdf(file_path, category))
-            elif ext == ".json":
-                all_chunks.extend(parse_json_stix(file_path, category))
-            elif ext in (".yaml", ".yml"):
-                all_chunks.extend(parse_yaml_rule(file_path, category))
-            elif ext in (".md", ".markdown", ".html", ".htm"):
-                all_chunks.extend(parse_markdown_or_html(file_path, category))
-        except Exception as e:
-            print(f"[ERROR] Failed to parse {file_path}: {e}")
+            category = file_path.parent.name if file_path.parent != root else "general"
+            ext = file_path.suffix.lower()
+            try:
+                if ext == ".pdf":
+                    parsed = parse_pdf(file_path, category, chunk_size, overlap)
+                elif ext == ".json":
+                    parsed = chunk_json(file_path, category, chunk_size, overlap)
+                elif ext in (".yaml", ".yml"):
+                    parsed = parse_yaml_file(file_path, category, chunk_size, overlap)
+                elif ext in (".md", ".markdown"):
+                    parsed = parse_markdown(file_path, category, chunk_size, overlap)
+                elif ext in (".html", ".htm"):
+                    parsed = parse_html(file_path, category, chunk_size, overlap)
+                elif ext in CODE_EXTENSIONS:
+                    parsed = chunk_code(file_path, category, chunk_size, overlap)
+                else:
+                    continue
+                for chunk in parsed:
+                    f.write(json.dumps(chunk, ensure_ascii=False) + "\n")
+                    count += 1
+                print(f"[OK] {file_path}: {len(parsed)} chunks")
+            except Exception as exc:
+                print(f"[ERROR] {file_path}: {exc}", file=sys.stderr)
+    print(f"\n[DONE] Ingested {count} chunks -> {output}")
 
-    os.makedirs(Path(output_path).parent, exist_ok=True)
-    with open(output_path, "w", encoding="utf-8") as f:
-        json.dump(all_chunks, f, indent=2, ensure_ascii=False)
 
-    print(f"[DONE] Ingested {len(all_chunks)} chunks -> {output_path}")
-    return all_chunks
+def build_arg_parser():
+    parser = argparse.ArgumentParser(description="RAG knowledge-base ingestion and chunking.")
+    parser.add_argument(
+        "--data-dir",
+        default="./data",
+        help="Input directory."
+    )
+    parser.add_argument(
+        "--output",
+        default="./res/processed_chunks.json",
+        help="Output JSON file."
+    )
+    parser.add_argument(
+        "--context-window",
+        type=int,
+        default=8192,
+        help="Final LLM context window in tokens."
+    )
+    parser.add_argument(
+        "--chunks-requested",
+        type=int,
+        default=5,
+        help="Number of chunks retrieved for each RAG query."
+    )
+    parser.add_argument(
+        "--prompt-overhead",
+        type=int,
+        default=1200,
+        help="Tokens reserved for instructions and query."
+    )
+    parser.add_argument(
+        "--answer-reserve",
+        type=int,
+        default=1500,
+        help="Tokens reserved for the final LLM response."
+    )
+    parser.add_argument(
+        "--chunk-overhead",
+        type=int,
+        default=50,
+        help="Estimated tokens per retrieved chunk for metadata/separators."
+    )
+    parser.add_argument(
+        "--embedding-max-tokens",
+        type=int,
+        default=None,
+        help="Embedding model maximum input tokens."
+    )
+    parser.add_argument(
+        "--chars-per-token",
+        type=float,
+        default=4.0,
+        help="Approximate characters per token."
+    )
+    parser.add_argument(
+        "--overlap",
+        type=float,
+        default=0.12,
+        help="Overlap ratio relative to chunk size."
+    )
+    parser.add_argument(
+        "--chunk-size",
+        type=int,
+        default=None,
+        help="Manually override calculated chunk size (characters)."
+    )
+    parser.add_argument(
+        "--overlap-chars",
+        type=int,
+        default=None,
+        help="Manually override calculated overlap (characters)."
+    )
+    return parser
+
+
+def main():
+    parser = build_arg_parser()
+    args = parser.parse_args()
+    if not 0 <= args.overlap < 1:
+        parser.error("--overlap must be between 0 and 1.")
+    try:
+        calculated_size = calculate_chunk_size(
+            context_window=args.context_window,
+            chunks_requested=args.chunks_requested,
+            prompt_overhead=args.prompt_overhead,
+            answer_reserve=args.answer_reserve,
+            chunk_overhead=args.chunk_overhead,
+            embedding_max_tokens=args.embedding_max_tokens,
+            chars_per_token=args.chars_per_token,
+        )
+        chunk_size = (args.chunk_size if args.chunk_size is not None else calculated_size)
+        overlap = (args.overlap_chars if args.overlap_chars is not None else int(chunk_size * args.overlap))
+        if chunk_size <= 0:
+            raise ValueError("Chunk size must be positive.")
+        if overlap < 0 or overlap >= chunk_size:
+            raise ValueError("Overlap must be smaller than chunk size.")
+    except ValueError as exc:
+        parser.error(str(exc))
+
+    print("\n========== RAG CHUNK CONFIGURATION ==========")
+    print(f"LLM context window:       {args.context_window}")
+    print(f"Retrieved chunks:         {args.chunks_requested}")
+    print(f"Prompt overhead:          {args.prompt_overhead}")
+    print(f"Answer reserve:           {args.answer_reserve}")
+    print(f"Chunk overhead:           {args.chunk_overhead}")
+    print(f"Embedding token limit:    {args.embedding_max_tokens}")
+    print(f"Characters per token:     {args.chars_per_token}")
+    print(f"Calculated chunk size:    {calculated_size} chars")
+    print(f"Final chunk size:         {chunk_size} chars")
+    print(f"Overlap:                  {overlap} chars")
+    print("==============================================\n")
+    
+    ingest_directory(
+        data_dir=args.data_dir,
+        output_path=args.output,
+        chunk_size=chunk_size,
+        overlap=overlap,
+    )
 
 
 if __name__ == "__main__":
-    # ingest_directory(data_dir="./data", output_path="./res/processed_chunks.json")
-    ingest_directory()
+    main()
