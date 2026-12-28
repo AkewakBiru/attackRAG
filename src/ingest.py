@@ -488,88 +488,100 @@ def _parse_generic_json(data: Any, path: Path, category: str, max_chunk_size: in
             })
     return chunks
 
+def parse_yaml_file(file_path: Path, category: str, chunk_size: int, overlap: int) -> List[Dict[str, Any]]:
+    raw = file_path.read_text(encoding="utf-8", errors="ignore")
 
-# YAML / Code Parser (Sigma Detection Rules & PoC Artifacts)
-def parse_yaml_rule(file_path: Path, attack_category: str) -> List[Dict[str, Any]]:
-    """Preserves Sigma YAML syntax boundaries by keeping complete rule documents intact."""
-    with open(file_path, "r", encoding="utf-8") as f:
-        raw_content = f.read()
+    # Use safe_load_all to handle multi-document YAML files separated by ---
+    docs_raw = list(yaml.safe_load_all(raw))
+    fallback_splitter = RecursiveCharacterTextSplitter(
+        chunk_size=chunk_size,
+        chunk_overlap=overlap,
+        separators=["\n\n", "\n", " ", ""],
+    )
 
     chunks = []
-    # Support multi-document YAML files separated by '---'
-    for idx, doc in enumerate(yaml.safe_load_all(raw_content)):
-        if not isinstance(doc, dict):
+    for doc_idx, data in enumerate(docs_raw):
+        if data is None:
             continue
-        title = doc.get("title", file_path.stem)
-        level = doc.get("level", "unknown")
-        tags = doc.get("tags", [])
-        # Re-serialize cleanly to preserve YAML structure & syntax boundaries
-        formatted_yaml = yaml.dump(doc, sort_keys=False)
+        base_meta = {
+            "source": str(file_path),
+            "format": "yaml",
+            "attack_category": category,
+            "yaml_doc_index": doc_idx,
+        }
 
-        chunks.append({
-            "chunk_id": generate_chunk_id(file_path.name, idx, formatted_yaml),
-            "text": f"Sigma Detection Rule: {title}\n```yaml\n{formatted_yaml}```",
+        # Top-level dictionary (most config/legend/rule YAML files)
+        """
+            advisory_metadata:
+                id: "AA26-TEST-001"
+                severity: "CRITICAL"
+        """
+        if isinstance(data, dict):
+            for key, value in data.items():
+                section_yaml = yaml.safe_dump({key: value}, sort_keys=False, allow_unicode=True).strip()
+                meta = {**base_meta, "top_level_key": str(key)}
+                if len(section_yaml) <= chunk_size:
+                    chunks.append({"chunk_id": generate_chunk_id(file_path.name, section_yaml), 
+                                    "data": section_yaml, "metadata": meta})
+                else:
+                    # If one key's subtree is oversized, split it while keeping key context
+                    for sub_text in fallback_splitter.split_text(section_yaml):
+                        meta = {**base_meta, "top_level_key": str(key)}
+                        chunks.append({"chunk_id": generate_chunk_id(file_path.name, sub_text), 
+                                       "data": sub_text, "metadata": meta})
+        # Top-level list (e.g., a list of attack types or entries)
+            """
+            - indicator_type: "md5"
+                value: "c5d712f82d5d37bb284acd4468ab3533"
+            - indicator_type: "email"
+                value: "rsahelp@protonmail.com"
+            """
+        elif isinstance(data, list):
+            for item_idx, item in enumerate(data):
+                item_yaml = yaml.safe_dump(item, sort_keys=False, allow_unicode=True).strip()
+                meta = {**base_meta, "item_index": item_idx}
+                if len(item_yaml) <= chunk_size:
+                    chunks.append({"chunk_id": generate_chunk_id(file_path.name, section_yaml), 
+                                "data": section_yaml, "metadata": meta})
+                else:
+                    for sub_text in fallback_splitter.split_text(section_yaml):
+                        meta = {**base_meta, "item_index": item_idx}
+                        chunks.append({"chunk_id": generate_chunk_id(file_path.name, sub_text), 
+                                       "data": sub_text, "metadata": meta})
+        # Scalar / unusual YAML root (not list or dict)
+        else:
+            chunks.append({"chunk_id": generate_chunk_id(file_path.name, str(data)), 
+                           "data": str(data), "metadata": base_meta})
+    return chunks
+
+def parse_html(file_path: Path, category: str, chunk_size: int, overlap: int) -> List[Dict[str, Any]]:
+    text = file_path.read_text(encoding="utf-8", errors="ignore")
+    # splits using semantic boundaries defined (in this case h1 and h2)
+    # if a single chunk contains chars > `max_chunk_size`, it will be split recursively until it fits within the chunk size
+    semantic_splitter = HTMLSemanticPreservingSplitter(
+        headers_to_split_on=[
+            ("h1", "h1"),
+            ("h2", "h2"),
+            # ("h3", "h3"),
+        ],
+        preserve_links=True, # links will be converted to .md format and preserved
+        max_chunk_size=chunk_size,
+        chunk_overlap=overlap,
+        elements_to_preserve=["table", "ul", "ol", "pre", "code"],
+        denylist_tags=["script", "style", "head", "nav", "footer", "aside", "noscript"], # strip unwanted tags (noise)
+    )
+    chunks = semantic_splitter.split_text(text)
+    final = [{
+            "chunk_id": generate_chunk_id(file_path.name, chunk.page_content),
+            "data": chunk.page_content, 
             "metadata": {
                 "source_file": file_path.name,
-                "format": "yaml",
-                "title": title,
-                "severity": level,
-                "tags": ", ".join(tags),
-                "attack_category": attack_category,
+                "headers": chunk.metadata, 
+                "format": "html", 
+                "attack_category": category
             }
-        })
-    return chunks
-
-
-# Markdown / HTML Parser
-def parse_markdown_or_html(file_path: Path, attack_category: str) -> List[Dict[str, Any]]:
-    """Chunks DFIR write-ups by section header hierarchy."""
-    with open(file_path, "r", encoding="utf-8") as f:
-        content = f.read()
-
-    if file_path.suffix.lower() in (".html", ".htm"):
-        soup = BeautifulSoup(content, "html.parser")
-        for tag in soup(["script", "style", "nav", "footer"]):
-            tag.decompose()
-        # Convert HTML headers into Markdown-style '#' markers for unified splitting
-        for h_level in range(1, 5):
-            for header in soup.find_all(f"h{h_level}"):
-                header.replace_with(f"\n{'#' * h_level} {header.get_text(strip=True)}\n")
-        content = soup.get_text(separator="\n")
-
-    # Split on Markdown headers (#, ##, ###, ####)
-    sections = re.split(r"(?m)^(#{1,4}\s+.+)$", content)
-    chunks = []
-    chunk_idx = 0
-    current_header = "Introduction"
-
-    i = 0
-    while i < len(sections):
-        part = sections[i].strip()
-        if not part:
-            i += 1
-            continue
-        if re.match(r"^#{1,4}\s+", part):
-            current_header = part.lstrip("#").strip()
-            i += 1
-            continue
-
-        # Attach section header to every sub-chunk for context retention
-        for sub_chunk in sliding_window_chunk(part, chunk_size=900, overlap=150):
-            full_text = f"Section: {current_header}\n{sub_chunk}"
-            chunks.append({
-                "chunk_id": generate_chunk_id(file_path.name, chunk_idx, full_text),
-                "text": full_text,
-                "metadata": {
-                    "source_file": file_path.name,
-                    "format": file_path.suffix.lstrip(".").lower(),
-                    "section_header": current_header,
-                    "attack_category": attack_category,
-                }
-            })
-            chunk_idx += 1
-        i += 1
-    return chunks
+        } for idx, chunk in enumerate(chunks)]
+    return final
 
 
 # Main Ingestion Pipeline
