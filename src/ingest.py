@@ -96,29 +96,6 @@ def generate_chunk_id(source: str, text: str) -> str:
     stem = Path(source).stem[:23].ljust(23, "_")
     return f"{stem}_{digest}"
 
-def sliding_window_chunk(text: str, chunk_size: int = 800, overlap: int = 150) -> List[str]:
-    """Splits text by character length with overlap, respecting whitespace boundaries."""
-    text = text.strip()
-    if len(text) <= chunk_size:
-        return [text] if text else []
-
-    chunks = []
-    start = 0
-    while start < len(text):
-        end = start + chunk_size
-        if end < len(text):
-            # Snap to the nearest newline or space to avoid cutting words in half
-            split_idx = max(text.rfind("\n", start, end), text.rfind(" ", start, end))
-            if split_idx > start + (chunk_size // 2):
-                end = split_idx
-        chunk = text[start:end].strip()
-        if chunk:
-            chunks.append(chunk)
-        if end >= len(text):
-            break
-        start = end - overlap
-    return chunks
-
 def chunk_code(file_path: Path, category: str, chunk_size: int, overlap: int) -> List[Dict[str, Any]]:
     path = Path(file_path)
     ext = path.suffix.lower()

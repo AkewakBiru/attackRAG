@@ -78,7 +78,9 @@ All commands below assume you are inside `attackRAG/` (prefix with `PYTHONPATH=.
 
 ```bash
 PYTHONPATH=. uv run python src/ingest.py
-# Writes res/processed_chunks.json
+# Writes res/processed_chunks.json in a jsonl format
+
+python3 src/ingest.py --help # shows cli options that can be provided to control chunk size
 ```
 
 **Temporary Module 2 dev path** (parses all 55 files in `data/` across PDF, CISA KEV JSON, MISP JSON, Sigma/incident YAML, and HTML into `<= 400`-token chunks):
