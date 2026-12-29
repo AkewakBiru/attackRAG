@@ -1,7 +1,8 @@
 # Module 1 (Ingestion)
-pymupdf
+pymupdf>=2.0
 pyyaml
 beautifulsoup4
+langchain-text-splitters
 
 # Module 2 (Indexing & Hybrid Retrieval)
 faiss-cpu

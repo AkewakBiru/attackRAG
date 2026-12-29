@@ -1,272 +1,725 @@
-import os
+import sys
 import json
 import yaml
 import hashlib
 import re
+import argparse
 from pathlib import Path
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Optional
 
 import pymupdf  # pymupdf lib
 from bs4 import BeautifulSoup
 
+from langchain_text_splitters import RecursiveCharacterTextSplitter, RecursiveJsonSplitter,\
+    MarkdownHeaderTextSplitter, HTMLSemanticPreservingSplitter, Language
 
-def generate_chunk_id(source: str, index: int, text: str) -> str:
-    """Generates a deterministic chunk ID for reproducible evaluation logs."""
-    digest = hashlib.md5(f"{source}_{index}_{text[:64]}".encode("utf-8")).hexdigest()[:8]
-    return f"{Path(source).stem}_{index}_{digest}"
+CODE_EXTENSIONS = {
+    ".py", ".go", ".js", ".jsx", ".ts", ".tsx",
+    ".java", ".c", ".h", ".cc", ".cpp", ".hpp",
+    ".rs", ".rb", ".php", ".cs", ".swift", ".kt",
+    ".scala", ".sh", ".bash", ".sql", ".sol",
+    ".lua", ".pl", ".ex", ".exs", ".erl",
+    ".dart", ".vue", ".css",
+}
 
+# Candidate mapping: extension -> Language enum attribute name
+_EXT_TO_LANG_NAME = {
+    ".py": "PYTHON",
+    ".go": "GO",
+    ".js": "JS",
+    ".jsx": "JS",
+    ".ts": "TS",
+    ".tsx": "TS",
+    ".java": "JAVA",
+    ".c": "C",
+    ".h": "C",
+    ".cc": "CPP",
+    ".cpp": "CPP",
+    ".hpp": "CPP",
+    ".rs": "RUST",
+    ".rb": "RUBY",
+    ".php": "PHP",
+    ".cs": "CSHARP",
+    ".swift": "SWIFT",
+    ".kt": "KOTLIN",
+    ".scala": "SCALA",
+    ".sol": "SOL",
+    ".lua": "LUA",
+    ".pl": "PERL",
+    ".ex": "ELIXIR",
+    ".exs": "ELIXIR",
+    ".erl": "ERLANG",
+    ".vue": "HTML",
+    ".css": "HTML",
+    ".sh": "BASH",
+    ".bash": "BASH",
+    ".sql": "SQL",
+    ".dart": "DART",
+}
 
-def sliding_window_chunk(text: str, chunk_size: int = 800, overlap: int = 150) -> List[str]:
-    """Splits text by character length with overlap, respecting whitespace boundaries."""
-    text = text.strip()
-    if len(text) <= chunk_size:
-        return [text] if text else []
+# Keep only the Language enum members actually present in your installed version
+EXT_TO_LANGUAGE = {
+    ext: getattr(Language, lang_name)
+    for ext, lang_name in _EXT_TO_LANG_NAME.items()
+    if ext in CODE_EXTENSIONS and hasattr(Language, lang_name)
+}
 
-    chunks = []
-    start = 0
-    while start < len(text):
-        end = start + chunk_size
-        if end < len(text):
-            # Snap to the nearest newline or space to avoid cutting words in half
-            split_idx = max(text.rfind("\n", start, end), text.rfind(" ", start, end))
-            if split_idx > start + (chunk_size // 2):
-                end = split_idx
-        chunk = text[start:end].strip()
-        if chunk:
-            chunks.append(chunk)
-        if end >= len(text):
-            break
-        start = end - overlap
+def calculate_chunk_size(context_window: int, chunks_requested: int, prompt_overhead: int = 1200,
+    answer_reserve: int = 1500, chunk_overhead: int = 50, embedding_max_tokens: Optional[int] = None,
+    chars_per_token: float = 4.0) -> int:
+    if context_window <= 0:
+        raise ValueError("Context window must be positive.")
+    if chunks_requested <= 0:
+        raise ValueError("Chunks requested must be positive.")
+    if chars_per_token <= 0:
+        raise ValueError("chars_per_token must be positive.")
+
+    reserved = prompt_overhead + answer_reserve
+    available = context_window - reserved
+    if available <= 0:
+        raise ValueError("Prompt and answer reservations exceed context window.")
+
+    # Account for separators, metadata and formatting around chunks.
+    per_chunk_tokens = (available // chunks_requested) - chunk_overhead
+    if per_chunk_tokens <= 0:
+        raise ValueError("Not enough context remaining for the requested number of chunks.")
+    # Embedding model is an additional constraint.
+    if embedding_max_tokens is not None:
+        if embedding_max_tokens <= 0:
+            raise ValueError("Embedding limit must be positive.")
+        per_chunk_tokens = min(per_chunk_tokens, embedding_max_tokens)
+    return int(per_chunk_tokens * chars_per_token)
+
+def generate_chunk_id(source: str, text: str) -> str:
+    """Generates a deterministic 32-character chunk ID with a source prefix."""
+    digest = hashlib.md5(f"{source}_{text[:64]}".encode("utf-8")).hexdigest()[:8]
+    stem = Path(source).stem[:23].ljust(23, "_")
+    return f"{stem}_{digest}"
+
+def chunk_code(file_path: Path, category: str, chunk_size: int, overlap: int) -> List[Dict[str, Any]]:
+    path = Path(file_path)
+    ext = path.suffix.lower()
+    if ext not in CODE_EXTENSIONS:
+        raise ValueError(f"Unsupported code extension: {ext}")
+
+    code = path.read_text(encoding="utf-8", errors="replace")
+    if ext in EXT_TO_LANGUAGE:
+        lang = EXT_TO_LANGUAGE[ext]
+        splitter = RecursiveCharacterTextSplitter.from_language(
+            language=lang,
+            chunk_size=chunk_size,
+            chunk_overlap=overlap,
+        )
+        lang_label = lang.value
+    else:
+        # Fallback for extensions without a dedicated Language enum (e.g., .sh, .sql, .dart)
+        splitter = RecursiveCharacterTextSplitter(
+            chunk_size=chunk_size,
+            chunk_overlap=overlap,
+            separators=["\n\n", "\n", " ", ""],
+        )
+        lang_label = ext.lstrip(".")
+
+    chunks = splitter.create_documents(code)
+    final = [{"chunk_id": generate_chunk_id(file_path.name, idx, chunk.page_content),
+              "data": chunk.page_content, 
+              "metadata": {
+                "source_file": file_path.name,
+                "headers": chunk.metadata, 
+                "format": "code",
+                "language": lang_label, 
+                "attack_category": category
+            }} for idx, chunk in enumerate(chunks)]
+    return final
+
+def _parse_md(md :str, chunk_size: int, overlap: int) -> List[Dict[str, Any]]:
+    headers = [
+        ("#", "Header 1"),
+        ("##", "Header 2"),
+        ("###", "Header 3"),
+        ("####", "Header 4"),
+        ("#####", "Header 5"),
+        ("######", "Header 6"),
+    ]
+    # don't strip headers from the content, an alternative is to strip and later prepend the headers to the chunk
+    header_splitter = MarkdownHeaderTextSplitter(headers_to_split_on=headers, strip_headers=False)
+    sections = header_splitter.split_text(md)
+    splitter = RecursiveCharacterTextSplitter(
+        chunk_size=chunk_size,  # Max characters per chunk
+        chunk_overlap=overlap,  # Characters of overlap between chunks
+        length_function=len,
+    )
+    chunks = splitter.split_documents(sections)
     return chunks
 
+def parse_markdown(file_path: Path, category: str, chunk_size: int, overlap: int) -> List[Dict[str, Any]]:
+    md = file_path.read_text(encoding="utf-8", errors="ignore")
+    chunks = _parse_md(md, chunk_size, overlap)
+    final = [{
+                "chunk_id": generate_chunk_id(file_path.name, chunk.page_content),
+                "data": chunk.page_content, 
+                "metadata": {
+                    "source": file_path.name,
+                    "headers": chunk.metadata, 
+                    "format": "markdown", 
+                    "attack_category": category
+                }
+            } for idx, chunk in enumerate(chunks)]
+    return final
 
 # PDF Parser (Reports & Advisories: ENISA, Verizon DBIR, CISA)
-def parse_pdf(file_path: Path, attack_category: str) -> List[Dict[str, Any]]:
-    """Extracts text preserving multi-column reading order and tables using PyMuPDF."""
-    doc = fitz.open(file_path)
-    chunks = []
-    chunk_idx = 0
+def parse_pdf(file_path: Path, category: str, chunk_size: int, overlap: int) -> List[Dict[str, Any]]:
+    # open the pdf and convert it to markdown
+    doc = pymupdf.open(str(file_path))
+    md = doc.to_markdown()
 
-    for page_num, page in enumerate(doc, start=1):
-        page_text = page.get_text("text", sort=True)
-        
-        # Extract tables if present and append as Markdown-style rows
-        tables = page.find_tables()
-        if tables and tables.tables:
-            for t_idx, table in enumerate(tables.tables):
-                extracted = table.extract()
-                table_md = "\n".join(
-                    [" | ".join([str(cell or "").replace("\n", " ").strip() for cell in row]) for row in extracted]
-                )
-                page_text += f"\n\n[TABLE {t_idx + 1}]:\n{table_md}"
-
-        for text_chunk in sliding_window_chunk(page_text, chunk_size=1000, overlap=200):
-            chunks.append({
-                "chunk_id": generate_chunk_id(file_path.name, chunk_idx, text_chunk),
-                "text": text_chunk,
+    chunks = _parse_md(md, chunk_size, overlap)
+    final = [{
+                "chunk_id": generate_chunk_id(file_path.name, chunk.page_content),
+                "data": chunk.page_content, 
                 "metadata": {
-                    "source_file": file_path.name,
-                    "format": "pdf",
-                    "page": page_num,
-                    "attack_category": attack_category,
+                    "source": file_path.name,
+                    "headers": chunk.metadata, 
+                    "format": "pdf", 
+                    "attack_category": category
                 }
-            })
-            chunk_idx += 1
-    doc.close()
+            } for idx, chunk in enumerate(chunks)]
+    return final
+
+def _emit_chunks(content: str, base_meta: Dict[str, Any], path: Path, max_chunk_size: int, overlap: int = 100) -> List[Dict[str, Any]]:
+    content = content.strip()
+    if not content:
+        return []
+
+    if len(content) <= max_chunk_size:
+        return [{"chunk_id": generate_chunk_id(path.name, content), "data": content, "metadata": {**base_meta}}]
+    splitter = RecursiveCharacterTextSplitter(
+        chunk_size=max_chunk_size,
+        chunk_overlap=overlap,
+        separators=["\n\n", "\n", ". ", " ", ""],
+    )
+    out: List[Dict[str, Any]] = []
+    for sub_idx, sub_text in enumerate(splitter.split_text(content)):
+        meta = {**base_meta}
+        out.append({"chunk_id": generate_chunk_id(path.name, sub_text), "data": sub_text, "metadata": meta})
+    return out
+
+
+def chunk_json(file_path: Path,category: str,max_chunk_size: int = 1200,min_chunk_size: int = 200) -> List[Dict[str, Any]]:
+    data = json.loads(file_path.read_text(encoding="utf-8", errors="ignore"))
+
+    # 1. STIX 2.1 Bundle (MITRE ATT&CK, CISA STIX JSON)
+    if isinstance(data, dict) and data.get("type") == "bundle" and "objects" in data:
+        return _parse_stix_bundle(data, file_path, category)
+
+    # CISA Known Exploited Vulnerabilities (KEV) Catalog
+    if isinstance(data, dict) and "catalogVersion" in data and "vulnerabilities" in data:
+        return _parse_cisa_kev(data, file_path, category)
+
+    # 2. NVD CVE 2.0 Feed
+    if isinstance(data, dict) and "vulnerabilities" in data:
+        print("nvid")
+        return _parse_nvd_feed(data, file_path, category)
+
+    # 3. MISP Event JSON
+    if isinstance(data, dict) and "Event" in data and isinstance(data["Event"], dict):
+        return _parse_misp_event(data["Event"], file_path, category)
+
+    # 3. Fallback: generic JSON via RecursiveJsonSplitter
+    return _parse_generic_json(data, file_path, category, max_chunk_size, min_chunk_size)
+
+def _parse_cisa_kev(data: Dict[str, Any], path: Path, category: str, 
+                    chunk_size: int = 1200, overlap: int = 200) -> List[Dict[str, Any]]:
+    chunks: List[Dict[str, Any]] = []
+    catalog_version = data.get("catalogVersion", "")
+
+    for entry in data.get("vulnerabilities", []):
+        cve_id = entry.get("cveID", "UNKNOWN")
+        vendor = entry.get("vendorProject", "")
+        product = entry.get("product", "")
+        name = entry.get("vulnerabilityName", "")
+        desc = entry.get("shortDescription", "")
+        action = entry.get("requiredAction", "")
+        ransomware = entry.get("knownRansomwareCampaignUse", "Unknown")
+        cwes = entry.get("cwes", [])
+        notes = entry.get("notes", "")
+
+        lines = [
+            f"CISA KEV: {cve_id} — {name}",
+            f"Vendor/Product: {vendor} / {product}",
+            f"Date Added: {entry.get('dateAdded', '')} | Due Date: {entry.get('dueDate', '')}",
+            f"Known Ransomware Campaign Use: {ransomware}",
+        ]
+        if cwes:
+            lines.append(f"CWEs: {', '.join(cwes)}")
+        if desc:
+            lines.append(f"Description:\n{desc}")
+        if action:
+            lines.append(f"Required Action:\n{action}")
+        if notes:
+            lines.append(f"References:\n{notes}")
+
+        content = "\n".join(lines).strip()
+        meta: Dict[str, Any] = {
+            "source": str(path),
+            "format": "cisa_kev",
+            "attack_category": category,
+            "catalog_version": catalog_version,
+            "cve_id": cve_id,
+            "vendor": vendor,
+            "product": product,
+            "known_ransomware": ransomware,
+        }
+        if cwes:
+            meta["cwes"] = cwes
+        chunks.extend(
+            _emit_chunks(content, meta, path, max_chunk_size=chunk_size, overlap=overlap)
+        )
     return chunks
 
+def _parse_misp_event(event: Dict[str, Any], path: Path, category: str, 
+                      chunk_size: int = 1200, overlap: int = 200) -> List[Dict[str, Any]]:
+    threat_levels = {"1": "High", "2": "Medium", "3": "Low", "4": "Undefined"}
+    tags = [t.get("name", "") for t in event.get("Tag", []) if t.get("name")]
+    org_name = event.get("Orgc", {}).get("name", "Unknown")
 
-# JSON / STIX 2.1 Parser (MITRE ATT&CK / NVD CVE Feeds)
-def parse_json_stix(file_path: Path, attack_category: str) -> List[Dict[str, Any]]:
-    """Extracts STIX 2.1 objects or NVD CVE entries with rich metadata."""
-    with open(file_path, "r", encoding="utf-8") as f:
-        data = json.load(f)
+    lines = [
+        f"MISP Event: {event.get('info', 'Untitled')}",
+        f"Date: {event.get('date', 'Unknown')} | Threat Level: {threat_levels.get(str(event.get('threat_level_id')), 'Unknown')}",
+        f"Source Org: {org_name}",
+    ]
+    if tags:
+        lines.append(f"Tags: {', '.join(tags)}")
 
-    chunks = []
-    chunk_idx = 0
+    # Extract IOC Attributes if present
+    attributes = event.get("Attribute", [])
+    if attributes:
+        lines.append("\nIndicators / Attributes:")
+        for attr in attributes:
+            a_type = attr.get("type", "unknown")
+            a_cat = attr.get("category", "")
+            a_val = attr.get("value", "")
+            comment = f" ({attr['comment']})" if attr.get("comment") else ""
+            lines.append(f"- [{a_cat} | {a_type}] {a_val}{comment}")
 
-    # Case A: STIX 2.1 Bundle (MITRE ATT&CK)
-    if isinstance(data, dict) and "objects" in data:
-        for obj in data["objects"]:
-            obj_type = obj.get("type", "unknown")
-            if obj_type not in ("attack-pattern", "malware", "intrusion-set", "tool", "course-of-action", "indicator"):
-                continue
-
-            name = obj.get("name", "Unnamed")
-            desc = obj.get("description", "")
-            tactics = [
-                phase.get("phase_name")
-                for phase in obj.get("kill_chain_phases", [])
-                if phase.get("phase_name")
-            ]
-            ext_refs = obj.get("external_references", [])
-            mitre_id = next((r.get("external_id") for r in ext_refs if r.get("source_name") == "mitre-attack"), None)
-
-            text = f"STIX Type: {obj_type}\nName: {name}\nID: {mitre_id or 'N/A'}\nTactics: {', '.join(tactics)}\nDescription: {desc}"
-            for text_chunk in sliding_window_chunk(text, chunk_size=1200, overlap=150):
-                chunks.append({
-                    "chunk_id": generate_chunk_id(file_path.name, chunk_idx, text_chunk),
-                    "text": text_chunk,
-                    "metadata": {
-                        "source_file": file_path.name,
-                        "format": "stix_json",
-                        "stix_type": obj_type,
-                        "mitre_id": mitre_id or "",
-                        "tactic": ", ".join(tactics),
-                        "attack_category": attack_category,
-                    }
-                })
-                chunk_idx += 1
-
-    # Case B: NVD CVE JSON Feed (2.0 API format)
-    elif isinstance(data, dict) and "vulnerabilities" in data:
-        for item in data["vulnerabilities"]:
-            cve = item.get("cve", {})
-            cve_id = cve.get("id", "UNKNOWN")
-            descriptions = cve.get("descriptions", [])
-            desc_en = next((d.get("value") for d in descriptions if d.get("lang") == "en"), "")
-            
-            # Extract CVSS v3.1 score if available
-            metrics = cve.get("metrics", {})
-            cvss_score = None
-            if "cvssMetricV31" in metrics and metrics["cvssMetricV31"]:
-                cvss_score = metrics["cvssMetricV31"][0].get("cvssData", {}).get("baseScore")
-
-            text = f"CVE ID: {cve_id}\nCVSS v3.1: {cvss_score}\nDescription: {desc_en}"
-            chunks.append({
-                "chunk_id": generate_chunk_id(file_path.name, chunk_idx, text),
-                "text": text,
-                "metadata": {
-                    "source_file": file_path.name,
-                    "format": "nvd_json",
-                    "cve_id": cve_id,
-                    "cvss": str(cvss_score) if cvss_score is not None else "N/A",
-                    "attack_category": attack_category,
-                }
-            })
-            chunk_idx += 1
-    return chunks
+    content = "\n".join(lines).strip()
+    meta: Dict[str, Any] = {
+        # "id": generate_chunk_id(path.name, event.get("uuid") or content),
+        "source": str(path),
+        "format": "misp",
+        "attack_category": category,
+        "misp_uuid": event.get("uuid", ""),
+        "date": event.get("date", ""),
+        "threat_level": threat_levels.get(str(event.get("threat_level_id")), "Unknown"),
+        "org": org_name,
+        "tags": tags,
+    }
+    return _emit_chunks(content, meta, path, max_chunk_size=chunk_size, overlap=overlap)
 
 
-# YAML / Code Parser (Sigma Detection Rules & PoC Artifacts)
-def parse_yaml_rule(file_path: Path, attack_category: str) -> List[Dict[str, Any]]:
-    """Preserves Sigma YAML syntax boundaries by keeping complete rule documents intact."""
-    with open(file_path, "r", encoding="utf-8") as f:
-        raw_content = f.read()
+def _parse_stix_bundle(data: Dict[str, Any], path: Path, category: str, 
+                       chunk_size: int = 1200, overlap: int = 200) -> List[Dict[str, Any]]:
+    chunks: List[Dict[str, Any]] = []
+    # Skip noisy boilerplate types unless you specifically need them
+    skip_types = {"marking-definition", "relationship"}
 
-    chunks = []
-    # Support multi-document YAML files separated by '---'
-    for idx, doc in enumerate(yaml.safe_load_all(raw_content)):
-        if not isinstance(doc, dict):
+    for obj in data.get("objects", []):
+        stix_type = obj.get("type", "unknown")
+        if stix_type in skip_types:
             continue
-        title = doc.get("title", file_path.stem)
-        level = doc.get("level", "unknown")
-        tags = doc.get("tags", [])
-        # Re-serialize cleanly to preserve YAML structure & syntax boundaries
-        formatted_yaml = yaml.dump(doc, sort_keys=False)
 
-        chunks.append({
-            "chunk_id": generate_chunk_id(file_path.name, idx, formatted_yaml),
-            "text": f"Sigma Detection Rule: {title}\n```yaml\n{formatted_yaml}```",
+        stix_id = obj.get("id", "")
+        name = obj.get("name") or obj.get("pattern") or stix_id
+        description = obj.get("description", "")
+
+        # Extract MITRE ATT&CK ID (e.g., T1059.001) if present
+        external_refs = obj.get("external_references", [])
+        mitre_id = next(
+            (
+                ref.get("external_id")
+                for ref in external_refs
+                if ref.get("source_name") in {"mitre-attack", "capec"}
+                and ref.get("external_id")
+            ),
+            None,
+        )
+
+        # Build clean, embedding-friendly text
+        lines = [f"STIX Type: {stix_type}", f"Name: {name}"]
+        if mitre_id:
+            lines.append(f"External ID: {mitre_id}")
+        if obj.get("pattern"):
+            lines.append(f"Indicator Pattern: {obj['pattern']}")
+        if description:
+            lines.append(f"Description:\n{description}")
+        if obj.get("kill_chain_phases"):
+            phases = ", ".join(p.get("phase_name", "") for p in obj["kill_chain_phases"])
+            lines.append(f"Kill Chain Phases: {phases}")
+        if obj.get("x_mitre_platforms"):
+            lines.append(f"Platforms: {', '.join(obj['x_mitre_platforms'])}")
+
+        content = "\n".join(lines).strip()
+        meta: Dict[str, Any] = {
+            "source": str(path),
+            "format": "stix2.1",
+            "attack_category": category,
+            "stix_type": stix_type,
+            "stix_id": stix_id,
+        }
+        if mitre_id:
+            meta["mitre_id"] = mitre_id
+        chunks.extend(
+            _emit_chunks(content, meta, path, max_chunk_size=chunk_size, overlap=overlap)
+        )
+    return chunks
+
+
+def _parse_nvd_feed(data: Dict[str, Any], path: Path, category: str, 
+                       chunk_size: int = 1200, overlap: int = 200) -> List[Dict[str, Any]]:
+    chunks: List[Dict[str, Any]] = []
+
+    for entry in data.get("vulnerabilities", []):
+        cve = entry.get("cve", {})
+        cve_id = cve.get("id", "UNKNOWN")
+
+        # Grab English description
+        descriptions = cve.get("descriptions", [])
+        desc = next((d.get("value", "") for d in descriptions if d.get("lang") == "en"),"")
+
+        # Extract CVSS v3.1 (fallback to v3.0 / v2)
+        metrics = cve.get("metrics", {})
+        cvss_score = None
+        severity = None
+        vector = None
+        for key in ("cvssMetricV31", "cvssMetricV30", "cvssMetricV2"):
+            metric_list = metrics.get(key)
+            if metric_list:
+                cvss_data = metric_list[0].get("cvssData", {})
+                cvss_score = cvss_data.get("baseScore")
+                severity = cvss_data.get("baseSeverity") or metric_list[0].get("baseSeverity")
+                vector = cvss_data.get("vectorString")
+                break
+
+        # Extract CWE IDs
+        cwes = []
+        for weakness in cve.get("weaknesses", []):
+            for wd in weakness.get("description", []):
+                if wd.get("lang") == "en" and wd.get("value"):
+                    cwes.append(wd["value"])
+
+        # Top reference URLs (capped so references don't bloat the chunk)
+        refs = [r.get("url") for r in cve.get("references", [])[:5] if r.get("url")]
+
+        lines = [f"CVE ID: {cve_id}"]
+        if cvss_score is not None:
+            lines.append(f"CVSS: {cvss_score} ({severity}) | Vector: {vector}")
+        if cwes:
+            lines.append(f"CWEs: {', '.join(cwes)}")
+        if desc:
+            lines.append(f"Description:\n{desc}")
+        if refs:
+            lines.append("References:\n" + "\n".join(f"- {u}" for u in refs))
+
+        content = "\n".join(lines).strip()
+        meta: Dict[str, Any] = {
+            "source": str(path),
+            "format": "nvd_cve",
+            "attack_category": category,
+            "cve_id": cve_id,
+        }
+        if cvss_score is not None:
+            meta["cvss_score"] = cvss_score
+        if severity:
+            meta["severity"] = severity
+        if cwes:
+            meta["cwes"] = cwes
+
+        chunks.extend(
+            _emit_chunks(content, meta, path, max_chunk_size=chunk_size, overlap=overlap)
+        )
+    return chunks
+
+
+def _parse_generic_json(data: Any, path: Path, category: str, max_chunk_size: int, min_chunk_size: int) -> List[Dict[str, Any]]:
+    splitter = RecursiveJsonSplitter(max_chunk_size=max_chunk_size, min_chunk_size=min_chunk_size)
+    chunks: List[Dict[str, Any]] = []
+    items = data if isinstance(data, list) else [data]
+
+    for item_idx, item in enumerate(items):
+        sub_chunks = (
+            splitter.split_json(json_data=item, convert_lists=True)
+            if isinstance(item, dict)
+            else [item]
+        )
+        for _, chunk_obj in enumerate(sub_chunks):
+            content = json.dumps(chunk_obj, indent=2, ensure_ascii=False)
+            chunks.append({
+                "chunk_id": generate_chunk_id(path.name, content),
+                "data": content,
+                "metadata": {
+                    "source": str(path),
+                    "format": "json",
+                    "attack_category": category,
+                    "item_index": item_idx,
+                },
+            })
+    return chunks
+
+def parse_yaml_file(file_path: Path, category: str, chunk_size: int, overlap: int) -> List[Dict[str, Any]]:
+    raw = file_path.read_text(encoding="utf-8", errors="ignore")
+
+    # Use safe_load_all to handle multi-document YAML files separated by ---
+    docs_raw = list(yaml.safe_load_all(raw))
+    fallback_splitter = RecursiveCharacterTextSplitter(
+        chunk_size=chunk_size,
+        chunk_overlap=overlap,
+        separators=["\n\n", "\n", " ", ""],
+    )
+
+    chunks = []
+    for doc_idx, data in enumerate(docs_raw):
+        if data is None:
+            continue
+        base_meta = {
+            "source": str(file_path),
+            "format": "yaml",
+            "attack_category": category,
+            "yaml_doc_index": doc_idx,
+        }
+
+        # Top-level dictionary (most config/legend/rule YAML files)
+        """
+            advisory_metadata:
+                id: "AA26-TEST-001"
+                severity: "CRITICAL"
+        """
+        if isinstance(data, dict):
+            for key, value in data.items():
+                section_yaml = yaml.safe_dump({key: value}, sort_keys=False, allow_unicode=True).strip()
+                meta = {**base_meta, "top_level_key": str(key)}
+                if len(section_yaml) <= chunk_size:
+                    chunks.append({"chunk_id": generate_chunk_id(file_path.name, section_yaml), 
+                                    "data": section_yaml, "metadata": meta})
+                else:
+                    # If one key's subtree is oversized, split it while keeping key context
+                    for sub_text in fallback_splitter.split_text(section_yaml):
+                        meta = {**base_meta, "top_level_key": str(key)}
+                        chunks.append({"chunk_id": generate_chunk_id(file_path.name, sub_text), 
+                                       "data": sub_text, "metadata": meta})
+        # Top-level list (e.g., a list of attack types or entries)
+            """
+            - indicator_type: "md5"
+                value: "c5d712f82d5d37bb284acd4468ab3533"
+            - indicator_type: "email"
+                value: "rsahelp@protonmail.com"
+            """
+        elif isinstance(data, list):
+            for item_idx, item in enumerate(data):
+                item_yaml = yaml.safe_dump(item, sort_keys=False, allow_unicode=True).strip()
+                meta = {**base_meta, "item_index": item_idx}
+                if len(item_yaml) <= chunk_size:
+                    chunks.append({"chunk_id": generate_chunk_id(file_path.name, section_yaml), 
+                                "data": section_yaml, "metadata": meta})
+                else:
+                    for sub_text in fallback_splitter.split_text(section_yaml):
+                        meta = {**base_meta, "item_index": item_idx}
+                        chunks.append({"chunk_id": generate_chunk_id(file_path.name, sub_text), 
+                                       "data": sub_text, "metadata": meta})
+        # Scalar / unusual YAML root (not list or dict)
+        else:
+            chunks.append({"chunk_id": generate_chunk_id(file_path.name, str(data)), 
+                           "data": str(data), "metadata": base_meta})
+    return chunks
+
+def parse_html(file_path: Path, category: str, chunk_size: int, overlap: int) -> List[Dict[str, Any]]:
+    text = file_path.read_text(encoding="utf-8", errors="ignore")
+    # splits using semantic boundaries defined (in this case h1 and h2)
+    # if a single chunk contains chars > `max_chunk_size`, it will be split recursively until it fits within the chunk size
+    semantic_splitter = HTMLSemanticPreservingSplitter(
+        headers_to_split_on=[
+            ("h1", "h1"),
+            ("h2", "h2"),
+            # ("h3", "h3"),
+        ],
+        preserve_links=True, # links will be converted to .md format and preserved
+        max_chunk_size=chunk_size,
+        chunk_overlap=overlap,
+        elements_to_preserve=["table", "ul", "ol", "pre", "code"],
+        denylist_tags=["script", "style", "head", "nav", "footer", "aside", "noscript"], # strip unwanted tags (noise)
+    )
+    chunks = semantic_splitter.split_text(text)
+    final = [{
+            "chunk_id": generate_chunk_id(file_path.name, chunk.page_content),
+            "data": chunk.page_content, 
             "metadata": {
                 "source_file": file_path.name,
-                "format": "yaml",
-                "title": title,
-                "severity": level,
-                "tags": ", ".join(tags),
-                "attack_category": attack_category,
+                "headers": chunk.metadata, 
+                "format": "html", 
+                "attack_category": category
             }
-        })
-    return chunks
+        } for idx, chunk in enumerate(chunks)]
+    return final
 
 
-# Markdown / HTML Parser
-def parse_markdown_or_html(file_path: Path, attack_category: str) -> List[Dict[str, Any]]:
-    """Chunks DFIR write-ups by section header hierarchy."""
-    with open(file_path, "r", encoding="utf-8") as f:
-        content = f.read()
-
-    if file_path.suffix.lower() in (".html", ".htm"):
-        soup = BeautifulSoup(content, "html.parser")
-        for tag in soup(["script", "style", "nav", "footer"]):
-            tag.decompose()
-        # Convert HTML headers into Markdown-style '#' markers for unified splitting
-        for h_level in range(1, 5):
-            for header in soup.find_all(f"h{h_level}"):
-                header.replace_with(f"\n{'#' * h_level} {header.get_text(strip=True)}\n")
-        content = soup.get_text(separator="\n")
-
-    # Split on Markdown headers (#, ##, ###, ####)
-    sections = re.split(r"(?m)^(#{1,4}\s+.+)$", content)
-    chunks = []
-    chunk_idx = 0
-    current_header = "Introduction"
-
-    i = 0
-    while i < len(sections):
-        part = sections[i].strip()
-        if not part:
-            i += 1
-            continue
-        if re.match(r"^#{1,4}\s+", part):
-            current_header = part.lstrip("#").strip()
-            i += 1
-            continue
-
-        # Attach section header to every sub-chunk for context retention
-        for sub_chunk in sliding_window_chunk(part, chunk_size=900, overlap=150):
-            full_text = f"Section: {current_header}\n{sub_chunk}"
-            chunks.append({
-                "chunk_id": generate_chunk_id(file_path.name, chunk_idx, full_text),
-                "text": full_text,
-                "metadata": {
-                    "source_file": file_path.name,
-                    "format": file_path.suffix.lstrip(".").lower(),
-                    "section_header": current_header,
-                    "attack_category": attack_category,
-                }
-            })
-            chunk_idx += 1
-        i += 1
-    return chunks
-
-
-# Main Ingestion Pipeline
-def ingest_directory(data_dir: str = "data", output_path: str = "res/processed_chunks.json") -> List[Dict[str, Any]]:
-    """Walks data_dir, infers attack category from subfolder name, and saves normalized chunks."""
-    all_chunks: List[Dict[str, Any]] = []
+# reads data by walking through the `data_dir` and writes the result of chunking in a jsonl format
+def ingest_directory(data_dir, output_path, chunk_size, overlap):
     root = Path(data_dir)
-
+    output = Path(output_path)
+    count = 0
     if not root.exists():
         raise FileNotFoundError(f"Data directory '{data_dir}' does not exist.")
 
-    for file_path in sorted(root.rglob("*")):
-        if not file_path.is_file():
-            continue
-        # Infer attack category from immediate parent folder name (e.g., data/02_ransomware/report.pdf)
-        category = file_path.parent.name if file_path.parent != root else "general"
-        ext = file_path.suffix.lower()
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with output.open("w", encoding="utf-8") as f:
+        for file_path in sorted(root.rglob("*")):
+            if not file_path.is_file():
+                continue
 
-        try:
-            if ext == ".pdf":
-                all_chunks.extend(parse_pdf(file_path, category))
-            elif ext == ".json":
-                all_chunks.extend(parse_json_stix(file_path, category))
-            elif ext in (".yaml", ".yml"):
-                all_chunks.extend(parse_yaml_rule(file_path, category))
-            elif ext in (".md", ".markdown", ".html", ".htm"):
-                all_chunks.extend(parse_markdown_or_html(file_path, category))
-        except Exception as e:
-            print(f"[ERROR] Failed to parse {file_path}: {e}")
+            category = file_path.parent.name if file_path.parent != root else "general"
+            ext = file_path.suffix.lower()
+            try:
+                if ext == ".pdf":
+                    parsed = parse_pdf(file_path, category, chunk_size, overlap)
+                elif ext == ".json":
+                    parsed = chunk_json(file_path, category, chunk_size, overlap)
+                elif ext in (".yaml", ".yml"):
+                    parsed = parse_yaml_file(file_path, category, chunk_size, overlap)
+                elif ext in (".md", ".markdown"):
+                    parsed = parse_markdown(file_path, category, chunk_size, overlap)
+                elif ext in (".html", ".htm"):
+                    parsed = parse_html(file_path, category, chunk_size, overlap)
+                elif ext in CODE_EXTENSIONS:
+                    parsed = chunk_code(file_path, category, chunk_size, overlap)
+                else:
+                    continue
+                for chunk in parsed:
+                    f.write(json.dumps(chunk, ensure_ascii=False) + "\n")
+                    count += 1
+                print(f"[OK] {file_path}: {len(parsed)} chunks")
+            except Exception as exc:
+                print(f"[ERROR] {file_path}: {exc}", file=sys.stderr)
+    print(f"\n[DONE] Ingested {count} chunks -> {output}")
 
-    os.makedirs(Path(output_path).parent, exist_ok=True)
-    with open(output_path, "w", encoding="utf-8") as f:
-        json.dump(all_chunks, f, indent=2, ensure_ascii=False)
 
-    print(f"[DONE] Ingested {len(all_chunks)} chunks -> {output_path}")
-    return all_chunks
+def build_arg_parser():
+    parser = argparse.ArgumentParser(description="RAG knowledge-base ingestion and chunking.")
+    parser.add_argument(
+        "--data-dir",
+        default="./data",
+        help="Input directory."
+    )
+    parser.add_argument(
+        "--output",
+        default="./res/processed_chunks.json",
+        help="Output JSON file."
+    )
+    parser.add_argument(
+        "--context-window",
+        type=int,
+        default=8192,
+        help="Final LLM context window in tokens."
+    )
+    parser.add_argument(
+        "--chunks-requested",
+        type=int,
+        default=5,
+        help="Number of chunks retrieved for each RAG query."
+    )
+    parser.add_argument(
+        "--prompt-overhead",
+        type=int,
+        default=1200,
+        help="Tokens reserved for instructions and query."
+    )
+    parser.add_argument(
+        "--answer-reserve",
+        type=int,
+        default=1500,
+        help="Tokens reserved for the final LLM response."
+    )
+    parser.add_argument(
+        "--chunk-overhead",
+        type=int,
+        default=50,
+        help="Estimated tokens per retrieved chunk for metadata/separators."
+    )
+    parser.add_argument(
+        "--embedding-max-tokens",
+        type=int,
+        default=None,
+        help="Embedding model maximum input tokens."
+    )
+    parser.add_argument(
+        "--chars-per-token",
+        type=float,
+        default=4.0,
+        help="Approximate characters per token."
+    )
+    parser.add_argument(
+        "--overlap",
+        type=float,
+        default=0.12,
+        help="Overlap ratio relative to chunk size."
+    )
+    parser.add_argument(
+        "--chunk-size",
+        type=int,
+        default=None,
+        help="Manually override calculated chunk size (characters)."
+    )
+    parser.add_argument(
+        "--overlap-chars",
+        type=int,
+        default=None,
+        help="Manually override calculated overlap (characters)."
+    )
+    return parser
+
+
+def main():
+    parser = build_arg_parser()
+    args = parser.parse_args()
+    if not 0 <= args.overlap < 1:
+        parser.error("--overlap must be between 0 and 1.")
+    try:
+        calculated_size = calculate_chunk_size(
+            context_window=args.context_window,
+            chunks_requested=args.chunks_requested,
+            prompt_overhead=args.prompt_overhead,
+            answer_reserve=args.answer_reserve,
+            chunk_overhead=args.chunk_overhead,
+            embedding_max_tokens=args.embedding_max_tokens,
+            chars_per_token=args.chars_per_token,
+        )
+        chunk_size = (args.chunk_size if args.chunk_size is not None else calculated_size)
+        overlap = (args.overlap_chars if args.overlap_chars is not None else int(chunk_size * args.overlap))
+        if chunk_size <= 0:
+            raise ValueError("Chunk size must be positive.")
+        if overlap < 0 or overlap >= chunk_size:
+            raise ValueError("Overlap must be smaller than chunk size.")
+    except ValueError as exc:
+        parser.error(str(exc))
+
+    print("\n========== RAG CHUNK CONFIGURATION ==========")
+    print(f"LLM context window:       {args.context_window}")
+    print(f"Retrieved chunks:         {args.chunks_requested}")
+    print(f"Prompt overhead:          {args.prompt_overhead}")
+    print(f"Answer reserve:           {args.answer_reserve}")
+    print(f"Chunk overhead:           {args.chunk_overhead}")
+    print(f"Embedding token limit:    {args.embedding_max_tokens}")
+    print(f"Characters per token:     {args.chars_per_token}")
+    print(f"Calculated chunk size:    {calculated_size} chars")
+    print(f"Final chunk size:         {chunk_size} chars")
+    print(f"Overlap:                  {overlap} chars")
+    print("==============================================\n")
+    
+    ingest_directory(
+        data_dir=args.data_dir,
+        output_path=args.output,
+        chunk_size=chunk_size,
+        overlap=overlap,
+    )
 
 
 if __name__ == "__main__":
-    # ingest_directory(data_dir="./data", output_path="./res/processed_chunks.json")
-    ingest_directory()
+    main()
