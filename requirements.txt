@@ -1,5 +1,6 @@
 # Module 1 (Ingestion)
 pymupdf>=2.0
+rapidocr>=3.10,<4
 pyyaml
 beautifulsoup4
 langchain-text-splitters

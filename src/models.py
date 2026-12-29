@@ -1,6 +1,6 @@
 """Shared data contracts between AttackRAG pipeline modules.
 
-Member 1 (src/ingest.py) produces JSON arrays of chunk dicts (`res/processed_chunks.json`).
+Member 1 (src/ingest.py) writes JSONL to `res/processed_chunks.json`.
 Member 2 (src/indexer.py, src/retriever.py) indexes `Chunk` objects and returns `SearchResult`.
 Member 3 (src/guardrails.py) and Member 4 (src/evaluate.py, main.py) consume `SearchResult`.
 """
@@ -11,6 +11,8 @@ import json
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
+
+DEFAULT_CHUNKS_PATH = "res/processed_chunks.json"
 
 
 @dataclass
@@ -26,10 +28,20 @@ class Chunk:
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> Chunk:
+        metadata = dict(data.get("metadata", {}))
+        if not metadata.get("source_file") and metadata.get("source"):
+            metadata["source_file"] = Path(metadata["source"]).name
+        headers = metadata.get("headers")
+        if isinstance(headers, dict) and not metadata.get("section_header"):
+            for level in range(6, 0, -1):
+                header = headers.get(f"Header {level}") or headers.get(f"h{level}")
+                if header:
+                    metadata["section_header"] = header
+                    break
         return cls(
             chunk_id=str(data["chunk_id"]),
-            text=str(data["text"]),
-            metadata=dict(data.get("metadata", {})),
+            text=str(data["text"] if "text" in data else data["data"]),
+            metadata=metadata,
         )
 
 
@@ -80,7 +92,7 @@ class SearchResult:
 
 
 def save_chunks_json(chunks: list[Chunk], path: str | Path) -> None:
-    """Persist chunks as a standard JSON array (matching Member 1's format)."""
+    """Persist chunks as a standard JSON array."""
     out = Path(path)
     out.parent.mkdir(parents=True, exist_ok=True)
     payload = [c.to_dict() for c in chunks]
@@ -113,14 +125,10 @@ def load_chunks(path: str | Path) -> list[Chunk]:
     if not src.exists():
         raise FileNotFoundError(f"Chunk file not found: {src}")
 
-    raw = src.read_text(encoding="utf-8").strip()
-    if not raw:
-        return []
-
-    if raw.startswith("["):
-        items = json.loads(raw)
-        if not isinstance(items, list):
-            raise ValueError(f"Expected JSON list of chunks in {src}")
-        return [Chunk.from_dict(item) for item in items]
+    with src.open(encoding="utf-8") as fh:
+        first = next((line.lstrip() for line in fh if line.strip()), "")
+        if first.startswith("["):
+            fh.seek(0)
+            return [Chunk.from_dict(item) for item in json.load(fh)]
 
     return load_chunks_jsonl(src)

@@ -4,7 +4,10 @@ import yaml
 import hashlib
 import re
 import argparse
+from collections import Counter
+from dataclasses import dataclass
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from typing import List, Dict, Any, Optional
 
 import pymupdf  # pymupdf lib
@@ -12,6 +15,11 @@ from bs4 import BeautifulSoup
 
 from langchain_text_splitters import RecursiveCharacterTextSplitter, RecursiveJsonSplitter,\
     MarkdownHeaderTextSplitter, HTMLSemanticPreservingSplitter, Language
+
+DEFAULT_CHUNKS_PATH = "res/processed_chunks.json"
+DEFAULT_CONTEXT_WINDOW = 8192
+DEFAULT_CHUNKS_REQUESTED = 5
+DEFAULT_OVERLAP_RATIO = 0.12
 
 CODE_EXTENSIONS = {
     ".py", ".go", ".js", ".jsx", ".ts", ".tsx",
@@ -120,8 +128,8 @@ def chunk_code(file_path: Path, category: str, chunk_size: int, overlap: int) ->
         )
         lang_label = ext.lstrip(".")
 
-    chunks = splitter.create_documents(code)
-    final = [{"chunk_id": generate_chunk_id(file_path.name, idx, chunk.page_content),
+    chunks = splitter.create_documents([code])
+    final = [{"chunk_id": generate_chunk_id(file_path.name, chunk.page_content),
               "data": chunk.page_content, 
               "metadata": {
                 "source_file": file_path.name,
@@ -170,8 +178,8 @@ def parse_markdown(file_path: Path, category: str, chunk_size: int, overlap: int
 # PDF Parser (Reports & Advisories: ENISA, Verizon DBIR, CISA)
 def parse_pdf(file_path: Path, category: str, chunk_size: int, overlap: int) -> List[Dict[str, Any]]:
     # open the pdf and convert it to markdown
-    doc = pymupdf.open(str(file_path))
-    md = doc.to_markdown()
+    with pymupdf.open(str(file_path)) as doc:
+        md = doc.to_markdown()
 
     chunks = _parse_md(md, chunk_size, overlap)
     final = [{
@@ -205,28 +213,27 @@ def _emit_chunks(content: str, base_meta: Dict[str, Any], path: Path, max_chunk_
     return out
 
 
-def chunk_json(file_path: Path,category: str,max_chunk_size: int = 1200,min_chunk_size: int = 200) -> List[Dict[str, Any]]:
+def chunk_json(file_path: Path, category: str, max_chunk_size: int = 1200, overlap: int = 200) -> List[Dict[str, Any]]:
     data = json.loads(file_path.read_text(encoding="utf-8", errors="ignore"))
 
     # 1. STIX 2.1 Bundle (MITRE ATT&CK, CISA STIX JSON)
     if isinstance(data, dict) and data.get("type") == "bundle" and "objects" in data:
-        return _parse_stix_bundle(data, file_path, category)
+        return _parse_stix_bundle(data, file_path, category, max_chunk_size, overlap)
 
     # CISA Known Exploited Vulnerabilities (KEV) Catalog
     if isinstance(data, dict) and "catalogVersion" in data and "vulnerabilities" in data:
-        return _parse_cisa_kev(data, file_path, category)
+        return _parse_cisa_kev(data, file_path, category, max_chunk_size, overlap)
 
     # 2. NVD CVE 2.0 Feed
     if isinstance(data, dict) and "vulnerabilities" in data:
-        print("nvid")
-        return _parse_nvd_feed(data, file_path, category)
+        return _parse_nvd_feed(data, file_path, category, max_chunk_size, overlap)
 
     # 3. MISP Event JSON
     if isinstance(data, dict) and "Event" in data and isinstance(data["Event"], dict):
-        return _parse_misp_event(data["Event"], file_path, category)
+        return _parse_misp_event(data["Event"], file_path, category, max_chunk_size, overlap)
 
     # 3. Fallback: generic JSON via RecursiveJsonSplitter
-    return _parse_generic_json(data, file_path, category, max_chunk_size, min_chunk_size)
+    return _parse_generic_json(data, file_path, category, max_chunk_size, min(200, max_chunk_size))
 
 def _parse_cisa_kev(data: Dict[str, Any], path: Path, category: str, 
                     chunk_size: int = 1200, overlap: int = 200) -> List[Dict[str, Any]]:
@@ -518,8 +525,8 @@ def parse_yaml_file(file_path: Path, category: str, chunk_size: int, overlap: in
                 item_yaml = yaml.safe_dump(item, sort_keys=False, allow_unicode=True).strip()
                 meta = {**base_meta, "item_index": item_idx}
                 if len(item_yaml) <= chunk_size:
-                    chunks.append({"chunk_id": generate_chunk_id(file_path.name, section_yaml), 
-                                "data": section_yaml, "metadata": meta})
+                    chunks.append({"chunk_id": generate_chunk_id(file_path.name, item_yaml),
+                                "data": item_yaml, "metadata": meta})
                 else:
                     for sub_text in fallback_splitter.split_text(section_yaml):
                         meta = {**base_meta, "item_index": item_idx}
@@ -561,44 +568,83 @@ def parse_html(file_path: Path, category: str, chunk_size: int, overlap: int) ->
     return final
 
 
-# reads data by walking through the `data_dir` and writes the result of chunking in a jsonl format
-def ingest_directory(data_dir, output_path, chunk_size, overlap):
+@dataclass(frozen=True)
+class IngestResult:
+    count: int
+    errors: tuple[str, ...]
+    empty_files: tuple[str, ...]
+
+
+def ingest_directory(data_dir, output_path, chunk_size, overlap, *, include_pdfs=True) -> IngestResult:
     root = Path(data_dir)
     output = Path(output_path)
+    output_resolved = output.resolve()
     count = 0
-    if not root.exists():
-        raise FileNotFoundError(f"Data directory '{data_dir}' does not exist.")
+    errors = []
+    empty_files = []
+    id_counts: Counter[str] = Counter()
+    if not root.is_dir():
+        raise FileNotFoundError(f"Data directory '{data_dir}' does not exist or is not a directory.")
+    if chunk_size <= 0 or not 0 <= overlap < chunk_size:
+        raise ValueError("Chunk size must be positive and overlap must be smaller than chunk size.")
 
     output.parent.mkdir(parents=True, exist_ok=True)
-    with output.open("w", encoding="utf-8") as f:
-        for file_path in sorted(root.rglob("*")):
-            if not file_path.is_file():
-                continue
-
-            category = file_path.parent.name if file_path.parent != root else "general"
-            ext = file_path.suffix.lower()
-            try:
-                if ext == ".pdf":
-                    parsed = parse_pdf(file_path, category, chunk_size, overlap)
-                elif ext == ".json":
-                    parsed = chunk_json(file_path, category, chunk_size, overlap)
-                elif ext in (".yaml", ".yml"):
-                    parsed = parse_yaml_file(file_path, category, chunk_size, overlap)
-                elif ext in (".md", ".markdown"):
-                    parsed = parse_markdown(file_path, category, chunk_size, overlap)
-                elif ext in (".html", ".htm"):
-                    parsed = parse_html(file_path, category, chunk_size, overlap)
-                elif ext in CODE_EXTENSIONS:
-                    parsed = chunk_code(file_path, category, chunk_size, overlap)
-                else:
+    with NamedTemporaryFile(
+        mode="w", encoding="utf-8", dir=output.parent, suffix=".tmp", delete=False
+    ) as f:
+        pending = Path(f.name)
+        try:
+            for file_path in sorted(root.rglob("*")):
+                if (
+                    not file_path.is_file()
+                    or file_path.resolve() == output_resolved
+                    or (file_path.suffix.lower() == ".json" and file_path.name.startswith("benchmark_"))
+                ):
                     continue
+
+                category = file_path.parent.name if file_path.parent != root else "general"
+                ext = file_path.suffix.lower()
+                try:
+                    if ext == ".pdf" and include_pdfs:
+                        parsed = parse_pdf(file_path, category, chunk_size, overlap)
+                    elif ext == ".json":
+                        parsed = chunk_json(file_path, category, chunk_size, overlap)
+                    elif ext in (".yaml", ".yml"):
+                        parsed = parse_yaml_file(file_path, category, chunk_size, overlap)
+                    elif ext in (".md", ".markdown"):
+                        parsed = parse_markdown(file_path, category, chunk_size, overlap)
+                    elif ext in (".html", ".htm"):
+                        parsed = parse_html(file_path, category, chunk_size, overlap)
+                    elif ext in CODE_EXTENSIONS:
+                        parsed = chunk_code(file_path, category, chunk_size, overlap)
+                    else:
+                        continue
+                except Exception as exc:
+                    message = f"{file_path}: {exc}"
+                    errors.append(message)
+                    print(f"[ERROR] {message}", file=sys.stderr)
+                    continue
+                if not parsed:
+                    empty_files.append(str(file_path))
+                    print(f"[WARNING] {file_path}: no chunks produced.", file=sys.stderr)
                 for chunk in parsed:
+                    chunk_id = chunk["chunk_id"]
+                    id_counts[chunk_id] += 1
+                    if id_counts[chunk_id] > 1:
+                        chunk["chunk_id"] = f"{chunk_id}#{id_counts[chunk_id]}"
                     f.write(json.dumps(chunk, ensure_ascii=False) + "\n")
                     count += 1
                 print(f"[OK] {file_path}: {len(parsed)} chunks")
-            except Exception as exc:
-                print(f"[ERROR] {file_path}: {exc}", file=sys.stderr)
-    print(f"\n[DONE] Ingested {count} chunks -> {output}")
+            f.close()
+            if count:
+                pending.replace(output)
+                print(f"\n[DONE] Ingested {count} chunks -> {output}")
+            else:
+                print(f"\n[WARNING] No chunks produced; {output} was not changed.", file=sys.stderr)
+        finally:
+            f.close()
+            pending.unlink(missing_ok=True)
+    return IngestResult(count, tuple(errors), tuple(empty_files))
 
 
 def build_arg_parser():
@@ -610,19 +656,19 @@ def build_arg_parser():
     )
     parser.add_argument(
         "--output",
-        default="./res/processed_chunks.json",
-        help="Output JSON file."
+        default=DEFAULT_CHUNKS_PATH,
+        help="Output JSONL file (the default retains its historical .json name)."
     )
     parser.add_argument(
         "--context-window",
         type=int,
-        default=8192,
+        default=DEFAULT_CONTEXT_WINDOW,
         help="Final LLM context window in tokens."
     )
     parser.add_argument(
         "--chunks-requested",
         type=int,
-        default=5,
+        default=DEFAULT_CHUNKS_REQUESTED,
         help="Number of chunks retrieved for each RAG query."
     )
     parser.add_argument(
@@ -658,7 +704,7 @@ def build_arg_parser():
     parser.add_argument(
         "--overlap",
         type=float,
-        default=0.12,
+        default=DEFAULT_OVERLAP_RATIO,
         help="Overlap ratio relative to chunk size."
     )
     parser.add_argument(
@@ -673,6 +719,7 @@ def build_arg_parser():
         default=None,
         help="Manually override calculated overlap (characters)."
     )
+    parser.add_argument("--skip-pdfs", action="store_true", help="Do not parse PDF files.")
     return parser
 
 
@@ -713,12 +760,15 @@ def main():
     print(f"Overlap:                  {overlap} chars")
     print("==============================================\n")
     
-    ingest_directory(
+    result = ingest_directory(
         data_dir=args.data_dir,
         output_path=args.output,
         chunk_size=chunk_size,
         overlap=overlap,
+        include_pdfs=not args.skip_pdfs,
     )
+    if not result.count or result.errors:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

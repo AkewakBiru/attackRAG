@@ -13,6 +13,7 @@ import pytest
 
 from src.embedder import OllamaEmbedder, format_passage, format_query
 from src.indexer import AttackRAGIndexer, IndexConfig, rebuild_vector_index
+from src.ingest import ingest_directory
 from src.models import Chunk, load_chunks, save_chunks_json, save_chunks_jsonl
 from src.retriever import AttackRAGRetriever, RetrieverConfig, reciprocal_rank_fusion
 from src.tokenizer import tokenize_cti
@@ -134,8 +135,79 @@ def test_load_chunks_reads_member1_json_and_jsonl(tmp_path: Path) -> None:
     loaded_json = load_chunks(json_path)
     loaded_jsonl = load_chunks(jsonl_path)
 
-    assert [c.chunk_id for c in loaded_json] == [c.chunk_id for c in chunks]
-    assert [c.chunk_id for c in loaded_jsonl] == [c.chunk_id for c in chunks]
+    assert loaded_json == loaded_jsonl == chunks
+
+
+def test_production_ingest_to_index_and_search(tmp_path: Path) -> None:
+    from scripts.benchmark_retrieval import _cache_matches
+
+    data = tmp_path / "data"
+    category = data / "06_ddos_botnets"
+    category.mkdir(parents=True)
+    (category / "response.md").write_text(
+        "# Network availability\n\n## Response\n\nContact the upstream provider during a traffic flood.",
+        encoding="utf-8",
+    )
+    (category / "checklist.yaml").write_text("- Review alerts\n- Notify provider\n", encoding="utf-8")
+    (category / "sample.py").write_text("print('report ready')\n", encoding="utf-8")
+    (category / "benchmark_old.json").write_text('{"ignored": true}', encoding="utf-8")
+    out = data / "processed_chunks.json"
+    out.write_text('{"previous_output": true}', encoding="utf-8")
+
+    result = ingest_directory(data, out, chunk_size=800, overlap=80)
+    assert not result.errors
+    assert result.count == 4
+    chunks = load_chunks(out)
+    assert len(chunks) == result.count
+    assert {chunk.metadata["source_file"] for chunk in chunks} == {"response.md", "checklist.yaml", "sample.py"}
+    assert [c.text for c in chunks if c.metadata["format"] == "code"] == ["print('report ready')"]
+    assert all(c.metadata["attack_category"] == category.name for c in chunks)
+
+    embedder = _FakeEmbedder()
+    index = tmp_path / "index"
+    AttackRAGIndexer(IndexConfig(), embedder=embedder).build_and_save(chunks, index, show_progress=False)
+    assert _cache_matches(index, chunks, "ollama", "nomic-embed-text")
+    assert not _cache_matches(index, list(reversed(chunks)), "ollama", "nomic-embed-text")
+    assert not _cache_matches(index, chunks, "ollama", "another-model")
+    retriever = AttackRAGRetriever(index, embedder=embedder)
+    search = retriever.search(
+        "upstream provider traffic flood",
+        mode="hybrid",
+        filters={"format": "md", "attack_category": category.name},
+    )
+    assert search.chunks[0].metadata["source_file"] == "response.md"
+    assert search.chunks[0].metadata["section_header"] == "Response"
+
+
+def test_empty_ingestion_preserves_last_output(tmp_path: Path) -> None:
+    data = tmp_path / "data"
+    data.mkdir()
+    (data / "broken.json").write_text("{", encoding="utf-8")
+    (data / "blank.md").touch()
+    out = tmp_path / "processed_chunks.json"
+    out.write_text("existing output", encoding="utf-8")
+
+    result = ingest_directory(data, out, chunk_size=800, overlap=80)
+    assert result.count == 0
+    assert "broken.json" in result.errors[0]
+    assert result.empty_files == (str(data / "blank.md"),)
+    assert out.read_text(encoding="utf-8") == "existing output"
+
+
+def test_ingestion_keeps_repeated_source_ids_distinct(tmp_path: Path) -> None:
+    data = tmp_path / "data"
+    for folder in ("first", "second"):
+        category = data / folder
+        category.mkdir(parents=True)
+        (category / "guide.md").write_text("# Response\n\nContact the service provider.", encoding="utf-8")
+    out = tmp_path / "chunks.jsonl"
+
+    ingest_directory(data, out, chunk_size=800, overlap=80)
+    first = load_chunks(out)
+    assert len({chunk.chunk_id for chunk in first}) == 2
+    assert {chunk.metadata["attack_category"] for chunk in first} == {"first", "second"}
+    ingest_directory(data, out, chunk_size=800, overlap=80)
+    assert load_chunks(out) == first
 
 
 def test_ollama_embedder_prefixes_batches_and_normalizes() -> None:
