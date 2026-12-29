@@ -74,6 +74,9 @@ def _extract_values(value: Any, *, split_csv: bool = False) -> list[str]:
     return [text]
 
 
+_FORMAT_ALIASES = {"md": "markdown", "nvd_json": "nvd_cve", "stix_json": "stix2.1"}
+
+
 def _matches_filters(chunk: Chunk, filters: dict[str, Any] | None) -> bool:
     """Return True if a chunk satisfies all requested metadata filter predicates.
 
@@ -107,8 +110,8 @@ def _matches_filters(chunk: Chunk, filters: dict[str, Any] | None) -> bool:
                 return False
             continue
         if key in ("format", "source_format"):
-            actual_fmt = meta.get("format", meta.get("source_format"))
-            if str(actual_fmt or "").strip().lower() != exp_low:
+            actual_fmt = str(meta.get("format", meta.get("source_format")) or "").strip().lower()
+            if _FORMAT_ALIASES.get(actual_fmt, actual_fmt) != _FORMAT_ALIASES.get(exp_low, exp_low):
                 return False
             continue
         if key in ("attack_category", "category"):

@@ -20,9 +20,16 @@ from pathlib import Path
 import src  # noqa: F401
 import streamlit as st
 
-from scripts.build_dev_chunks import build_corpus_chunks
 from src.indexer import AttackRAGIndexer, IndexConfig
-from src.models import load_chunks, save_chunks_jsonl
+from src.ingest import (
+    DEFAULT_CHUNKS_PATH,
+    DEFAULT_CHUNKS_REQUESTED,
+    DEFAULT_CONTEXT_WINDOW,
+    DEFAULT_OVERLAP_RATIO,
+    calculate_chunk_size,
+    ingest_directory,
+)
+from src.models import load_chunks
 from src.retriever import AttackRAGRetriever, RetrievalMode, RetrieverConfig
 
 st.set_page_config(
@@ -42,14 +49,11 @@ def _discover_indexes(root: Path = Path("indexes")) -> list[Path]:
     return primary + secondary
 
 
-def _discover_chunk_files() -> list[Path]:
-    candidates = [
-        Path("res/processed_chunks.json"),
-        Path("data/dev_chunks.jsonl"),
-    ]
-    existing = [p for p in candidates if p.exists()]
-    # Prefer non-empty chunk files (e.g., before Member 1 populates res/processed_chunks.json).
-    return sorted(existing, key=lambda p: p.stat().st_size <= 10)
+def _discover_chunk_files(recent_output: str | None = None) -> list[Path]:
+    candidates = [Path(DEFAULT_CHUNKS_PATH)]
+    if recent_output:
+        candidates.insert(0, Path(recent_output))
+    return [p for p in dict.fromkeys(candidates) if p.is_file()]
 
 
 @st.cache_resource(show_spinner="Loading FAISS + BM25 index and models...")
@@ -162,7 +166,7 @@ def _tab_search() -> None:
         st.subheader("Metadata Filters (optional)")
         fmt_filter = st.selectbox(
             "Source format",
-            ["(all)", "pdf", "json", "nvd_json", "stix_json", "yaml", "html"],
+            ["(all)", "pdf", "json", "nvd_cve", "stix2.1", "cisa_kev", "misp", "yaml", "html", "markdown", "code"],
             index=0,
         )
         cat_filter = st.selectbox(
@@ -247,36 +251,54 @@ def _tab_chunks_and_index() -> None:
     with col_left:
         st.markdown("### 1. Process raw files into chunks")
         st.caption(
-            "Scans `data/` recursively (JSON, YAML, HTML, PDF) using the Module 2 dev chunker "
-            "until Member 1's `src/ingest.py` is finalized."
+            "Uses the same ingester as the CLI for PDF, HTML, Markdown, JSON, YAML, and source files."
         )
         data_dir = st.text_input("Corpus directory", value="data")
-        chunk_out = st.text_input("Output chunk file", value="data/dev_chunks.jsonl")
-        c_tok, c_ov = st.columns(2)
-        max_tokens = c_tok.number_input("Max tokens per chunk", min_value=128, max_value=1024, value=400, step=32)
-        overlap_tokens = c_ov.number_input("Overlap tokens", min_value=0, max_value=200, value=50, step=10)
+        chunk_out = st.text_input("Output chunk file (JSONL)", value=DEFAULT_CHUNKS_PATH)
+        c_size, c_overlap = st.columns(2)
+        default_size = calculate_chunk_size(DEFAULT_CONTEXT_WINDOW, DEFAULT_CHUNKS_REQUESTED)
+        chunk_size = c_size.number_input("Target chunk size (characters)", min_value=1, value=default_size)
+        overlap = c_overlap.number_input("Overlap (characters)", min_value=0, value=int(default_size * DEFAULT_OVERLAP_RATIO))
         include_pdfs = st.checkbox("Include PDF reports", value=True)
 
         if st.button("Build Chunks from data/"):
-            with st.spinner("Parsing and chunking files under data/..."):
+            with st.spinner(f"Parsing and chunking files under {data_dir}..."):
                 try:
-                    chunks = build_corpus_chunks(
-                        Path(data_dir),
-                        model_name="BAAI/bge-small-en-v1.5",
-                        max_tokens=int(max_tokens),
-                        overlap_tokens=int(overlap_tokens),
+                    result = ingest_directory(
+                        data_dir,
+                        chunk_out,
+                        chunk_size=int(chunk_size),
+                        overlap=int(overlap),
                         include_pdfs=include_pdfs,
                     )
-                    save_chunks_jsonl(chunks, Path(chunk_out))
-                    st.success(f"Saved {len(chunks)} chunks to `{chunk_out}`.")
+                    if result.count:
+                        st.session_state["latest_chunk_output"] = chunk_out
+                        st.session_state["index_input_chunks"] = chunk_out
+                        st.success(f"Saved {result.count} chunks to `{chunk_out}`.")
+                    else:
+                        st.warning("No chunks produced. The existing output was not changed.")
+                    if result.errors:
+                        st.warning(f"{len(result.errors)} files could not be parsed.")
+                        with st.expander("Ingestion errors"):
+                            for error in result.errors:
+                                st.text(error)
+                    if result.empty_files:
+                        st.warning(f"{len(result.empty_files)} files produced no chunks.")
+                        with st.expander("Files with no chunks"):
+                            for path in result.empty_files:
+                                st.text(path)
                 except Exception as exc:
                     st.error(f"Chunking failed: {exc}")
 
-        chunk_files = _discover_chunk_files()
+        chunk_files = _discover_chunk_files(st.session_state.get("latest_chunk_output"))
         if chunk_files:
             st.markdown("#### Current chunk inventory")
             inspect_file = st.selectbox("Inspect chunk file", [str(p) for p in chunk_files])
-            loaded = load_chunks(inspect_file)
+            try:
+                loaded = load_chunks(inspect_file)
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                st.error(f"Cannot read `{inspect_file}`: {exc}")
+                loaded = []
             st.write(f"Total chunks in `{inspect_file}`: **{len(loaded)}**")
             if loaded:
                 fmt_counts = Counter(
@@ -292,9 +314,9 @@ def _tab_chunks_and_index() -> None:
 
     with col_right:
         st.markdown("### 2. Build FAISS + BM25 index")
-        chunk_files = _discover_chunk_files()
-        default_chunks = str(chunk_files[0]) if chunk_files else "data/dev_chunks.jsonl"
-        chunks_in = st.text_input("Input chunks (.json or .jsonl)", value=default_chunks)
+        if "index_input_chunks" not in st.session_state:
+            st.session_state["index_input_chunks"] = DEFAULT_CHUNKS_PATH
+        chunks_in = st.text_input("Input chunks (.json or .jsonl)", key="index_input_chunks")
 
         backend = st.selectbox("Embedding backend", ["ollama", "sentence-transformers"], index=0)
         default_model = "nomic-embed-text" if backend == "ollama" else "BAAI/bge-small-en-v1.5"

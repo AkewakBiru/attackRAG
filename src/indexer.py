@@ -39,7 +39,7 @@ from src.embedder import (
     create_embedder,
     select_device,
 )
-from src.models import Chunk, load_chunks, save_chunks_jsonl
+from src.models import DEFAULT_CHUNKS_PATH, Chunk, load_chunks, save_chunks_jsonl
 from src.tokenizer import tokenize_cti
 
 if sys.platform == "darwin":
@@ -405,7 +405,7 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--chunks",
         type=Path,
-        default=Path("res/processed_chunks.json"),
+        default=Path(DEFAULT_CHUNKS_PATH),
         help="Path to Member 1's processed_chunks.json (or .jsonl).",
     )
     parser.add_argument(

@@ -24,7 +24,7 @@ from rich.table import Table
 
 from src.embedder import TextEmbedder, create_embedder, select_device
 from src.indexer import AttackRAGIndexer, IndexConfig, rebuild_vector_index
-from src.models import load_chunks
+from src.models import DEFAULT_CHUNKS_PATH, Chunk, load_chunks
 from src.retriever import AttackRAGRetriever, RetrievalMode, RetrieverConfig
 from sentence_transformers import CrossEncoder
 
@@ -527,10 +527,28 @@ def run_retrieval_strategy_benchmark(
     return {"summary": summary_rows, "details": per_query_details}
 
 
+def _cache_matches(base_dir: Path, chunks: list[Chunk], backend: str, model: str) -> bool:
+    if not all(
+        (base_dir / name).is_file()
+        for name in ("embeddings.npy", "index.faiss", "bm25.pkl", "manifest.json", "chunks.jsonl")
+    ):
+        return False
+    try:
+        manifest = json.loads((base_dir / "manifest.json").read_text(encoding="utf-8"))
+        return (
+            manifest.get("embedding_backend") == backend
+            and manifest.get("embedding_model") == model
+            and manifest.get("index_type") == "hnsw"
+            and load_chunks(base_dir / "chunks.jsonl") == chunks
+        )
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Benchmark AttackRAG indexing & retrieval.")
-    parser.add_argument("--chunks", type=Path, default=Path("data/dev_chunks.jsonl"))
-    parser.add_argument("--index-root", type=Path, default=Path("indexes"))
+    parser.add_argument("--chunks", type=Path, default=Path(DEFAULT_CHUNKS_PATH))
+    parser.add_argument("--index-root", type=Path, default=Path("indexes/production_benchmark"))
     parser.add_argument(
         "--embedding-backend",
         choices=["ollama", "sentence-transformers"],
@@ -555,6 +573,8 @@ def main() -> None:
     )
 
     chunks = load_chunks(args.chunks)
+    if not chunks:
+        parser.error(f"{args.chunks} contains no chunks. Run python -m src.ingest first.")
     console.print(f"[bold]Loaded chunks:[/bold] {len(chunks)} from {args.chunks}")
 
     base_dir = args.index_root / "hnsw_default"
@@ -565,7 +585,9 @@ def main() -> None:
         device=device,
     )
 
-    if args.rebuild_embeddings or not (base_dir / "embeddings.npy").exists():
+    if args.rebuild_embeddings or not _cache_matches(
+        base_dir, chunks, args.embedding_backend, args.embedding_model
+    ):
         console.print(
             f"Building base HNSW + BM25 index with "
             f"[cyan]{args.embedding_backend}:{args.embedding_model}[/cyan]..."

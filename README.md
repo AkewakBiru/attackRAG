@@ -21,7 +21,6 @@ attackRAG/
 │   ├── indexer.py                # Member 2: FAISS (Flat, HNSW, IVF, IVF-PQ) + BM25Okapi persistence
 │   └── retriever.py              # Member 2: Dense, BM25, Hybrid RRF, and Cross-Encoder re-ranking
 ├── scripts/
-│   ├── build_dev_chunks.py       # Temporary chunker for Module 2 testing until src/ingest.py is finalized
 │   └── benchmark_retrieval.py    # FAISS algorithm + embedding model + retrieval strategy benchmarks
 ├── tests/
 │   └── test_indexer_retriever.py # Fast offline unit tests for Module 2
@@ -70,50 +69,41 @@ If you prefer not to run Ollama, every indexing command accepts `--embedding-bac
 
 ## How to run the pipeline right now
 
-All commands below assume you are inside `attackRAG/` (prefix with `PYTHONPATH=. uv run` if using `uv`, or run `python` directly inside an activated `.venv`).
+Run the commands below from `attackRAG/`. If you've activated `.venv`, you can omit `uv run`.
 
 ### Step 1: Process raw files into chunks
 
-**Production path (Member 1):**
+Run the production ingester from the CLI or the Streamlit explorer:
 
 ```bash
-PYTHONPATH=. uv run python src/ingest.py
-# Writes res/processed_chunks.json in a jsonl format
-
-python3 src/ingest.py --help # shows cli options that can be provided to control chunk size
+uv run python -m src.ingest
+uv run python -m src.ingest --help
 ```
 
-**Temporary Module 2 dev path** (parses all 55 files in `data/` across PDF, CISA KEV JSON, MISP JSON, Sigma/incident YAML, and HTML into `<= 400`-token chunks):
+The default output is `res/processed_chunks.json`. It contains one JSON record per line despite the extension. Use `--output` for another path. The indexer also accepts older JSON arrays and previously generated chunk files.
 
-```bash
-PYTHONPATH=. uv run python scripts/build_dev_chunks.py \
-  --data-dir data \
-  --output data/dev_chunks.jsonl \
-  --model BAAI/bge-small-en-v1.5
-```
+PDF ingestion uses RapidOCR on pages that need it. Text-based PDFs can produce chunks without OCR, but scanned PDFs may produce none. If you see `RapidOCR is missing`, run `uv sync --locked`, then rerun ingestion and rebuild any index that should include the recovered text. Scanned reports can take longer. Use `--skip-pdfs` if you only need the other formats.
 
 ### Step 2: Build the FAISS + BM25 index
 
 With **Ollama (`nomic-embed-text`, default)**:
 
 ```bash
-PYTHONPATH=. uv run python -m src.indexer \
-  --chunks data/dev_chunks.jsonl \
+uv run python -m src.indexer \
   --index-dir indexes/ollama_nomic/hnsw_default \
   --embedding-backend ollama \
   --embedding-model nomic-embed-text \
   --index-type hnsw
 ```
 
-Once Member 1's `res/processed_chunks.json` is populated, omit `--chunks` (it defaults to `res/processed_chunks.json`).
+The indexer reads `res/processed_chunks.json` by default. Pass `--chunks` if you used a different output path in Step 1.
 
 Supported `--index-type` options: `flat`, `hnsw` (default: `M=32`, `efConstruction=200`, `efSearch=64`), `ivf`, and `ivfpq`.
 
 Without Ollama (using HuggingFace SentenceTransformers):
 
 ```bash
-PYTHONPATH=. uv run python -m src.indexer \
-  --chunks data/dev_chunks.jsonl \
+uv run python -m src.indexer \
   --index-dir indexes/bge_small/hnsw_default \
   --embedding-backend sentence-transformers \
   --embedding-model BAAI/bge-small-en-v1.5 \
@@ -135,7 +125,7 @@ PYTHONPATH=. uv run python -m src.retriever \
 
 Useful flags:
 - `--mode dense | bm25 | hybrid | hybrid_rerank`: switch retrieval strategy for ablations.
-- `--format pdf | yaml | html | json | nvd_json | stix_json`: filter by source format.
+- `--format pdf | yaml | html | markdown | code | json | cisa_kev | misp | nvd_cve | stix2.1`: filter by source format. Older `md`, `nvd_json`, and `stix_json` labels still work.
 - `--attack-category 04_supply_chain`: filter by folder category from `legend.yaml`.
 - `--cve CVE-2026-109618`: filter by exact CVE ID.
 - `--json`: emit structured JSON (`retrieved_chunk_ids`, per-stage scores, `low_confidence` flag) for Member 3 and Member 4.
@@ -146,13 +136,14 @@ Useful flags:
 # Unit tests (offline, ~5 seconds, no Ollama or HuggingFace downloads required)
 uv run pytest -v
 
-# Full FAISS algorithm + retrieval strategy benchmark (Ollama nomic-embed-text)
-PYTHONPATH=. uv run python scripts/benchmark_retrieval.py \
-  --chunks data/dev_chunks.jsonl \
+# Full FAISS algorithm + retrieval strategy benchmark on the production chunks
+uv run python -m scripts.benchmark_retrieval \
+  --chunks res/processed_chunks.json \
   --embedding-backend ollama \
   --embedding-model nomic-embed-text \
-  --index-root indexes/ollama_nomic \
-  --output-json data/benchmark_ollama_nomic.json
+  --index-root indexes/production_benchmark \
+  --rebuild-embeddings \
+  --output-json data/benchmark_production.json
 ```
 
 See `docs/module2_benchmarks.md` for full benchmark tables comparing `nomic-embed-text` vs. `BAAI/bge-small-en-v1.5` and `Flat` vs. `HNSW` vs. `IVF-Flat` vs. `IVF-PQ`.
@@ -164,6 +155,8 @@ To process chunks, rebuild FAISS indexes, compare all 4 retrieval modes side by 
 ```bash
 PYTHONPATH=. uv run streamlit run scripts/explorer_ui.py
 ```
+
+In **Process Chunks & Build Index**, run **Build Chunks from data/**, then **Build Index**. The first step fills in the second step's input path, including when you choose a custom output file.
 
 (This is an optional local explorer and does not replace Member 4's required `main.py` CLI.)
 
