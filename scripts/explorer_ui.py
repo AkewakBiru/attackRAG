@@ -362,11 +362,14 @@ def _tab_chunks_and_index() -> None:
 
 def _tab_benchmarks() -> None:
     st.subheader("Saved Module 2 Benchmarks")
-    bench_files = sorted(Path("data").glob("benchmark_*.json"))
+    bench_files = sorted(
+        Path("data").glob("benchmark_*.json"),
+        key=lambda path: (path.name != "benchmark_production.json", path.name),
+    )
     if not bench_files:
         st.info(
-            "No benchmark JSON files found in `data/`. Run `scripts/benchmark_retrieval.py` "
-            "to generate them."
+            "No benchmark reports found in `data/`. Run "
+            "`uv run python -m scripts.benchmark_retrieval` to benchmark Ollama Nomic."
         )
         return
 
@@ -378,6 +381,10 @@ def _tab_benchmarks() -> None:
         f"Model: `{report['embedding_model']}` | Re-ranker: `{report['reranker_model']}` | "
         f"Chunks: `{report['num_chunks']}`"
     )
+    if "chunks_path" in report and "embedding_dim" in report:
+        st.caption(
+            f"Chunk file: `{report['chunks_path']}` | Embedding dimensions: `{report['embedding_dim']}`"
+        )
 
     st.markdown("### Experiment 1: FAISS Index Algorithms (vs. Exact Flat)")
     exp1 = report["experiment_1_index_algorithms"]

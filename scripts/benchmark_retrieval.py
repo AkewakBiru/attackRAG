@@ -562,7 +562,12 @@ def main() -> None:
         default="cross-encoder/ms-marco-MiniLM-L-6-v2",
     )
     parser.add_argument("--rebuild-embeddings", action="store_true")
-    parser.add_argument("--output-json", type=Path, default=Path("data/benchmark_module2.json"))
+    parser.add_argument(
+        "--output-json",
+        type=Path,
+        default=Path("data/benchmark_production.json"),
+        help="Report path (default: %(default)s). Choose a separate path for comparison runs.",
+    )
     args = parser.parse_args()
 
     console = Console()
@@ -610,6 +615,7 @@ def main() -> None:
             f"BM25 build: {base_manifest['timings_ms']['bm25_build_ms']:.1f}ms)"
         )
     else:
+        base_manifest = json.loads((base_dir / "manifest.json").read_text(encoding="utf-8"))
         console.print(f"Reusing cached embeddings from [cyan]{base_dir}[/cyan]")
 
     index_results = run_index_algorithm_benchmark(
@@ -635,8 +641,10 @@ def main() -> None:
             {
                 "device": device,
                 "num_chunks": len(chunks),
+                "chunks_path": str(args.chunks),
                 "embedding_backend": args.embedding_backend,
                 "embedding_model": args.embedding_model,
+                "embedding_dim": base_manifest["embedding_dim"],
                 "reranker_model": args.reranker_model,
                 "experiment_1_index_algorithms": index_results,
                 "experiment_2_retrieval_strategies": retrieval_results,

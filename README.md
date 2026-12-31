@@ -25,7 +25,7 @@ attackRAG/
 ├── tests/
 │   └── test_indexer_retriever.py # Fast offline unit tests for Module 2
 ├── docs/
-│   └── module2_benchmarks.md     # Empirical comparison: Ollama nomic vs BGE-small & FAISS indexes
+│   └── module2_benchmarks.md     # Ollama Nomic benchmark results for FAISS and retrieval
 ├── legend.yaml                   # Directory legend for the 10 core attack vectors
 ├── pyproject.toml                # uv / Python 3.12 project config
 └── requirements.txt              # Pip-compatible dependency list
@@ -136,17 +136,13 @@ Useful flags:
 # Unit tests (offline, ~5 seconds, no Ollama or HuggingFace downloads required)
 uv run pytest -v
 
-# Full FAISS algorithm + retrieval strategy benchmark on the production chunks
-uv run python -m scripts.benchmark_retrieval \
-  --chunks res/processed_chunks.json \
-  --embedding-backend ollama \
-  --embedding-model nomic-embed-text \
-  --index-root indexes/production_benchmark \
-  --rebuild-embeddings \
-  --output-json data/benchmark_production.json
+# Benchmark Ollama nomic-embed-text on res/processed_chunks.json
+uv run python -m scripts.benchmark_retrieval
 ```
 
-See `docs/module2_benchmarks.md` for full benchmark tables comparing `nomic-embed-text` vs. `BAAI/bge-small-en-v1.5` and `Flat` vs. `HNSW` vs. `IVF-Flat` vs. `IVF-PQ`.
+The benchmark writes `data/benchmark_production.json`, which opens by default in Streamlit's **Benchmarks** tab. Pass `--chunks <path>` to benchmark a different chunk file, or `--rebuild-embeddings` to time a fresh build. The first run may download the cross-encoder re-ranker from Hugging Face.
+
+See [Module 2 benchmarks](docs/module2_benchmarks.md) for the current Nomic results and reproduction steps.
 
 ### Optional interactive Streamlit UI
 
